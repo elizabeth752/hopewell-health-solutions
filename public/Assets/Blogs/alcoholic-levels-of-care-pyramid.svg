@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 460" role="img" aria-labelledby="locpytitle locpydesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="locpytitle">Levels of care for alcohol use disorder</title>
+  <desc id="locpydesc">From least to most intensive: regular outpatient visits, intensive outpatient or partial hospitalization programs, residential programs, and medically directed inpatient care. An assessment helps decide which level fits.</desc>
+  <rect width="1100" height="460" fill="#ffffff"/>
+
+  <text x="50" y="50" font-size="20" font-weight="700" fill="#001d37">Levels of Care for Alcohol Use Disorder</text>
+  <text x="50" y="74" font-size="14" fill="#5a6b7a">An assessment helps decide which level fits</text>
+
+  <!-- pyramid layers, bottom (widest, least intensive) to top (narrowest, most intensive) -->
+  <!-- layer 1: outpatient -->
+  <polygon points="200,400 900,400 825,330 275,330" fill="#e7eef5" stroke="#265489" stroke-width="2"/>
+  <text x="550" y="371" text-anchor="middle" font-size="14" font-weight="700" fill="#001d37">1 &#183; Regular outpatient visits</text>
+
+  <!-- layer 2: IOP / PHP -->
+  <polygon points="275,330 825,330 750,260 350,260" fill="#cfe0c8" stroke="#5c7c6b" stroke-width="2"/>
+  <text x="550" y="301" text-anchor="middle" font-size="14" font-weight="700" fill="#001d37">2 &#183; IOP or PHP</text>
+
+  <!-- layer 3: residential -->
+  <polygon points="350,260 750,260 675,190 425,190" fill="#b6863c" stroke="#9c7132" stroke-width="2"/>
+  <text x="550" y="231" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">3 &#183; Residential programs</text>
+
+  <!-- layer 4: medically directed inpatient -->
+  <polygon points="425,190 675,190 630,120 470,120" fill="#1b3e63" stroke="#001d37" stroke-width="2"/>
+  <text x="550" y="161" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">4 &#183; Medically directed</text>
+  <text x="550" y="178" text-anchor="middle" font-size="13" font-weight="700" fill="#ffffff">inpatient care</text>
+
+  <!-- side arrow indicating intensity increases upward -->
+  <line x1="970" y1="400" x2="970" y2="140" stroke="#5a6b7a" stroke-width="2"/>
+  <polygon points="970,122 960,144 980,144" fill="#5a6b7a"/>
+  <text x="988" y="270" font-size="12.5" fill="#5a6b7a" transform="rotate(90 988 270)">More structure</text>
+
+  <text x="50" y="438" font-size="13" fill="#5a6b7a">If an assessment shows you need medical detox or round-the-clock care, our team helps coordinate it.</text>
+</svg>
