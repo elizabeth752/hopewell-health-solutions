@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 420" role="img" aria-labelledby="sstitle ssdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="sstitle">How providers rate AUD severity</title>
+  <desc id="ssdesc">Providers count how many of 11 alcohol use disorder symptoms a person has had in the past year. Zero to one symptom is not AUD, two to three is mild, four to five is moderate, and six or more is severe.</desc>
+  <rect width="1100" height="420" fill="#ffffff"/>
+
+  <text x="50" y="50" font-size="20" font-weight="700" fill="#001d37">How Providers Rate AUD Severity</text>
+  <text x="50" y="74" font-size="14" fill="#5a6b7a">Counting how many of 11 symptoms a person has had in the past year</text>
+
+  <!-- baseline -->
+  <line x1="90" y1="350" x2="1010" y2="350" stroke="#cfd6dc" stroke-width="2"/>
+
+  <!-- Step 1: 0-1 symptoms -->
+  <rect x="110" y="300" width="200" height="50" fill="#e7eef5" stroke="#265489" stroke-width="2"/>
+  <text x="210" y="290" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">0&#8211;1 symptoms</text>
+  <text x="210" y="330" text-anchor="middle" font-size="13" font-weight="700" fill="#265489">Not AUD</text>
+
+  <!-- Step 2: 2-3 symptoms, mild -->
+  <rect x="320" y="260" width="200" height="90" fill="#cfe0c8" stroke="#5c7c6b" stroke-width="2"/>
+  <text x="420" y="250" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">2&#8211;3 symptoms</text>
+  <text x="420" y="310" text-anchor="middle" font-size="14" font-weight="700" fill="#3f5a4b">Mild</text>
+
+  <!-- Step 3: 4-5 symptoms, moderate -->
+  <rect x="530" y="210" width="200" height="140" fill="#b6863c" stroke="#9c7132" stroke-width="2"/>
+  <text x="630" y="200" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">4&#8211;5 symptoms</text>
+  <text x="630" y="286" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Moderate</text>
+
+  <!-- Step 4: 6-11 symptoms, severe -->
+  <rect x="740" y="140" width="200" height="210" fill="#1b3e63" stroke="#001d37" stroke-width="2"/>
+  <text x="840" y="130" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">6&#8211;11 symptoms</text>
+  <text x="840" y="251" text-anchor="middle" font-size="14" font-weight="700" fill="#ffffff">Severe</text>
+
+  <text x="50" y="394" font-size="13" fill="#5a6b7a">Job status is not part of the count &#8212; a provider diagnoses AUD by symptoms, not by whether someone is still working.</text>
+</svg>

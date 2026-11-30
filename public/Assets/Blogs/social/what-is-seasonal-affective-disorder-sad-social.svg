@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 628" width="1200" height="628" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>.serif { font-family: Georgia, 'Times New Roman', serif; }</style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="628" fill="#f5f2eb"/>
+
+  <!-- ============ LEFT PANEL ============ -->
+  <rect x="0" y="0" width="460" height="628" fill="#1b3e63"/>
+  <text x="230" y="54" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.8" fill="#f3e8d2">HOPEWELL HEALTH SOLUTIONS</text>
+
+  <text x="230" y="150" text-anchor="middle" class="serif" font-size="23" font-weight="700" fill="#ffffff">Winter Blues or</text>
+  <text x="230" y="184" text-anchor="middle" class="serif" font-size="23" font-weight="700" fill="#ffffff">Seasonal</text>
+  <text x="230" y="218" text-anchor="middle" class="serif" font-size="23" font-weight="700" fill="#ffffff">Depression?</text>
+
+  <line x1="190" y1="248" x2="270" y2="248" stroke="#b6863c" stroke-width="2"/>
+  <text x="230" y="274" text-anchor="middle" font-size="13" letter-spacing="0.5" fill="#e7eef5">Mental Health</text>
+
+  <text x="230" y="562" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">(860) 735-1448</text>
+  <text x="230" y="594" text-anchor="middle" font-size="13" fill="#9fb6ce">hopewellhealthsolutions.com</text>
+
+  <!-- ============ RIGHT: HERO STAT ============ -->
+  <text x="500" y="76" font-size="13" font-weight="700" letter-spacing="1.8" fill="#b6863c">BY THE NUMBERS</text>
+
+  <text x="830" y="220" text-anchor="middle" font-size="110" font-weight="700" fill="#b6863c">5%</text>
+  <text x="830" y="260" text-anchor="middle" font-size="18" fill="#001d37">of U.S. adults have seasonal</text>
+  <text x="830" y="284" text-anchor="middle" font-size="18" fill="#001d37">affective disorder (SAD)</text>
+  <text x="830" y="310" text-anchor="middle" font-size="12" font-style="italic" fill="#5a6b7a">Source: American Psychiatric Association, 2024</text>
+
+  <!-- ============ RIGHT: SYMPTOMS STRIP ============ -->
+  <line x1="500" y1="344" x2="1160" y2="344" stroke="#e4ddd0" stroke-width="1.5"/>
+  <text x="500" y="370" font-size="12" font-weight="700" letter-spacing="1.2" fill="#b6863c">SIGNS TO WATCH FOR</text>
+
+  <!-- Low mood -->
+  <circle cx="610" cy="434" r="32" fill="#ffffff" stroke="#265489" stroke-width="2"/>
+  <g transform="translate(610,434)">
+    <circle cx="0" cy="-2" r="13" fill="none" stroke="#265489" stroke-width="2"/>
+    <path d="M -7,3 Q 0,-3 7,3" fill="none" stroke="#265489" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-5" cy="-6" r="1.4" fill="#265489"/>
+    <circle cx="5" cy="-6" r="1.4" fill="#265489"/>
+  </g>
+  <text x="610" y="482" text-anchor="middle" font-size="12" font-weight="700" fill="#001d37">Low mood</text>
+
+  <!-- Oversleeping -->
+  <circle cx="720" cy="434" r="32" fill="#ffffff" stroke="#9c7132" stroke-width="2"/>
+  <g transform="translate(720,434)">
+    <path d="M 10,-10 A 11,11 0 1 1 -2,-16 A 9,9 0 0 0 10,-10 Z" fill="#b6863c" stroke="#9c7132" stroke-width="1"/>
+    <line x1="0" y1="9" x2="0" y2="2" stroke="#9c7132" stroke-width="2" stroke-linecap="round"/>
+    <line x1="-6" y1="9" x2="-6" y2="4" stroke="#9c7132" stroke-width="2" stroke-linecap="round"/>
+    <line x1="6" y1="9" x2="6" y2="4" stroke="#9c7132" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="720" y="482" text-anchor="middle" font-size="12" font-weight="700" fill="#001d37">Oversleeping</text>
+
+  <!-- Withdrawal -->
+  <circle cx="830" cy="434" r="32" fill="#ffffff" stroke="#5c7c6b" stroke-width="2"/>
+  <g transform="translate(830,434)">
+    <circle cx="-9" cy="-6" r="7" fill="none" stroke="#5c7c6b" stroke-width="2"/>
+    <path d="M -19,12 Q -19,0 -9,0 Q 1,0 1,12" fill="none" stroke="#5c7c6b" stroke-width="2"/>
+    <line x1="9" y1="-10" x2="18" y2="-10" stroke="#5c7c6b" stroke-width="2" stroke-linecap="round"/>
+    <line x1="9" y1="-2" x2="15" y2="-2" stroke="#5c7c6b" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="830" y="482" text-anchor="middle" font-size="11.5" font-weight="700" fill="#001d37">Withdrawing</text>
+
+  <!-- Loss of interest -->
+  <circle cx="940" cy="434" r="32" fill="#ffffff" stroke="#001d37" stroke-width="2"/>
+  <g transform="translate(940,434)">
+    <path d="M 0,10 C -16,0 -14,-14 -4,-12 C -1,-11 0,-8 0,-6 C 0,-8 1,-11 4,-12 C 14,-14 16,0 0,10 Z" fill="none" stroke="#1b3e63" stroke-width="2"/>
+    <line x1="-11" y1="-10" x2="11" y2="10" stroke="#1b3e63" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="940" y="482" text-anchor="middle" font-size="11" font-weight="700" fill="#001d37">Lost interest</text>
+
+  <text x="830" y="538" text-anchor="middle" font-size="13" fill="#5a6b7a">Light therapy, talk therapy, and medication all help, alone or together.</text>
+
+  <rect x="500" y="570" width="660" height="1" fill="#e4ddd0"/>
+  <text x="500" y="602" font-size="11" fill="#5a6b7a">Light therapy &#183; Medication management &#183; Adult IOP &#183; Glastonbury, CT</text>
+</svg>
