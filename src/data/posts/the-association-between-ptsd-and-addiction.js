@@ -48,7 +48,7 @@ export default {
 <p>Because PTSD and addiction are so closely linked, effective treatment needs to address both at the same time. Approaches may include:</p>
 
 <ul>
-<li>Intensive skill-based therapies like Dialectical Behavior Therapy (DBT) in our <a href="/adult-mental-health-iop">Adult IOP</a> to improve coping strategies</li>
+<li>Intensive skill-based therapies like Dialectical Behavior Therapy (DBT) in our <a href="/programs/adult-mental-health-iop/">Adult IOP</a> to improve coping strategies</li>
 <li>Trauma-informed therapy such as EMDR (Eye Movement Desensitization and Reprocessing) or trauma-focused CBT</li>
 <li>Addiction recovery programs that understand and account for the impact of trauma</li>
 <li>Support networks that reduce isolation and offer understanding</li>
