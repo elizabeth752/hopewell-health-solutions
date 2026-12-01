@@ -41,6 +41,13 @@
     { "source": "/provider/kaitlin-spang-msn-aprn-pmhnp-bc/", "destination": "/about-us/team/", "permanent": true },
     { "source": "/provider/joy-burchell-lcsw/", "destination": "/about-us/team/", "permanent": true },
     { "source": "/provider/mariah-thomas-lmsw/", "destination": "/about-us/team/", "permanent": true },
+    { "source": "/provider/alizah-smith-pmhnp-bc/", "destination": "/about-us/team/", "permanent": true },
+    { "source": "/provider/amanda-michaud-lmsw/", "destination": "/about-us/team/", "permanent": true },
+    { "source": "/provider/julia-bombassei-lpca/", "destination": "/about-us/team/", "permanent": true },
+    { "source": "/provider/karla-dunkley-lpca/", "destination": "/about-us/team/", "permanent": true },
+    { "source": "/provider/kayla-hughes-lmsw/", "destination": "/about-us/team/", "permanent": true },
+    { "source": "/provider/melissa-holznagel-lcsw/", "destination": "/about-us/team/", "permanent": true },
+    { "source": "/provider/test-tebra/", "destination": "/about-us/team/", "permanent": true },
 
     { "source": "/our-terms/", "destination": "/terms/", "permanent": true },
     { "source": "/your-privacy/", "destination": "/privacy/", "permanent": true },
