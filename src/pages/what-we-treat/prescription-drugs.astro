@@ -9,6 +9,7 @@ import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
 import AddictionCare from "../../components/AddictionCare.astro";
 import Photo from "../../components/Photo.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const heroUsps = [
   { icon: "shield", t: "Board-certified mental health & addiction specialists" },
@@ -84,6 +85,7 @@ const faqSchema = {
 
 <Base title="Prescription Drug Addiction Treatment in CT | Hopewell" description="Prescription drug addiction treatment with addiction IOP and PHP at Hopewell Health Solutions in Glastonbury & Westbrook, CT — compassionate, evidence-based care for opioid, benzodiazepine & stimulant dependency. In person & telehealth.">
   <Header />
+  <PageSchema kind="condition" title="Prescription Drug Addiction Treatment in Connecticut" topic="Prescription Drug Addiction" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- HERO -->

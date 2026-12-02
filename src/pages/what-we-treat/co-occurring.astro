@@ -9,6 +9,7 @@ import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
 import AddictionCare from "../../components/AddictionCare.astro";
 import Photo from "../../components/Photo.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const canonical = "https://www.hopewellhealthsolutions.com/what-we-treat/co-occurring/";
 
@@ -81,6 +82,7 @@ const faqSchema = {
 
 <Base title="Co-Occurring Addiction & Mental Health Treatment in CT | Hopewell" description="Co-occurring addiction and mental health treatment (dual diagnosis) with addiction IOP and PHP at Hopewell Health Solutions in Glastonbury & Westbrook, CT — integrated care for mental health and substance use together. In person & telehealth." canonical={canonical}>
   <Header />
+  <PageSchema kind="condition" title="Co-Occurring Addiction & Mental Health Treatment in Connecticut" topic="Co-Occurring Mental Health and Substance Use Disorders" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- HERO -->

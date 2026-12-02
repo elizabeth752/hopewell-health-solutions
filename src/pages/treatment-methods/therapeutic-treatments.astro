@@ -6,6 +6,7 @@ import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const T = "/Assets/therapeutic-treatments/";
 const heroUsps = [
@@ -35,6 +36,7 @@ const toneTiles = [
 
 <Base title="HHS Therapeutic Treatments in CT | Hopewell Health Solutions" description="An array of therapeutic treatments at Hopewell Health Solutions, Glastonbury, Westbrook & West Hartford CT — DBT, CBT, EMDR/ART, pet & nature therapy, play therapy, telehealth, mindfulness & more, for ages 4+.">
   <Header />
+  <PageSchema kind="method" title="HHS Therapeutic Treatments" items={[...navyPair.map(([t]) => ({ name: t })), ...toneTiles.map((i) => ({ name: i.t }))]} />
 
   <!-- HERO -->
   <section class="bg-crema">

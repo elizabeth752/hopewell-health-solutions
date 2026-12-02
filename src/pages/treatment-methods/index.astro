@@ -5,6 +5,7 @@ import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const canonical = "https://www.hopewellhealthsolutions.com/treatment-methods/";
 
@@ -36,6 +37,7 @@ const Card = "group rounded-2xl bg-white border border-line p-6 hover:border-azu
 
 <Base title="Treatments & Therapies in CT | Hopewell Health Solutions" description="Advanced, evidence-based treatments at Hopewell Health Solutions in Connecticut — TMS, EMDR, therapeutic treatments, and neuropsychological & ADHD testing. In person & telehealth." canonical={canonical}>
   <Header />
+  <PageSchema kind="method" title="Treatments & Therapies in Connecticut" items={[...advanced.map((i) => ({ name: i.t, href: i.href })), ...testing.map((i) => ({ name: i.t, href: i.href, type: "MedicalTest" }))]} />
 
   <!-- HERO -->
   <section class="bg-crema">
