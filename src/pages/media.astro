@@ -30,7 +30,7 @@ const press = [
   <section class="bg-crema">
     <div class="mx-auto max-w-4xl px-5 py-16 text-center">
       <nav class="text-xs text-muted mb-5"><a href="/" class="hover:text-azul">Home</a> / <span class="text-ink">Media</span></nav>
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold">In the news</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">In the news</p>
       <h1 class="mt-3 font-display text-4xl sm:text-5xl text-ink">Hopewell Health Solutions in the Media</h1>
       <div class="mx-auto mt-5 h-px w-16 bg-gold"></div>
       <p class="mt-5 text-lg text-muted">Connecticut’s news outlets turn to our clinicians for expertise on teen mental health, women’s wellness, and the future of outpatient care. Here’s where you’ve seen us.</p>
@@ -72,7 +72,7 @@ const press = [
             <div class="flex items-center justify-between gap-3 min-h-[2rem]">
               {p.logo
                 ? <img src={p.logo} alt={p.outlet} loading="lazy" class="h-7 w-auto max-w-[60%] object-contain" />
-                : <span class="text-xs font-semibold uppercase tracking-wide text-gold">{p.outlet}</span>}
+                : <span class="text-xs font-semibold uppercase tracking-wide text-gold-dark">{p.outlet}</span>}
               <span class="text-xs text-muted shrink-0">{p.date}</span>
             </div>
             <p class="mt-4 font-display text-xl text-ink leading-snug flex-1 group-hover:text-azul transition">{p.title}</p>

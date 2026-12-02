@@ -52,12 +52,12 @@ const svcLines = (l) => {
 
           <div class="lc-body">
             <span class:list={["lc-care", l.addiction && "is-add"]}>{l.addiction ? "Mental health & addiction care" : "Mental health care"}</span>
-            <h3><a href={`/location/${l.slug}/`}>{l.name}</a></h3>
+            <h3><a href={`/location/${l.slug}/`} tabindex={k >= ordered.length ? -1 : undefined}>{l.name}</a></h3>
             <p class="lc-addr">{l.street}, {l.city}, CT {l.zip}</p>
-            <ul class="lc-svc">{svcLines(l).map((x) => <li><a href={x.href}>{x.t}</a></li>)}</ul>
+            <ul class="lc-svc">{svcLines(l).map((x) => <li><a href={x.href} tabindex={k >= ordered.length ? -1 : undefined}>{x.t}</a></li>)}</ul>
             <div class="lc-ctas">
-              <a class="btn btn-navy" href={mapsHref(l)} target="_blank" rel="noopener"><Icon name="compass" />Get directions</a>
-              <a class="btn btn-outline" href={`/location/${l.slug}/`}>Office details</a>
+              <a class="btn btn-navy" href={mapsHref(l)} target="_blank" rel="noopener" tabindex={k >= ordered.length ? -1 : undefined}><Icon name="compass" />Get directions</a>
+              <a class="btn btn-outline" href={`/location/${l.slug}/`} tabindex={k >= ordered.length ? -1 : undefined}>Office details</a>
             </div>
           </div>
         </li>

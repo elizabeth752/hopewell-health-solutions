@@ -247,7 +247,7 @@ const videoLd = [tour, ...matched].filter(Boolean).map((v) => videoSchema(v, SIT
           </div>
         </div>
         <figure class="wh-wheel">
-          <svg viewBox="0 0 340 340" role="img" aria-label="Conditions we treat: depression, anxiety, trauma and PTSD, addiction, ADHD, bipolar disorder, OCD and co-occurring disorders">
+          <svg viewBox="0 0 340 340" role="group" aria-label="Conditions we treat">
             {wheel.map(([t, href, c], i) => { const s = seg(i, wheel.length); return (
               <a href={href} aria-label={`${t} treatment`} data-i={i} class="wh-seg-a">
                 <g class="wh-seg"><path d={s.d} fill={c} /><text x={s.lx} y={s.ly + 4} text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" font-family="Urbanist, sans-serif">{t}</text></g>
@@ -392,7 +392,7 @@ const videoLd = [tour, ...matched].filter(Boolean).map((v) => videoSchema(v, SIT
   <ClosingCta heading="You Don’t Have to Do This Alone." lede="Reach out today and a real person will help you figure out the next step, confidentially, with no pressure. Forms sent after hours or on weekends are answered the next business day." />
 
   </main>
-  <a href="#verify" class="hw-sticky-cta" aria-label="Check your coverage"><Icon name="shield" class="h-5 w-5" />Check coverage</a>
+  <aside aria-label="Insurance check"><a href="#verify" class="hw-sticky-cta" aria-label="Check your coverage"><Icon name="shield" class="h-5 w-5" />Check coverage</a></aside>
   <Footer ownMain />
 </Base>
 

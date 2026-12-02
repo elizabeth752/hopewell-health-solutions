@@ -9,6 +9,7 @@
   --hw-sky: #9cc3ea;       /* accent on navy (links, chart fills) */
   --hw-sky-soft: #cfe1f4;
   --hw-gold: #b6863c;
+  --hw-gold-deep: #7a5a22;
   --hw-gold-soft: #f3e8d2;
   --hw-sage: #5c7c6b;
   --hw-sage-soft: #e4ece6;
@@ -309,7 +310,7 @@
 .hw .rv-text { font-size: 16.5px; line-height: 1.6; color: var(--hw-body); }
 .hw .rv-who { display: flex; align-items: center; gap: 12px; margin-top: auto; padding-top: 14px; border-top: 1px solid var(--hw-line); }
 .hw .rv-avatar { width: 42px; height: 42px; flex: none; border-radius: 50%; display: grid; place-items: center; font-family: var(--hw-head); font-weight: 800; font-size: 15px; color: #fff; background: var(--hw-blue); }
-.hw .rv:nth-child(3n+2) .rv-avatar { background: var(--hw-gold); }
+.hw .rv:nth-child(3n+2) .rv-avatar { background: var(--hw-gold-deep); }
 .hw .rv:nth-child(3n) .rv-avatar { background: var(--hw-navy); }
 .hw .rv-name { display: grid; line-height: 1.3; font-size: 14px; color: var(--hw-slate); }
 .hw .rv-name strong { font-family: var(--hw-head); font-size: 15.5px; color: var(--hw-navy); }
@@ -467,7 +468,7 @@
 .hw .vc-card:hover .vc-play { transform: scale(1.1); }
 .hw .vc-len { position: absolute; right: 14px; top: 12px; padding: 3px 9px; border-radius: 999px; background: rgba(0,29,55,.75); color: #fff; font-family: var(--hw-head); font-size: 12.5px; font-weight: 700; }
 .hw .vc-body { display: flex; flex-direction: column; gap: 6px; padding: 18px 22px 22px; flex: 1; }
-.hw .vc-type { font-family: var(--hw-head); font-size: 13px; font-weight: 800; color: var(--hw-gold); }
+.hw .vc-type { font-family: var(--hw-head); font-size: 13px; font-weight: 800; color: var(--hw-gold-deep); }
 .hw .vc-name { font-family: var(--hw-head); font-size: 21px; font-weight: 800; line-height: 1.2; color: var(--hw-navy); }
 .hw .vc-desc { font-size: 15.5px; line-height: 1.5; color: var(--hw-slate); }
 .hw .vc-marquee { overflow: hidden; padding: 6px 0 26px; -webkit-mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); mask-image: linear-gradient(90deg, transparent, #000 4%, #000 96%, transparent); }

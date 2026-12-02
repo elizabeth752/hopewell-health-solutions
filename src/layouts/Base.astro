@@ -125,6 +125,7 @@ const ogUrl = canonicalHref;
       if (items.length < 2) return;
       row.classList.add("m-drift");
       row.closest(".ps")?.classList.add("m-drift-host");
+      if (!row.querySelector("a[href], button, input, select, textarea, [tabindex]:not([tabindex='-1'])")) row.tabIndex = 0;
       if (!pre) items.forEach((it, i) => {
         const c = it.cloneNode(true) as HTMLElement;
         c.classList.add("m-clone"); c.setAttribute("aria-hidden", "true");
