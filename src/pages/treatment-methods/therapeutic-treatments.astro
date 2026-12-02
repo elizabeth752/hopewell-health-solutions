@@ -6,6 +6,7 @@ import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const T = "/Assets/therapeutic-treatments/";
 const heroUsps = [
@@ -27,7 +28,7 @@ const navyPair = [
 ];
 const toneTiles = [
   { t: "Yoga Therapy", d: "The specific application of yogic tools — postures, breath work, and meditation techniques — to address physical, mental, and emotional needs.", cls: "bg-azul text-white", sub: "text-white/85" },
-  { t: "Exposure Therapy", d: "A behavior-therapy technique for anxiety disorders — gradually exposing you to the anxiety source (without danger) to help you overcome distress.", cls: "bg-sage text-white", sub: "text-white/85" },
+  { t: "Exposure Therapy", d: "A behavior-therapy technique for anxiety disorders — gradually exposing you to the anxiety source (without danger) to help you overcome distress.", cls: "bg-sage text-white", sub: "text-white" },
   { t: "Biofeedback", d: "Gaining greater awareness of your body’s physiological functions using instruments, with the goal of learning to regulate them at will.", cls: "bg-azul-dark text-white", sub: "text-white/85" },
   { t: "Systematic Desensitization", d: "A behavioral therapy based on classical conditioning that replaces a phobia’s fear response with a relaxation response, gradually, through counter-conditioning.", cls: "bg-ink text-white", sub: "text-white/85" },
 ];
@@ -35,6 +36,7 @@ const toneTiles = [
 
 <Base title="HHS Therapeutic Treatments in CT | Hopewell Health Solutions" description="An array of therapeutic treatments at Hopewell Health Solutions, Glastonbury, Westbrook & West Hartford CT — DBT, CBT, EMDR/ART, pet & nature therapy, play therapy, telehealth, mindfulness & more, for ages 4+.">
   <Header />
+  <PageSchema kind="method" title="HHS Therapeutic Treatments" items={[...navyPair.map(([t]) => ({ name: t })), ...toneTiles.map((i) => ({ name: i.t }))]} />
 
   <!-- HERO -->
   <section class="bg-crema">

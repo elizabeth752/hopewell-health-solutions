@@ -7,6 +7,7 @@ import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const heroUsps = [
   { icon: "clipboard", t: "Assessment, therapy & medication — often in a single visit" },
@@ -87,6 +88,7 @@ const faqs = [
 
 <Base title="Medication Management in CT | Hopewell Health Solutions" description="Psychiatric medication management at Hopewell Health Solutions in CT — assessment, therapy & meds in one visit. Ages 4+, GeneSight testing. Most insurance accepted.">
   <Header />
+  <PageSchema kind="program" title="Medication Management & Psychiatric Care in Connecticut" topic="Medication Management & Psychiatric Care" />
 
   <!-- HERO -->
   <section class="bg-crema">
@@ -99,7 +101,7 @@ const faqs = [
           <div class="mt-5 h-px w-16 bg-gold"></div>
           <p class="mt-5 text-ink leading-relaxed text-[17px] max-w-xl">Getting the right medication shouldn’t feel like a guessing game. Psychiatric care at Hopewell Health Solutions is thoughtful, collaborative, and built around you.</p>
           <div class="mt-5 flex items-center gap-2.5 text-sm">
-            <span class="text-yellow-400 text-base leading-none">★★★★★</span>
+            <span class="text-star text-base leading-none">★★★★★</span>
             <span class="font-semibold text-ink">4.8</span>
             <span class="text-muted">· 368 Google reviews · every provider 5-star rated</span>
           </div>
@@ -286,7 +288,7 @@ const faqs = [
         <div class="inline-flex items-center gap-3 rounded-full bg-white border border-line px-5 py-2.5 shadow-sm">
           <span class="h-6 w-6 inline-block" set:html={googleG} />
           <span class="font-display text-2xl text-ink leading-none">4.8</span>
-          <span class="text-yellow-400 text-lg leading-none">★★★★★</span>
+          <span class="text-star text-lg leading-none">★★★★★</span>
           <span class="text-sm text-muted">368 Google reviews</span>
         </div>
         <p class="mt-3 text-muted">Every medication-management provider holds a 5-star rating · As featured on Eyewitness News 3</p>
@@ -295,7 +297,7 @@ const faqs = [
         {reviews.map((r) => (
           <figure class="rounded-2xl bg-white border border-line p-7 shadow-sm flex flex-col">
             <div class="flex items-center justify-between">
-              <span class="text-yellow-400 text-lg">★★★★★</span>
+              <span class="text-star text-lg">★★★★★</span>
               <span class="h-5 w-5 inline-block opacity-90" set:html={googleG} />
             </div>
             <blockquote class="mt-4 text-ink leading-relaxed text-[15px] flex-1">“{r.q}”</blockquote>

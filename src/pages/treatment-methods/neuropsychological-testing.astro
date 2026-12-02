@@ -7,6 +7,7 @@ import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const heroUsps = [
   { icon: "brain", t: "Clarify a diagnosis through brain–behavior testing" },
@@ -68,6 +69,7 @@ const faqs = [
 
 <Base title="Neuropsychological & Psychological Testing in CT | Hopewell Health Solutions" description="Neuropsychological & psychological testing at Hopewell Health Solutions, Glastonbury CT — evaluations for ADHD, autism, learning disabilities, anxiety & more. Children, teens & adults. Led by a pediatric neuropsychologist.">
   <Header />
+  <PageSchema kind="method" type="MedicalTest" title="Neuropsychological & Psychological Testing in Connecticut" topic="Neuropsychological & Psychological Testing" />
 
   <!-- HERO -->
   <section class="bg-crema">
@@ -79,7 +81,7 @@ const faqs = [
           <h1 class="mt-4 font-display text-4xl sm:text-5xl text-ink leading-[1.08]">Neuropsychological &amp; Psychological Testing in Connecticut</h1>
           <div class="mt-5 h-px w-16 bg-gold"></div>
           <div class="mt-5 flex items-center gap-2.5 text-sm">
-            <span class="text-yellow-400 text-base leading-none">★★★★★</span>
+            <span class="text-star text-base leading-none">★★★★★</span>
             <span class="font-semibold text-ink">4.8</span>
             <span class="text-muted">· 368 Google reviews</span>
           </div>
@@ -232,7 +234,7 @@ const faqs = [
       <div class="mt-10 grid md:grid-cols-2 gap-6">
         {reactions.map((r) => (
           <figure class="rounded-2xl bg-white border border-line p-7 shadow-sm flex flex-col">
-            <span class="text-yellow-400 text-lg">★★★★★</span>
+            <span class="text-star text-lg">★★★★★</span>
             <blockquote class="mt-4 text-ink leading-relaxed text-[17px] flex-1">“{r.q}”</blockquote>
             <figcaption class="mt-5 flex items-center gap-3 border-t border-line pt-4">
               <span class="grid h-10 w-10 place-items-center rounded-full bg-azul-light text-azul font-semibold">{r.n.charAt(0)}</span>

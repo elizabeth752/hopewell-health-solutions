@@ -7,6 +7,8 @@ import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
+import Photo from "../../components/Photo.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const canonical = "https://www.hopewellhealthsolutions.com/what-we-treat/anxiety/";
 
@@ -83,6 +85,7 @@ const faqSchema = {
 
 <Base title="Anxiety Treatment in CT | Hopewell Health Solutions" description="Anxiety treatment at Hopewell Health Solutions in Glastonbury, Westbrook & West Hartford, CT — CBT, exposure therapy, medication management & IOP for panic, social anxiety, GAD and more. In person & telehealth." canonical={canonical}>
   <Header />
+  <PageSchema kind="condition" title="Anxiety Treatment in Connecticut" topic="Anxiety Disorders" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- HERO -->
@@ -96,7 +99,7 @@ const faqSchema = {
           <p class="mt-3 font-display text-xl text-azul italic">Quiet the worry — and feel like yourself again.</p>
           <div class="mt-5 h-px w-16 bg-gold"></div>
           <div class="mt-5 flex items-center gap-2.5 text-sm">
-            <span class="text-yellow-400 text-base leading-none">★★★★★</span>
+            <span class="text-star text-base leading-none">★★★★★</span>
             <span class="font-semibold text-ink">4.8</span>
             <span class="text-muted">· 368 Google reviews</span>
           </div>
@@ -173,7 +176,7 @@ const faqSchema = {
 
   <!-- QUOTE BAND -->
   <section class="relative">
-    <img src="/Assets/team%20together%202.webp" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
+    <Photo name="team-together" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" sizes="100vw" />
     <div class="absolute inset-0 bg-ink/80"></div>
     <div class="relative mx-auto max-w-3xl px-5 py-20 text-center">
       <p class="font-display text-2xl sm:text-3xl text-white italic leading-snug">“Anxiety is highly treatable. With the right tools and support, the worry quiets — and life opens back up.”</p>
@@ -211,7 +214,7 @@ const faqSchema = {
         <div class="inline-flex items-center gap-3 rounded-full bg-white border border-line px-5 py-2.5 shadow-sm">
           <span class="h-6 w-6 inline-block" set:html={googleG} />
           <span class="font-display text-2xl text-ink leading-none">4.8</span>
-          <span class="text-yellow-400 text-lg leading-none">★★★★★</span>
+          <span class="text-star text-lg leading-none">★★★★★</span>
           <span class="text-sm text-muted">368 Google reviews</span>
         </div>
         <p class="mt-3 text-muted">Clients describe feeling genuinely heard · As featured on Eyewitness News 3</p>
@@ -220,7 +223,7 @@ const faqSchema = {
         {reviews.map((r) => (
           <figure class="rounded-2xl bg-white border border-line p-7 shadow-sm flex flex-col">
             <div class="flex items-center justify-between">
-              <span class="text-yellow-400 text-lg">★★★★★</span>
+              <span class="text-star text-lg">★★★★★</span>
               <span class="h-5 w-5 inline-block opacity-90" set:html={googleG} />
             </div>
             <blockquote class="mt-4 text-ink leading-relaxed text-[15px] flex-1">“{r.q}”</blockquote>
