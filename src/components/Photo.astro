@@ -1,0 +1,27 @@
+---
+// Condition and program page photos through astro:assets (ClickUp 1dfm34y8mya): Astro resizes and recompresses them
+// at build time and ships a WebP srcset, so a phone downloads a small file instead of the full 300-470 KB original.
+// Lazy by default: both photos sit below the fold.
+import { Image } from "astro:assets";
+import teamTogether from "../assets/photos/team-together-2.webp";
+import girlThinking from "../assets/photos/girl-thinking-worried.webp";
+
+const photos = {
+  // Quote band background under an 80% navy overlay: lower quality is invisible there.
+  "team-together": { src: teamTogether, widths: [640, 960, 1280, 1600], quality: 55 },
+  // Half-width photo beside the text (h-72 / lg:h-96, object-cover).
+  "girl-thinking": { src: girlThinking, widths: [480, 720, 1080], quality: 72 },
+};
+
+interface Props {
+  name: keyof typeof photos;
+  alt: string;
+  sizes: string;
+  class?: string;
+  loading?: "lazy" | "eager";
+  [key: string]: unknown;
+}
+const { name, alt, sizes, class: cls, loading = "lazy", ...rest } = Astro.props;
+const p = photos[name];
+---
+<Image src={p.src} alt={alt} widths={p.widths} sizes={sizes} quality={p.quality} format="webp" loading={loading} decoding="async" class={cls} {...rest} />
