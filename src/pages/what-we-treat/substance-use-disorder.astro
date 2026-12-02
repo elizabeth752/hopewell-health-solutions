@@ -9,6 +9,7 @@ import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
 import AddictionCare from "../../components/AddictionCare.astro";
 import Photo from "../../components/Photo.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const heroUsps = [
   { icon: "shield", t: "A team of board-certified mental health specialists" },
@@ -79,6 +80,7 @@ const faqSchema = {
 
 <Base title="Addiction & Substance Use Disorder Treatment in CT | Hopewell" description="Addiction and substance use disorder (S.U.D.) treatment, including addiction IOP and PHP, at Hopewell Health Solutions in Glastonbury & Westbrook, CT — medical, psychological & therapeutic care for lasting recovery. In person & telehealth.">
   <Header />
+  <PageSchema kind="condition" title="Addiction & Substance Use Disorder (S.U.D.) Treatment in Connecticut" topic="Substance Use Disorder" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- HERO -->

@@ -8,6 +8,7 @@ import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
 import Photo from "../../components/Photo.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const canonical = "https://www.hopewellhealthsolutions.com/what-we-treat/trauma-ptsd/";
 
@@ -84,6 +85,7 @@ const faqSchema = {
 
 <Base title="Trauma & PTSD Treatment in CT | Hopewell Health Solutions" description="Trauma & PTSD treatment at Hopewell Health Solutions in Glastonbury, Westbrook & West Hartford, CT — EMDR, ART & CPT, plus specialized Women's Trauma and First Responder programs. In person & telehealth." canonical={canonical}>
   <Header />
+  <PageSchema kind="condition" title="Trauma & PTSD Treatment in Connecticut" topic="Post-Traumatic Stress Disorder (PTSD)" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- HERO -->

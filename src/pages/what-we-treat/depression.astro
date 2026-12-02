@@ -8,6 +8,7 @@ import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
 import Photo from "../../components/Photo.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const canonical = "https://www.hopewellhealthsolutions.com/what-we-treat/depression/";
 
@@ -83,6 +84,7 @@ const faqSchema = {
 
 <Base title="Depression Treatment in CT | Hopewell Health Solutions" description="Depression treatment at Hopewell Health Solutions in Glastonbury, Westbrook & West Hartford, CT — therapy, medication management, TMS for lasting relief, including treatment-resistant depression. In person & telehealth." canonical={canonical}>
   <Header />
+  <PageSchema kind="condition" title="Depression Treatment in Connecticut" topic="Depression" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- HERO -->

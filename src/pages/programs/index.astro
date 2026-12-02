@@ -5,6 +5,7 @@ import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const canonical = "https://www.hopewellhealthsolutions.com/programs/";
 
@@ -49,6 +50,7 @@ const Card = "group rounded-2xl bg-white border border-line p-6 hover:border-azu
 
 <Base title="Mental Health Programs in CT | Hopewell Health Solutions" description="Mental health programs at Hopewell Health Solutions in Connecticut — IOP, PHP, medication management & counseling for children, teens & adults, including specialized women's, teen, first responder & addiction programs. In person & telehealth." canonical={canonical}>
   <Header />
+  <PageSchema kind="program" title="Mental Health Programs in Connecticut" items={[...iop, ...more].map((i) => ({ name: i.t, href: i.href }))} />
 
   <!-- HERO -->
   <section class="bg-crema">

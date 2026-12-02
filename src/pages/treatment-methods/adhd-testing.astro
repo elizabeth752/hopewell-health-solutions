@@ -7,6 +7,7 @@ import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const heroUsps = [
   { icon: "users", t: "Personalized evaluation for children, teens & adults" },
@@ -71,6 +72,7 @@ const faqSchema = {
 
 <Base title="ADHD Testing & Evaluation in CT | Hopewell Health Solutions" description="ADHD testing at Hopewell Health Solutions in Glastonbury, Westbrook & West Hartford, CT — personalized evaluations for children, teens & adults. Clinical interview, rating scales & a computerized assessment. Clear, tailored recommendations.">
   <Header />
+  <PageSchema kind="method" type="MedicalTest" title="ADHD Testing & Evaluation in Connecticut" topic="ADHD Testing & Evaluation" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- HERO -->

@@ -8,6 +8,7 @@ import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
 import Photo from "../../components/Photo.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const canonical = "https://www.hopewellhealthsolutions.com/what-we-treat/bipolar/";
 
@@ -84,6 +85,7 @@ const faqSchema = {
 
 <Base title="Bipolar Disorder Treatment in CT | Hopewell Health Solutions" description="Bipolar disorder treatment at Hopewell Health Solutions in Glastonbury, Westbrook & West Hartford, CT — expert medication management, therapy & structured support for lasting stability. In person & telehealth." canonical={canonical}>
   <Header />
+  <PageSchema kind="condition" title="Bipolar Disorder Treatment in Connecticut" topic="Bipolar Disorder" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- HERO -->

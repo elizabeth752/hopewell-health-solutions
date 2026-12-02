@@ -8,6 +8,7 @@ import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
 import Photo from "../../components/Photo.astro";
+import PageSchema from "../../components/PageSchema.astro";
 
 const canonical = "https://www.hopewellhealthsolutions.com/what-we-treat/ocd/";
 
@@ -84,6 +85,7 @@ const faqSchema = {
 
 <Base title="OCD Treatment in CT | Hopewell Health Solutions" description="OCD treatment at Hopewell Health Solutions in Glastonbury, Westbrook & West Hartford, CT — ERP therapy, medication management, and TMS (FDA-cleared for OCD). In person & telehealth." canonical={canonical}>
   <Header />
+  <PageSchema kind="condition" title="OCD Treatment in Connecticut" topic="Obsessive-Compulsive Disorder (OCD)" />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
 
   <!-- HERO -->
