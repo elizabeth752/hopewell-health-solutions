@@ -64,6 +64,17 @@ function imageDimensions() {
   };
 }
 
+// Sitemap <lastmod> (ClickUp 1dfm34y8my7): every blog post file in src/data/posts/ carries its own dateModified
+// (datePublished as fallback), so each /post/<slug>/ entry gets that date. Other pages have no reliable edit date,
+// so they stay without <lastmod> rather than getting a guessed one.
+const postsDir = new URL('./src/data/posts/', import.meta.url);
+const postLastmod = new Map();
+for (const file of (await readdir(postsDir)).filter((f) => f.endsWith('.js'))) {
+  const { default: post } = await import(new URL(file, postsDir).href);
+  const date = post.dateModified || post.datePublished;
+  if (post.slug && /^\d{4}-\d{2}-\d{2}$/.test(date || '')) postLastmod.set(post.slug, date);
+}
+
 // https://astro.build/config
 export default defineConfig({
   site: 'https://www.hopewellhealthsolutions.com',
@@ -74,7 +85,14 @@ export default defineConfig({
   devToolbar: { enabled: false },
   integrations: [
     // Exclude internal /review/ pages and the /home-b/ design proposal (noindex) from the public sitemap
-    sitemap({ filter: (page) => !page.includes('/review') && !page.includes('/home-b') && !page.includes('/thank-you') }),
+    sitemap({
+      filter: (page) => !page.includes('/review') && !page.includes('/home-b') && !page.includes('/thank-you'),
+      serialize(item) {
+        const slug = item.url.match(/\/post\/([^/]+)\/$/)?.[1];
+        if (slug && postLastmod.has(slug)) item.lastmod = postLastmod.get(slug);
+        return item;
+      },
+    }),
     imageDimensions(),
   ],
   vite: {
