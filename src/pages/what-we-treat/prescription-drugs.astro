@@ -8,6 +8,7 @@ import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
 import AddictionCare from "../../components/AddictionCare.astro";
+import Photo from "../../components/Photo.astro";
 
 const heroUsps = [
   { icon: "shield", t: "Board-certified mental health & addiction specialists" },
@@ -160,7 +161,7 @@ const faqSchema = {
 
   <!-- QUOTE BAND -->
   <section class="relative">
-    <img src="/Assets/team%20together%202.webp" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
+    <Photo name="team-together" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" sizes="100vw" />
     <div class="absolute inset-0 bg-ink/80"></div>
     <div class="relative mx-auto max-w-3xl px-5 py-20 text-center">
       <p class="font-display text-2xl sm:text-3xl text-white italic leading-snug">“No matter the severity, treatment is available and effective.”</p>

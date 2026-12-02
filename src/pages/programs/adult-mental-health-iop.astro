@@ -8,6 +8,7 @@ import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
 import MediaStrip from "../../components/MediaStrip.astro";
 import ServicesGrid from "../../components/ServicesGrid.astro";
+import Photo from "../../components/Photo.astro";
 
 // The 4 agreed USPs — shown in the hero.
 const heroUsps = [
@@ -180,7 +181,7 @@ const faqs = [
 
   <!-- QUOTE BAND (white text over image) -->
   <section class="relative">
-    <img src="/Assets/team%20together%202.webp" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" />
+    <Photo name="team-together" alt="" aria-hidden="true" class="absolute inset-0 h-full w-full object-cover" sizes="100vw" />
     <div class="absolute inset-0 bg-ink/80"></div>
     <div class="relative mx-auto max-w-3xl px-5 py-20 text-center">
       <p class="font-display text-2xl sm:text-3xl text-white leading-snug">Caring for your mental health is an act of strength, not weakness. You’ve carried a lot — you don’t have to carry it alone.</p>
