@@ -52,6 +52,8 @@
   /* Warm accents — used sparingly to vary the blue (ties to GBP gold + a calm sage) */
   --color-gold: #b6863c;        /* warm gold accent */
   --color-gold-light: #f3e8d2;  /* gold tint */
+  --color-gold-ink: #85612a;    /* gold for text: 5.6:1 on white, 5.0:1 on crema (WCAG AA) */
+  --color-star: #9a6000;        /* rating stars: 5.2:1 on white, 4.6:1 on crema */
   --color-sage: #5c7c6b;        /* muted sage accent */
   --color-sage-light: #e4ece6;  /* sage tint */
 
@@ -84,3 +86,8 @@
     font-weight: 400; /* Baskervville ships a single weight */
   }
 }
+
+/* WCAG AA color contrast (Dec 2026): the brand gold #b6863c is only 3.25:1 on white and 2.91:1 on crema,
+   so gold text uses the darker gold ink. Rules, dots and fills keep the brand gold. Unlayered so it wins
+   over the generated utility. */
+.text-gold { color: var(--color-gold-ink); }
