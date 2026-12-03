@@ -36,7 +36,7 @@ const seekHelp = [
   { t: "You suspect bipolar but have never been evaluated", icon: "clipboard" },
   { t: "Current treatment isn’t keeping you stable", icon: "refresh" },
 ];
-const toneMap = { azul: "bg-azul-light text-azul", gold: "bg-gold-light text-gold", sage: "bg-sage-light text-sage" };
+const toneMap = { azul: "bg-azul-light text-azul", gold: "bg-gold-light text-gold-dark", sage: "bg-sage-light text-sage" };
 const approach = [
   { icon: "pill", tone: "azul", t: "Medication management & mood stabilization", d: "Careful, expert prescribing — mood stabilizers and other medications — to even out the highs and lows, with close follow-up as we find the right fit.", href: "/programs/medication-management/" },
   { icon: "brain", tone: "gold", t: "Therapy & psychoeducation", d: "Therapy to recognize early warning signs, manage triggers, and build steady routines — so episodes become more predictable and less disruptive.", href: "/programs/counseling/" },
@@ -241,7 +241,7 @@ const faqSchema = {
   <section class="bg-crema">
     <div class="mx-auto max-w-6xl px-5 py-16 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-start">
       <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold">Insurance accepted</p>
+        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">Insurance accepted</p>
         <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Most major PPO plans accepted</h2>
         <p class="mt-3 text-muted max-w-xl">We’re in-network with most major PPO plans (we don’t accept Medicaid / HUSKY). Our team verifies your benefits at no cost — before you commit to anything.</p>
         <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">

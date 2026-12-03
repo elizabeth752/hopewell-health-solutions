@@ -83,10 +83,10 @@ const videoSchema = {
   <section class="bg-crema">
     <div class="mx-auto max-w-4xl px-5 py-16 text-center">
       <nav class="text-xs text-muted mb-5"><a href="/" class="hover:text-azul">Home</a> / <span class="text-ink">Testimonials</span></nav>
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold">In their words</p>
+      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">In their words</p>
       <h1 class="mt-3 font-display text-4xl sm:text-5xl text-ink">Testimonials &amp; Reviews</h1>
       <div class="mx-auto mt-5 h-px w-16 bg-gold"></div>
-      <p class="mt-5 inline-flex items-center gap-2 text-muted"><Fragment set:html={googleG} /> <span class="text-gold">★★★★★</span> <strong class="text-ink">4.8</strong> · 368 Google reviews</p>
+      <p class="mt-5 inline-flex items-center gap-2 text-muted"><Fragment set:html={googleG} /> <span class="text-gold-dark">★★★★★</span> <strong class="text-ink">4.8</strong> · 368 Google reviews</p>
       <p class="mx-auto mt-6 max-w-3xl text-ink leading-relaxed text-[17px]">When we say that we’re Connecticut’s most trusted outpatient mental health team, we really mean it. But we know that the most powerful words come from the incredible people who have already taken part in our programs. See what they have to say about how we’ve helped them find stability, community, and the fulfilled lives they deserve.</p>
     </div>
   </section>
@@ -147,7 +147,7 @@ const videoSchema = {
 
       {/* featured */}
       <figure class="mx-auto mt-10 max-w-3xl rounded-3xl bg-white border border-line p-8 text-center">
-        <div class="text-gold">★★★★★</div>
+        <div class="text-gold-dark">★★★★★</div>
         <blockquote class="mt-4 font-display text-xl sm:text-2xl text-ink leading-snug">“{featured.text}”</blockquote>
         <figcaption class="mt-4 text-sm text-muted"><span class="font-semibold text-ink">{initials(featured.name)}</span> · {featured.meta}</figcaption>
       </figure>
@@ -156,7 +156,7 @@ const videoSchema = {
       <div class="mt-8 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {reviews.map((r) => (
           <figure class="flex flex-col rounded-2xl bg-white border border-line p-6">
-            <div class="text-gold text-sm">★★★★★</div>
+            <div class="text-gold-dark text-sm">★★★★★</div>
             <blockquote class="mt-3 text-ink leading-relaxed text-[15px] flex-1">“{r.text}”</blockquote>
             <figcaption class="mt-4 text-sm text-muted"><span class="font-semibold text-ink">{initials(r.name)}</span> · {r.meta}</figcaption>
           </figure>
