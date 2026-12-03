@@ -112,7 +112,8 @@ const westbrookBlocks = [
       "The Women’s Wellness IOP was the first program at our <a class='inl' href='/location/westbrook-ct/'>Westbrook office</a> at 70 Essex Road, which opened on September 28, 2026. It brings in-person women’s mental health care to the shoreline, so women from Westbrook, Old Saybrook, Clinton, Niantic, Madison, Guilford and Branford no longer have to drive to Hartford County for an intensive program.",
       "The Westbrook group meets Monday–Thursday mornings, 9 AM–12 PM. We welcomed the community to an open house in October, and a second women’s group is planned as the program grows. The Westbrook office also offers 1:1 therapy and medication management, so women can step down to <a class='inl' href='/programs/counseling/'>weekly therapy</a> with the same team after the program ends.",
     ],
-    aside: { type: "img", src: W + "therapy-room-shore.webp", alt: "A therapy room with shoreline artwork at Hopewell's Westbrook office", cap: "Westbrook office · 70 Essex Road" } },
+    // Program photo sent by TJ (client), "Womens Wellness Westbrook IOP", 2026-11-19.
+    aside: { type: "img", src: P + "womens-wellness-circle-goals.webp", alt: "Women talking and laughing together in the Women's Wellness IOP group room at Hopewell's Westbrook office", cap: "Women’s Wellness IOP · Westbrook, 70 Essex Road" } },
 ];
 
 const faqs: [string, string][] = [
@@ -235,7 +236,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", name:
 
     <Prose blocks={includesBlocks} startTone={1} />
     <ModalitiesOutcomes modalities={modalities} outcomes={outcomes} oHeading="What we work on together" note="Plus <a class='inl' href='/programs/medication-management/'>medication management</a> &amp; additional <a class='inl' href='/treatment-methods/therapeutic-treatments/'>therapeutic treatments</a>." tone="white" />
-    <Quote text="When we invest in women, we invest in our future." cite="Dr. Kristine Schlichting, Founder" img={P + "group-room-bright.webp"} />
+    <Quote text="When we invest in women, we invest in our future." cite="Dr. Kristine Schlichting, Founder" img={P + "womens-wellness-circle-room.webp"} />
     <Prose blocks={westbrookBlocks} startTone={1} />
 
     <!-- 6. Meet the team -->
