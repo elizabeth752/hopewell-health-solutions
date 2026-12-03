@@ -21,7 +21,7 @@ const BODY_IMAGES = {
   ],
   "what-is-a-partial-hospitalization-program-php": [
     { src: `${H}php-group-room.webp`, alt: "The partial hospitalization program (PHP) group room at Hopewell Health Solutions in Connecticut", afterHeading: "What to Expect in a PHP" },
-    { src: `${H}group-lounge-beach-mural.webp`, alt: "Day-program lounge with a beach mural and circle seating at Hopewell Health Solutions", afterHeading: "Why PHP Matters" },
+    { src: `${H}group-lounge-beach-mural.webp`, alt: "Group room with a beach mural and circle seating at Hopewell's Westbrook office", afterHeading: "Why PHP Matters" },
   ],
   "php-vs-iop-which-level-of-care-is-right-for-you": [
     { src: `${H}east-hampton-waiting-room-2.webp`, alt: "Open treatment space at Hopewell's East Hampton, CT office", afterHeading: "What Is a Partial Hospitalization Program" },

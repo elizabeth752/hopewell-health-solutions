@@ -76,6 +76,7 @@ export const locations = [
     // Photos supplied by TJ (client), 2026-10-02.
     photoDir: "/Assets/locations/1420-main",
     photos: [
+      ["exterior-autumn.webp", "The South Glastonbury office building at 1420 Main Street"],
       ["sg-front-desk.webp", "Front desk and waiting area at the South Glastonbury office"],
       ["sg-reception.webp", "Welcome window and reception at the South Glastonbury office"],
       ["sg-waiting-room.webp", "Waiting room at the South Glastonbury office"],
@@ -180,6 +181,8 @@ export const locations = [
       ["beach-group.webp", "The shoreline near our Westbrook office"],
       ["beach-pier.webp", "A walk out on the pier along the Westbrook shore"],
       ["sitting-room.webp", "Sitting room with a window view in Westbrook"],
+      ["group-room.webp", "The IOP group room at the Westbrook office, with circle seating and a screen"],
+      ["group-room-lights.webp", "The Westbrook group room with string lights, plants and a sitting area"],
     ],
     // Open house, transcribed from the client's flyer ("Open House Invite - version 1").
     // Shown on the page and in WestbrookLauncher until the end of event day, Connecticut time.
