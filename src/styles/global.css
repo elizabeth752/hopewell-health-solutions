@@ -55,9 +55,10 @@
   --color-sage: #5c7c6b;        /* muted sage accent */
   --color-sage-light: #e4ece6;  /* sage tint */
 
-  /* Type — Baskervville (serif, headings) + Urbanist (sans, body) */
+  /* Type — Urbanist for headings and body, the same as the redesigned homepage (2026-12-03).
+     Baskervville is still loaded for the few italic accents the homepage uses. */
   --font-sans: "Urbanist", system-ui, sans-serif;
-  --font-display: "Baskervville", Georgia, serif;
+  --font-display: "Urbanist", system-ui, sans-serif;
 }
 
 /* Base element defaults live in @layer base so Tailwind utility classes
@@ -81,6 +82,11 @@
     font-family: var(--font-display);
     color: var(--color-ink);
     line-height: 1.15;
-    font-weight: 400; /* Baskervville ships a single weight */
+    letter-spacing: -0.015em;
+    font-weight: 800; /* homepage: h1/h2 Urbanist 800, h3/h4 700 */
   }
+  h3, h4 { font-weight: 700; }
+  /* Non-heading text set in the display face (stats, pull quotes): bold like the homepage.
+     Base layer, so any font-weight utility on the element still wins. */
+  .font-display:not(h1, h2, h3, h4) { font-weight: 700; }
 }
