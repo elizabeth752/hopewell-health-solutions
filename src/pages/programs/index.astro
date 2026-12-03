@@ -23,6 +23,7 @@ import { PHONE } from "../../data/site.js";
 import OfficeFinder from "../../components/hw/OfficeFinder.astro";
 import { locations } from "../../data/locations.js";
 import ClosingCta from "../../components/hw/ClosingCta.astro";
+import Outcomes from "../../components/hw/Outcomes.astro";
 import "../../styles/pages/programs.css";
 import "../../styles/pages/hubs.css";
 import "../../styles/pages/seo.css";
@@ -310,6 +311,9 @@ const itemList = { "@context": "https://schema.org", "@type": "ItemList", name: 
         </ol>
       </div>
     </section>
+
+    <!-- 6. 2026 clinical outcomes (TJ's outcome data, 2026-12-03) -->
+    <Outcomes />
 
     <OfficeFinder />
 

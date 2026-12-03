@@ -1,0 +1,84 @@
+---
+/* 2026 clinical outcomes (client-supplied: TJ's "2026 Outcome Data Executive Summary" PDF, Slack from Heather
+   2026-12-03). KB rule: outcome numbers only from a client source, so every figure here is copied from that PDF.
+   The "improvement" % is the PDF's own figure (average per-client change), not computed from the two means. */
+interface Props { tone?: "navy" | "white" | "stone" | "mist"; heading?: string; lede?: string }
+const {
+  tone = "navy",
+  heading = "Our 2026 Clinical Outcomes",
+  lede = "We measure symptoms when someone starts with us and again at discharge, using standard clinical questionnaires. Here is what changed on average in 2026 across our adult and youth programs.",
+} = Astro.props;
+
+// max = top of each questionnaire's scale, so the bars are drawn to scale.
+const measures = [
+  { t: "Depression", tool: "PHQ-9", pct: "58.6%", word: "lower", a: 17.12, b: 6.28, max: 27, from: "Moderately severe", to: "Mild" },
+  { t: "Anxiety", tool: "GAD-7", pct: "56.3%", word: "lower", a: 16.88, b: 5.9, max: 21, from: "Severe", to: "Mild" },
+  { t: "Trauma", tool: "PCL-5", pct: "57.6%", word: "lower", a: 38.79, b: 18.17, max: 80, from: "Above PTSD cutoff", to: "Below cutoff" },
+  { t: "Well-being", tool: "WHO-5", pct: "86.7%", word: "higher", a: 7.95, b: 17.23, max: 25, from: "Low", to: "Positive" },
+];
+const w = (v: number, max: number) => `${Math.max(4, Math.round((v / max) * 100))}%`;
+---
+<section class={`section is-${tone} oc`} id="outcomes" aria-labelledby="oc-h">
+  <div class="container">
+    <div class="sec-head">
+      <h2 id="oc-h">{heading}</h2>
+      <p class="lede" set:html={lede} />
+    </div>
+    <ul class="oc-grid">
+      {measures.map((m) => (
+        <li class="oc-card">
+          <p class="oc-k">{m.t} <span>{m.tool}</span></p>
+          <p class="oc-pct">{m.pct}<small>{m.word}</small></p>
+          <div class="oc-bars" role="img" aria-label={`${m.t}: average ${m.tool} score ${m.a} at intake, ${m.b} at discharge`}>
+            <span class="oc-row"><span class="oc-lab">Start</span><span class="oc-track"><span class="oc-bar is-in" style={`width:${w(m.a, m.max)}`} /></span><span class="oc-v">{m.a.toFixed(2)}</span></span>
+            <span class="oc-row"><span class="oc-lab">End</span><span class="oc-track"><span class="oc-bar is-out" style={`width:${w(m.b, m.max)}`} /></span><span class="oc-v">{m.b.toFixed(2)}</span></span>
+          </div>
+          <p class="oc-shift">{m.from} <span aria-hidden="true">→</span><span class="sr-only">to</span> {m.to}</p>
+        </li>
+      ))}
+    </ul>
+    <div class="oc-strip">
+      <p><strong>85–95%</strong> IOP attendance every month, May to November</p>
+      <p><strong>100%</strong> of measures improved, in every adult and youth program</p>
+      <p><strong>33.4%</strong> lower trauma symptoms for teens and tweens (CPSS-V)</p>
+    </div>
+    <p class="oc-note">Source: Hopewell Health Solutions 2026 clinical outcomes summary. Average scores at intake and at discharge, 2026. Individual results vary.</p>
+  </div>
+</section>
+
+<style>
+  .oc-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; }
+  .oc-card { display: flex; flex-direction: column; gap: 12px; padding: 24px 22px; border-radius: var(--hw-radius); background: rgba(255,255,255,.06); border: 1px solid rgba(156,195,234,.22); }
+  .oc-k { font-family: var(--hw-head); font-weight: 800; font-size: 19px; color: #fff; }
+  .oc-k span { display: block; margin-top: 2px; font-family: inherit; font-weight: 600; font-size: 13px; letter-spacing: .06em; color: var(--hw-sky); }
+  .oc-pct { font-family: var(--hw-head); font-weight: 800; font-size: clamp(40px, 3.6vw, 52px); line-height: 1; color: #fff; }
+  .oc-pct small { display: block; margin-top: 6px; font-size: 15px; font-weight: 700; color: #dce6f1; }
+  .oc-bars { display: grid; gap: 8px; }
+  .oc-row { display: grid; grid-template-columns: 40px 1fr 42px; align-items: center; gap: 8px; font-size: 13.5px; color: #dce6f1; }
+  .oc-track { height: 12px; border-radius: 99px; background: rgba(255,255,255,.1); overflow: hidden; }
+  .oc-bar { display: block; height: 100%; border-radius: 99px; }
+  .oc-bar.is-in { background: #8aa1b8; }
+  .oc-bar.is-out { background: var(--hw-sky); }
+  .oc-v { text-align: right; font-variant-numeric: tabular-nums; font-weight: 700; color: #fff; }
+  .oc-shift { margin-top: auto; padding-top: 12px; border-top: 1px solid rgba(156,195,234,.2); font-size: 14.5px; font-weight: 600; color: #dce6f1; }
+  .oc-strip { margin-top: 18px; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .oc-strip p { padding: 18px 20px; border-radius: var(--hw-radius); background: rgba(255,255,255,.06); border: 1px solid rgba(156,195,234,.22); font-size: 15.5px; line-height: 1.45; color: #dce6f1; }
+  .oc-strip strong { display: block; font-family: var(--hw-head); font-weight: 800; font-size: 28px; color: #fff; }
+  .oc-note { margin-top: 18px; font-size: 13.5px; color: #b9c9da; }
+  /* Light tones */
+  :global(.hw .is-white) .oc-card, :global(.hw .is-stone) .oc-card, :global(.hw .is-mist) .oc-card,
+  :global(.hw .is-white) .oc-strip p, :global(.hw .is-stone) .oc-strip p, :global(.hw .is-mist) .oc-strip p { background: #fff; border-color: var(--hw-line); }
+  @media (max-width: 999px) { .oc-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 640px) {
+    .oc-grid { gap: 10px; }
+    .oc-card { padding: 16px 14px; gap: 8px; }
+    .oc-k { font-size: 16px; }
+    .oc-pct { font-size: 34px; }
+    .oc-pct small { font-size: 13px; }
+    .oc-row { grid-template-columns: 34px 1fr 34px; font-size: 12px; gap: 6px; }
+    .oc-shift { font-size: 12.5px; padding-top: 8px; }
+    .oc-strip { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+    .oc-strip p { padding: 14px 16px; font-size: 14.5px; }
+    .oc-strip strong { font-size: 24px; }
+  }
+</style>
