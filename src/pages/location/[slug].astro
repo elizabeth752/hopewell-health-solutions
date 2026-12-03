@@ -143,7 +143,7 @@ const featureFirst = l.photos && l.photos.length % 2 === 1;
         <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Visit us</p>
         <h2 class="mt-3 font-display text-3xl sm:text-4xl text-ink">The {l.name} office</h2>
         <div class="mt-4 h-px w-16 bg-azul/40"></div>
-        <p class="mt-5 text-ink leading-relaxed text-[17px]">{l.blurb}</p>
+        <p class="mt-5 text-ink leading-relaxed text-[17px]" set:html={l.blurb} />
         <div class="mt-6 space-y-3 text-ink">
           <p class="flex items-start gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-azul-light text-azul"><Icon name="pin" class="h-5 w-5" /></span><span class="pt-1.5"><span class="font-semibold">Address:</span> {fullAddress}</span></p>
           <p class="flex items-start gap-3"><span class="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-azul-light text-azul"><Icon name="phone" class="h-5 w-5" /></span><span class="pt-1.5"><span class="font-semibold">Phone:</span> <a href="tel:8607351448" class="text-azul font-semibold">(860) 735-1448</a></span></p>
