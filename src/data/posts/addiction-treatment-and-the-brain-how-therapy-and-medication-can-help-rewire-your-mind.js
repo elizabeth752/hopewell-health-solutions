@@ -5,7 +5,7 @@ export default {
   metaDescription: "Addiction physically changes the brain, but with the right treatment it can heal. How therapy and medication help rewire the mind and support recovery.",
   category: "Medication & Psychiatry",
   excerpt: "Addiction reshapes the brain's reward system, but therapy and medication can help rewire it and support lasting recovery.",
-  heroImage: "/Assets/Blogs/addiction-treatment-and-the-brain-how-therapy-and-medication-can-help-rewire-your-mind.webp",
+  heroImage: "/Assets/2780805.webp",
   authorSlug: "tracy-sibley-pmhnp-bc-aprn",
   reviewerSlug: "kristine-a-schlichting-ph-d",
   datePublished: "2024-10-16",
