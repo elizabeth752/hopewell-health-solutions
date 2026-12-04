@@ -557,7 +557,9 @@
   /* 2026-12-04 (user: no white space under the photo): the photo now stretches to the card column's height, so both
      columns end on the same line; min-height keeps it near-square when a tab has only one or two cards. */
   .hw .ph-panel { align-items: stretch; }
-  .hw .ph-panel-media { min-height: 380px; aspect-ratio: auto; margin: clamp(24px, 3vw, 36px) 0 clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px); border-radius: 20px; overflow: hidden; }
+  .hw .ph-panel-media { min-height: 340px; aspect-ratio: auto; margin: clamp(24px, 3vw, 36px) 0 clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px); border-radius: 20px; overflow: hidden; }
+  /* Tabs with one or two programs: the cards grow to the photo's height, so neither column leaves a gap. */
+  .hw .ph-rows { flex: 1; grid-auto-rows: 1fr; }
   .hw .ph-panel-cap { padding: 50px 20px 18px; }
   .hw .ph-panel-cap h3 { font-size: 22px; }
 }
