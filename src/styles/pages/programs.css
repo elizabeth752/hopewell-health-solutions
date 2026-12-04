@@ -554,8 +554,10 @@
    full panel height. It keeps a 4:5 frame at the top of the panel, inset with the same padding and radius as the cards,
    so its edges line up. Row thumbnails are a fixed square instead of stretching with tall rows. */
 @media (min-width: 900px) {
-  .hw .ph-panel { align-items: start; }
-  .hw .ph-panel-media { min-height: 0; aspect-ratio: 1 / 1; margin: clamp(24px, 3vw, 36px) 0 clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px); border-radius: 20px; overflow: hidden; }
+  /* 2026-12-04 (user: no white space under the photo): the photo now stretches to the card column's height, so both
+     columns end on the same line; min-height keeps it near-square when a tab has only one or two cards. */
+  .hw .ph-panel { align-items: stretch; }
+  .hw .ph-panel-media { min-height: 380px; aspect-ratio: auto; margin: clamp(24px, 3vw, 36px) 0 clamp(24px, 3vw, 36px) clamp(24px, 3vw, 36px); border-radius: 20px; overflow: hidden; }
   .hw .ph-panel-cap { padding: 50px 20px 18px; }
   .hw .ph-panel-cap h3 { font-size: 22px; }
 }
