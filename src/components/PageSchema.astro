@@ -19,13 +19,14 @@ const SITE = "https://www.hopewellhealthsolutions.com";
 const { kind, title, topic = title, type, items } = Astro.props;
 const url = SITE + Astro.url.pathname;
 const org = { "@type": "MedicalOrganization", "@id": `${SITE}/#organization`, name: "Hopewell Health Solutions", url: `${SITE}/` };
+const orgRef = { "@id": org["@id"] };
 const aboutType = type ?? (kind === "condition" ? "MedicalCondition" : "MedicalTherapy");
 const isHub = !!items?.length;
 const about = isHub
   ? items.map((i) => ({ "@type": i.type ?? aboutType, name: i.name, ...(i.href ? { url: SITE + i.href } : {}) }))
   : { "@type": aboutType, ...(kind === "program" ? { "@id": `${url}#therapy` } : {}), name: topic };
-const page: Record<string, unknown> = { "@type": "MedicalWebPage", "@id": `${url}#webpage`, name: title, url, inLanguage: "en-US", about, publisher: org };
-const graph: Record<string, unknown>[] = [page];
+const page: Record<string, unknown> = { "@type": "MedicalWebPage", "@id": `${url}#webpage`, name: title, url, inLanguage: "en-US", about, publisher: orgRef };
+const graph: Record<string, unknown>[] = [page, org];
 if (kind === "program" && !isHub) {
   page.mainEntity = { "@id": `${url}#service` };
   graph.push({
@@ -34,7 +35,7 @@ if (kind === "program" && !isHub) {
     name: topic,
     serviceType: topic,
     url,
-    provider: org,
+    provider: orgRef,
     areaServed: { "@type": "State", name: "Connecticut" },
   });
 }

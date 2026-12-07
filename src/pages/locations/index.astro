@@ -2,6 +2,7 @@
 import HeroCreds from "../../components/hw/HeroCreds.astro";
 import Team from "../../components/hw/Team.astro";
 import Base from "../../layouts/Base.astro";
+import CrumbSchema from "../../components/CrumbSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -94,12 +95,14 @@ const faqs = [
 const schema = {
   "@context": "https://schema.org",
   "@type": "MedicalOrganization",
+  "@id": "https://www.hopewellhealthsolutions.com/#organization",
   name: "Hopewell Health Solutions",
-  url: canonical,
+  url: "https://www.hopewellhealthsolutions.com/",
   location: locations.map((l) => ({
     "@type": "MedicalClinic",
+    "@id": `https://www.hopewellhealthsolutions.com/location/${l.slug}/#clinic`,
     name: `Hopewell Health Solutions, ${l.name}`,
-    url: `https://www.hopewellhealthsolutions.com/location/${l.slug}`,
+    url: `https://www.hopewellhealthsolutions.com/location/${l.slug}/`,
     ...(l.phone ? { telephone: l.phone } : {}),
     address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.city, addressRegion: "CT", postalCode: l.zip, addressCountry: "US" },
     geo: { "@type": "GeoCoordinates", latitude: l.lat, longitude: l.lng },
@@ -157,6 +160,7 @@ const faqsHtml = faqs.map(([q, a]) => [q, a
 
 <Base title="Mental Health Clinics in Connecticut | 6 Hopewell Offices" description="Six Hopewell offices in Glastonbury, South Glastonbury, West Hartford, East Hampton and Westbrook, CT. See which programs each offers. Check coverage." canonical={canonical} image={P + "downtown-glastonbury-sign.webp"}>
   <Header />
+  <CrumbSchema items={[["Locations", "/locations/"]]} />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Hopewell Health Solutions locations", itemListElement: locations.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: `Hopewell Health Solutions ${l.name}`, url: `https://www.hopewellhealthsolutions.com/location/${l.slug}/` })) })} />
   <main id="main" tabindex="-1" class="hw">

@@ -322,7 +322,7 @@ const schema = {
   image: [PAGE.hero[0], ...gallery.slice(0, 2).map(([src]) => src)].map((src) => "https://www.hopewellhealthsolutions.com" + src),
   address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.city, addressRegion: "CT", postalCode: l.zip, addressCountry: "US" },
   geo: { "@type": "GeoCoordinates", latitude: l.lat, longitude: l.lng },
-  parentOrganization: { "@type": "MedicalOrganization", name: "Hopewell Health Solutions" },
+  parentOrganization: { "@type": "MedicalOrganization", "@id": "https://www.hopewellhealthsolutions.com/#organization", name: "Hopewell Health Solutions", url: "https://www.hopewellhealthsolutions.com/" },
   areaServed: l.areas.map((x) => ({ "@type": "City", name: x })),
   medicalSpecialty: ["Psychiatric", "Behavioral"],
   // Matches the Google Business Profiles: Mon to Thu 9 to 8, Fri 9 to 5, closed weekends.

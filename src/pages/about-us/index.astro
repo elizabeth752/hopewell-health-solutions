@@ -9,6 +9,7 @@ import HeroCreds from "../../components/hw/HeroCreds.astro";
 import "../../styles/pages/about.css";
 import "../../styles/pages/hubs.css";
 import Base from "../../layouts/Base.astro";
+import CrumbSchema from "../../components/CrumbSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -157,6 +158,7 @@ const schema = { "@context": "https://schema.org", "@type": "AboutPage", url: ca
 
 <Base title="About Hopewell Health Solutions | Connecticut Mental Health" description="Meet Hopewell Health Solutions: an in-person Connecticut team treating mental health and addiction for all ages across six offices. Our story and leaders." canonical={canonical} image={P + "team-300-hebron.webp"}>
   <Header />
+  <CrumbSchema items={[["About Us", "/about-us/"]]} />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <main id="main" tabindex="-1" class="hw">
     <!-- 1. Hero + form (Corner Canyon navy hub hero) -->

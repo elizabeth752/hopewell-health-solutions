@@ -2,6 +2,7 @@
 import HeroCreds from "../components/hw/HeroCreds.astro";
 import Reviews from "../components/hw/Reviews.astro";
 import Base from "../layouts/Base.astro";
+import CrumbSchema from "../components/CrumbSchema.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Icon from "../components/Icon.astro";
@@ -150,6 +151,7 @@ const ldPage = {
 
 <Base title="Hopewell in the Media: Podcast, News & Experts | Hopewell" description="Listen to the Hopewell podcast, read our articles and press coverage, and contact our Connecticut mental health and addiction experts for interviews.">
   <Header />
+  <CrumbSchema items={[["Media", "/media/"]]} />
   <script type="application/ld+json" set:html={JSON.stringify(ldPage)} />
   <script type="application/ld+json" set:html={JSON.stringify(ldSeries)} />
   <main id="main" tabindex="-1" class="hw">

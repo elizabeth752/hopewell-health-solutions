@@ -99,7 +99,7 @@ const faqs: [string, string][] = [
   ["What if I’m not safe right now?", "Call or text <a class='inl' href='tel:988'>988</a>, call 911, or go to your nearest emergency room. For domestic violence support, call the National Domestic Violence Hotline at <a class='inl' href='tel:18007997233'>1-800-799-7233</a>."],
 ];
 const stories = ["eX6WO-MRdPs", "x6R6XOZmxUQ", "S_CyYMDqEio"].map((id) => VIDEOS.find((v) => v.yt === id)).filter(Boolean);
-const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", name: "Women’s Trauma Intensive Outpatient Program (IOP)", url: SITE + "/programs/womens-trauma-iop/",
+const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id": "https://www.hopewellhealthsolutions.com/programs/womens-trauma-iop/#therapy", name: "Women’s Trauma Intensive Outpatient Program (IOP)", url: SITE + "/programs/womens-trauma-iop/",
   description: "A women-only, trauma-informed intensive outpatient program and trauma recovery program for women in Glastonbury, CT, for healing from past trauma and PTSD symptoms.",
   provider: { "@id": SITE + "/#organization" }, availableAtOrFrom: { "@id": SITE + "/location/glastonbury-ct-2/#clinic" } };
 ---
