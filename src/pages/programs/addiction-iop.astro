@@ -10,6 +10,7 @@
 // behaviors, Westbrook + shoreline, supportive accommodations, family, 14-question FAQ. Brief [confirm] items written
 // neutrally (detox policy, accommodations details, Westbrook start date).
 import Base from "../../layouts/Base.astro";
+import PageSchema from "../../components/PageSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -124,6 +125,7 @@ const stories = STORIES.filter((v) => ["7ISgjKEBoZo", "uIlSCS7clwE"].includes(v.
 <Base title="Addiction IOP in Glastonbury & Westbrook, CT | Hopewell" description="In-person addiction IOP in Glastonbury and Westbrook, CT for alcohol and drug use, with therapy, psychiatry and MAT. Keep working while you recover." image={P + "iop-group-room-lights.webp"}>
   <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
   <Header />
+  <PageSchema kind="program" title="Addiction IOP in Glastonbury & Westbrook, CT" topic="Addiction and Substance Use Intensive Outpatient Program (IOP)" />
   <main id="main" tabindex="-1" class="hw">
     <ServiceHero
       crumbs={[{ label: "Programs", href: "/programs/" }, { label: "IOP", href: "/programs/intensive-outpatient-program/" }, { label: "Addiction and Substance Use IOP" }]}

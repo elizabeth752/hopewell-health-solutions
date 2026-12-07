@@ -3,6 +3,7 @@
 // KB §1 (no unsourced "only" claims): "the only private IOP in CT that's Joint Commission Accredited" → "Joint Commission
 // Accredited (Gold Seal of Approval)" in the hero, cards, FAQ and meta description. Insurance wording made positive.
 import Base from "../../layouts/Base.astro";
+import PageSchema from "../../components/PageSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -91,6 +92,7 @@ const stories = STORIES.filter((v) => ["awy7nfDgC0k", "uIlSCS7clwE", "x6R6XOZmxU
 
 <Base title="Intensive Outpatient Program (IOP) in CT | Hopewell" description="In-person IOP for adults, teens and women in Glastonbury, South Glastonbury and Westbrook, CT. Structured care that fits around work or school. Check coverage." image="/Assets/AdobeStock_542909901.webp">
   <Header />
+  <PageSchema kind="program" title="Intensive Outpatient Program (IOP) in Connecticut" topic="Intensive Outpatient Program (IOP)" />
   <main id="main" tabindex="-1" class="hw" data-pgx>
     <ServiceHero
       crumbs={[{ label: "Programs", href: "/programs/" }, { label: "IOP" }]}

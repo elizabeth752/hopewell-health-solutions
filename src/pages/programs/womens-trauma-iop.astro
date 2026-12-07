@@ -4,6 +4,7 @@
 // (women). Mood/anxiety/life-transition terms belong to /programs/womens-wellness-iop/.
 // All earlier live copy kept. [confirm] items (locations beyond 300 Hebron, EMDR) written from current site copy.
 import Base from "../../layouts/Base.astro";
+import PageSchema from "../../components/PageSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -105,6 +106,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", name:
 
 <Base title="Women's Trauma IOP in Connecticut | Hopewell" description="A trauma recovery program for women, by women: a trauma-informed IOP in Connecticut. Heal from past trauma and PTSD with a team you meet in person." image={P + "iop-group-room-lights.webp"}>
   <Header />
+  <PageSchema kind="program" title="Women's Trauma IOP in Connecticut" topic="Women's Trauma Intensive Outpatient Program (IOP)" />
   <script type="application/ld+json" set:html={JSON.stringify(svc)} />
   <main id="main" tabindex="-1" class="hw" data-pgx>
     <!-- 1. Hero + form -->

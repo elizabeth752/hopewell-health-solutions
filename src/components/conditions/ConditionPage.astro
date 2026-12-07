@@ -6,6 +6,7 @@ import AnxietyGraphic from "./AnxietyGraphic.astro";
 import CooccurGraphic from "./CooccurGraphic.astro";
 import BipolarGraphic from "./BipolarGraphic.astro";
 import ConsentMap from "../ConsentMap.astro";
+import PageSchema from "../PageSchema.astro";
 // What We Treat page renderer (2026 redesign, Corner Canyon layout system). Each condition page passes its own copy,
 // verbatim from the previous page, as data: hero, content blocks (in page order), FAQs, insurance/locations/CTA text.
 // Shared tail: levels of care (or the addiction band), programs, team, client stories, press, reviews, insurance
@@ -31,7 +32,7 @@ import { STORIES } from "../../data/videos.js";
 import { GOOGLE } from "../../data/site.js";
 import "../../styles/pages/conditions.css";
 
-const { quoteImg, meta, schemas = [], hero, blocks, faqs, faqHeading, insurance, locLede, cta, short, programs = [], team = [], stories = [], addiction = false, photos = [] } = Astro.props;
+const { quoteImg, meta, schemas = [], hero, blocks, faqs, faqHeading, insurance, locLede, cta, short, programs = [], team = [], stories = [], addiction = false, photos = [], schemaTopic } = Astro.props;
 const progItems = programs.map((k) => PROGRAMS[k]).filter(Boolean);
 const vids = [...stories.map((y) => STORIES.find((v) => v.yt === y)).filter(Boolean), ...STORIES.filter((v) => !stories.includes(v.yt))];
 const bands = ["#2f76c4", "#b6863c", "#5c7c6b", "#0b2f55"];
@@ -53,6 +54,7 @@ const mapsHref = (l) => `https://www.google.com/maps/search/?api=1&query=${encod
 ---
 <Base title={meta.title} description={meta.description} canonical={meta.canonical} image={hero.image}>
   <Header />
+  {schemaTopic && <PageSchema kind="condition" title={hero.h1.replace(/&amp;/g, "&")} topic={schemaTopic} />}
   {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
   <main id="main" tabindex="-1" class="hw">
     <ServiceHero crumbs={[{ label: "What We Treat", href: "/what-we-treat/" }, { label: hero.crumb }]} title={hero.h1} lede={hero.tagline} bullets={hero.bullets} facts={kickFacts} image={hero.image} imagePos={hero.imagePos ?? "center"}>

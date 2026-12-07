@@ -6,6 +6,7 @@
 // 8–12 weeks, parents weekly, Parent Support Group Tue + Parent Night Thu. The brief names East Hampton as the
 // location; the client-confirmed office list puts Teen & Tween IOP at 1420 Main St only, so that is what the page says.
 import Base from "../../layouts/Base.astro";
+import PageSchema from "../../components/PageSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -129,6 +130,7 @@ const serviceLd = { "@context": "https://schema.org", "@type": "MedicalTherapy",
 
 <Base title="Teen IOP for Ages 13–17 in Connecticut | Hopewell" description="In-person intensive outpatient program for teens 13–17 in Glastonbury, CT, with family sessions and school-friendly hours. Check coverage." image="/Assets/Blogs/guide-to-teen-counseling-navigating-challenges-and-promoting-mental-health.webp">
   <Header />
+  <PageSchema kind="program" title="Teen IOP in Connecticut for Ages 13–17" topic="Teen Intensive Outpatient Program (IOP)" />
   <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
   <main id="main" tabindex="-1" class="hw">
     <ServiceHero

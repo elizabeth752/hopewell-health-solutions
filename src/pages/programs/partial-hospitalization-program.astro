@@ -3,6 +3,7 @@
 // Client direction (2026-11-16): PHP runs at 300 Hebron Ave (Downtown Glastonbury); real group-room photos only.
 // KB updates: unsourced "best in the area" tag dropped; reviews show initials only (KB rule); insurance wording positive.
 import Base from "../../layouts/Base.astro";
+import PageSchema from "../../components/PageSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -104,6 +105,7 @@ const stories = STORIES.filter((v) => ["7ISgjKEBoZo", "uIlSCS7clwE", "S_CyYMDqEi
 
 <Base title="Partial Hospitalization Program (PHP) in CT | Hopewell" description="Full-day, in-person PHP in Glastonbury, CT for adults who need more support than IOP, without an overnight stay. Check your coverage today." image="/Assets/Blogs/what-its-really-like-to-go-through-an-iop-program-a-peer-recovery-perspective-hero.webp">
   <Header />
+  <PageSchema kind="program" title="Partial Hospitalization Program (PHP) in Connecticut" topic="Partial Hospitalization Program (PHP)" />
   <main id="main" tabindex="-1" class="hw" data-pgx>
     <ServiceHero
       crumbs={[{ label: "Programs", href: "/programs/" }, { label: "PHP" }]}

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 460" role="img" aria-labelledby="cctitle ccdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="cctitle">Winter blues vs. seasonal affective disorder</title>
+  <desc id="ccdesc">The winter blues are a mild dip in mood that still allows someone to meet deadlines and enjoy friends. Seasonal affective disorder is distressing and overwhelming enough to interfere with daily functioning, returning at the same time each year.</desc>
+  <rect width="1100" height="460" fill="#ffffff"/>
+
+  <text x="50" y="50" font-size="20" font-weight="700" fill="#001d37">Same Season, Different Weight</text>
+  <text x="50" y="74" font-size="14" fill="#5a6b7a">The difference is how strong symptoms are, how long they last, and how much they affect daily life</text>
+
+  <!-- Left card: Winter Blues -->
+  <rect x="60" y="100" width="470" height="330" rx="16" fill="#f5f2eb" stroke="#cfe0c8" stroke-width="2"/>
+  <text x="295" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#3f5a4b">Winter Blues</text>
+  <line x1="120" y1="156" x2="470" y2="156" stroke="#cfe0c8" stroke-width="1.5"/>
+
+  <circle cx="110" cy="190" r="5" fill="#5c7c6b"/>
+  <text x="128" y="195" font-size="14" fill="#001d37">Skips a few workouts, goes to bed earlier</text>
+  <circle cx="110" cy="228" r="5" fill="#5c7c6b"/>
+  <text x="128" y="233" font-size="14" fill="#001d37">Still meets deadlines at work or school</text>
+  <circle cx="110" cy="266" r="5" fill="#5c7c6b"/>
+  <text x="128" y="271" font-size="14" fill="#001d37">Still enjoys time with friends</text>
+  <circle cx="110" cy="304" r="5" fill="#5c7c6b"/>
+  <text x="128" y="309" font-size="14" fill="#001d37">Feels better once spring arrives</text>
+  <circle cx="110" cy="342" r="5" fill="#5c7c6b"/>
+  <text x="128" y="347" font-size="14" fill="#001d37">Not tied to the same weeks every year</text>
+
+  <!-- Right card: SAD -->
+  <rect x="570" y="100" width="470" height="330" rx="16" fill="#1b3e63" stroke="#001d37" stroke-width="2"/>
+  <text x="805" y="140" text-anchor="middle" font-size="17" font-weight="700" fill="#ffffff">Seasonal Affective Disorder</text>
+  <line x1="630" y1="156" x2="980" y2="156" stroke="#9fb6ce" stroke-width="1.5"/>
+
+  <circle cx="620" cy="190" r="5" fill="#b6863c"/>
+  <text x="638" y="195" font-size="14" fill="#ffffff">Stops answering messages for weeks</text>
+  <circle cx="620" cy="228" r="5" fill="#b6863c"/>
+  <text x="638" y="233" font-size="14" fill="#ffffff">Misses work or falls behind at home</text>
+  <circle cx="620" cy="266" r="5" fill="#b6863c"/>
+  <text x="638" y="271" font-size="14" fill="#ffffff">Sleeps far more, still wakes exhausted</text>
+  <circle cx="620" cy="304" r="5" fill="#b6863c"/>
+  <text x="638" y="309" font-size="14" fill="#ffffff">Loses interest in things that matter</text>
+  <circle cx="620" cy="342" r="5" fill="#b6863c"/>
+  <text x="638" y="347" font-size="14" fill="#ffffff">Returns in the same season, year after year</text>
+
+  <text x="50" y="414" font-size="13" fill="#5a6b7a">A diagnosis requires depressive episodes in the same season for at least 2 years in a row.</text>
+</svg>

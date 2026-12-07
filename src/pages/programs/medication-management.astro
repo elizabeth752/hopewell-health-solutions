@@ -3,6 +3,7 @@
 // Client direction (2026-11-16): no group photos on this page; TMS shown only as one card in the continuum.
 // Insurance wording positive (KB). Available at all six offices.
 import Base from "../../layouts/Base.astro";
+import PageSchema from "../../components/PageSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -106,6 +107,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", name:
 
 <Base title="Psychiatric Medication Management in CT | Hopewell" description="Psychiatric evaluations and medication management for children, teens and adults in Glastonbury, Westbrook and nearby CT towns, in person or telehealth." image="/Assets/hhs-2026/westbrook-therapy-office.webp">
   <Header />
+  <PageSchema kind="program" title="Psychiatric Medication Management in Connecticut" topic="Medication Management & Psychiatric Care" />
   <script type="application/ld+json" set:html={JSON.stringify(svc)} />
   <main id="main" tabindex="-1" class="hw" data-pgx>
     <ServiceHero

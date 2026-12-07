@@ -8,6 +8,7 @@
 // weekly, Parent Support Group Tue + Parent Night Thu. The brief names East Hampton; the client-confirmed office list
 // puts Teen & Tween IOP at 1420 Main St only, so that is what the page says.
 import Base from "../../layouts/Base.astro";
+import PageSchema from "../../components/PageSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -134,6 +135,7 @@ const clientStories = ["awy7nfDgC0k", "x6R6XOZmxUQ", "uIlSCS7clwE"].map((id) => 
 
 <Base title="Tween IOP for Children Ages 8–12 in CT | Hopewell" description="An in-person intensive outpatient program for children 8–12 in Glastonbury, CT, with parent sessions built in. After-school hours. Check coverage." image="/Assets/Blogs/the-counterintuitive-magic-of-group-therapy-for-social-anxiety.webp">
   <Header />
+  <PageSchema kind="program" title="Tween IOP for Children Ages 8–12 in Connecticut" topic="Tween Intensive Outpatient Program (IOP)" />
   <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
   <main id="main" tabindex="-1" class="hw">
     <ServiceHero

@@ -6,6 +6,7 @@
 // women's therapy westbrook ct. Trauma terms belong to /programs/womens-trauma-iop/.
 // All earlier live copy kept (incl. the "When we invest in women" quote). [confirm] items written neutrally.
 import Base from "../../layouts/Base.astro";
+import PageSchema from "../../components/PageSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
@@ -138,6 +139,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", name:
 
 <Base title="Women's IOP in Westbrook & Glastonbury, CT | Hopewell" description="An in-person IOP just for women in Westbrook, CT: support for anxiety, depression, postpartum and life transitions, in a group of women. Check coverage." image={W + "therapy-room-shore.webp"}>
   <Header />
+  <PageSchema kind="program" title="Women's Wellness IOP in Connecticut" topic="Women's Wellness Intensive Outpatient Program (IOP)" />
   <script type="application/ld+json" set:html={JSON.stringify(svc)} />
   <main id="main" tabindex="-1" class="hw" data-pgx>
     <!-- 1. Hero + form -->
