@@ -572,7 +572,7 @@ export const THERAPIES = [
         "Every relationship hits hard stretches. Stress, kids, money, illness, addiction or a breach of trust can leave two people talking past each other. Couples therapy slows the conversation down, so each of you can be heard and you can work on the patterns underneath, not just the argument of the week.",
         "You don't have to be in crisis to come. Many couples use therapy to strengthen a relationship that's mostly working.",
       ],
-      photos: [ph.wbOffice3, ph.sgOffice],
+      photos: [ph.sgOffice],
     },
     session: {
       h2: "What to expect in couples therapy",
