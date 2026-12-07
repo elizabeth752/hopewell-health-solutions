@@ -31,6 +31,14 @@ const canonical = SITE + href;
 const offices = (t.where.offices === "all" ? locations.map((l) => l.slug) : t.where.offices).map((s) => locations.find((l) => l.slug === s)).filter(Boolean);
 const clientStories = ["x6R6XOZmxUQ", "awy7nfDgC0k", "uIlSCS7clwE"].map((id) => STORIES.find((v) => v.yt === id)).filter(Boolean);
 const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+// One small icon per session step: on phones the three steps sit side by side as icon tiles (user 2026-12-07).
+const STEP_ICONS = {
+  "art-therapy": ["chat", "sparkles", "heart"], "yoga-therapy": ["sun", "refresh", "cloud"],
+  "mindfulness-meditation": ["brain", "users", "home"], "cbt": ["compass", "brain", "check"],
+  "exposure-therapy": ["clipboard", "play", "star"], "play-therapy": ["heart-even", "sparkles", "home"],
+  "family-therapy": ["users", "link", "check"], "couples-therapy": ["chat", "refresh", "heart"],
+  "somatic-therapy": ["heart", "cloud", "sun"], "relapse-prevention": ["alert", "bolt", "shield"],
+};
 const READING = {
   "art-therapy": ["why-are-young-adults-struggling-more-with-mental-health-issues", "signs-you-or-your-teen-need-more-than-weekly-therapy-when-iop-is-the-right-step"],
   "yoga-therapy": ["anxiety-coping-strategies-expert-tips-for-finding-calm", "what-its-really-like-to-go-through-an-iop-program-a-peer-recovery-perspective"],
@@ -75,7 +83,7 @@ const READING = {
         <div class="sec-head"><h2>{t.session.h2}</h2><p class="lede" set:html={t.session.lede} /></div>
         <ol class="tx-steps" style={`--cols:${t.session.steps.length}`}>
           {t.session.steps.map(([title, d], i) => (
-            <li class="tx-step"><span class="tx-step-n">{i + 1}</span><h3>{title}</h3><p set:html={d} />{i < t.session.steps.length - 1 && <span class="step-arrow" aria-hidden="true"><Icon name="arrow" class="h-5 w-5" /></span>}</li>
+            <li class="tx-step"><span class="tx-step-n">{i + 1}</span><span class="tx-step-ic" aria-hidden="true"><Icon name={(STEP_ICONS[t.slug] ?? [])[i] ?? "check"} class="h-5 w-5" /></span><h3>{title}</h3><p set:html={d} />{i < t.session.steps.length - 1 && <span class="step-arrow" aria-hidden="true"><Icon name="arrow" class="h-5 w-5" /></span>}</li>
           ))}
         </ol>
       </div>

@@ -44,6 +44,18 @@
 .hw .tx-step .step-arrow { right: -29px; top: 32px; }
 @media (max-width: 999px) { .hw .tx-steps { grid-template-columns: 1fr 1fr; } .hw .tx-step .step-arrow { display: none; } }
 @media (max-width: 560px) { .hw .tx-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; } .hw .tx-step { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; padding: 16px; } .hw .tx-step-n { grid-row: span 2; width: 46px; height: 46px; font-size: 17px; margin: 0; } }
+.hw .tx-step-ic { display: none; }
+/* Therapy pages on phones: the three session steps side by side as small icon tiles (icon + step name), with arrows
+   between them; the step descriptions show from 561px up. */
+@media (max-width: 560px) {
+  .hw .tx-steps:has(.tx-step-ic) { grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 14px; }
+  .hw .tx-steps:has(.tx-step-ic) .tx-step { display: flex; flex-direction: column; align-items: center; text-align: center; gap: 8px; padding: 14px 6px 12px; border-radius: 16px; }
+  .hw .tx-steps:has(.tx-step-ic) .tx-step-n, .hw .tx-steps:has(.tx-step-ic) .tx-step p { display: none; }
+  .hw .tx-step-ic { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--hw-navy); color: #fff; }
+  .hw .tx-steps:has(.tx-step-ic) .tx-step h3 { font-size: 13.5px; line-height: 1.25; }
+  .hw .tx-steps:has(.tx-step-ic) .tx-step .step-arrow { display: grid; right: -15px; top: 26px; width: 16px; height: 16px; }
+  .hw .tx-steps:has(.tx-step-ic) .tx-step .step-arrow svg { width: 12px; height: 12px; }
+}
 
 /* Stat band on navy */
 .hw .tx-stats { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 16px; }

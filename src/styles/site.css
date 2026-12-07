@@ -506,6 +506,7 @@
 .hw .rv-gbps span { font-family: var(--hw-head); font-weight: 700; font-size: 14.5px; }
 .hw .rv-gbps small { grid-column: 1; font-size: 12.5px; color: #b9cbe0; }
 .hw .rv-gbps b { grid-row: 1 / span 2; grid-column: 2; color: var(--hw-sky); }
+.hw .rv-gbp-cta { display: none; }
 .hw .rv-more { margin-left: auto; font-size: 15px; }
 .hw .rv-text { margin: 0; }
 
@@ -2099,9 +2100,19 @@ main.hw .ts-axis span, main.hw .ph-tt-cell, main.hw .tx-wheel-core small { font-
   main.hw .rv-text { font-size: 15.5px; line-height: 1.55; }
   main.hw .rv-quote { width: 32px; top: 18px; right: 18px; }
   /* Google office links: one tidy row each (name left, rating/“Read reviews” right) instead of three cramped tiles */
-  main.hw .rv-gbps { grid-template-columns: minmax(0, 1fr); gap: 6px; }
-  main.hw .rv-gbps a { grid-template-columns: minmax(0, 1fr) auto; align-items: center; padding: 9px 12px; }
-  main.hw .rv-gbps small { grid-column: 2; grid-row: 1; font-size: 12.5px; white-space: nowrap; }
+  /* Phone score card (user 2026-12-07 "looks really disorganized"): G + 4.8/5 + stars on one line, review count and
+     the Eyewitness News line each on their own line, and every office row reads the same ("Read reviews →"). */
+  main.hw .rv-score { grid-template-columns: auto auto minmax(0, 1fr); grid-template-areas: "g n s" "c c c" "l l l"; row-gap: 0; }
+  main.hw .rv-score-stars { align-self: center; }
+  main.hw .rv-score-count { grid-area: c; display: flex; flex-direction: column; gap: 2px; margin-top: 12px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,.12); width: 100%; font-size: 13.5px; }
+  main.hw .rv-score-count > span:first-child { color: #fff; font-weight: 600; }
+  main.hw .rv-sep { display: none; }
+  main.hw .rv-feat { font-size: 12.5px; color: #9fb4cc; }
+  main.hw .rv-gbps { grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 12px; }
+  main.hw .rv-gbps a { grid-template-columns: minmax(0, 1fr) auto auto; column-gap: 6px; align-items: center; padding: 11px 14px; }
+  main.hw .rv-gbps small { display: none; }
+  main.hw .rv-gbp-cta { display: block; grid-row: 1; grid-column: 2; font-style: normal; font-size: 12.5px; color: #b9cbe0; white-space: nowrap; }
+  main.hw .rv-gbps b { display: block; grid-row: 1; grid-column: 3; }
   /* Floating controls (sticky "Check coverage" right, accessibility button left) share one bottom band: keep the
      last footer lines clear of them */
   .hw-footer { padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px)) !important; }
