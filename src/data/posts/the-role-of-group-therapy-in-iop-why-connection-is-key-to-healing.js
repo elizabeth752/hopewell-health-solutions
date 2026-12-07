@@ -15,7 +15,7 @@ export default {
 
 <h2>What is IOP?</h2>
 
-<p>An Intensive Outpatient Program (IOP) is a structured treatment plan designed for individuals who do not require 24-hour inpatient care, but need more intensive support than traditional once a week outpatient services can provide. Hopewell Health Solutions' IOP includes a mix of group therapy, <a href="/programs/counseling/">individual therapy</a>, and optional family therapy. The goal is to help individuals manage their mental health or substance use challenges while maintaining their daily routines.</p>
+<p>An Intensive Outpatient Program (IOP) is a structured treatment plan designed for individuals who do not require 24-hour inpatient care, but need more intensive support than traditional once a week outpatient services can provide. Hopewell Health Solutions' IOP includes a mix of group therapy, <a href="/programs/counseling/">individual therapy</a>, and optional <a href="/treatment-methods/family-therapy/">family therapy</a>. The goal is to help individuals manage their mental health or substance use challenges while maintaining their daily routines.</p>
 
 <h2>Group Therapy: A Cornerstone of IOP</h2>
 
@@ -51,7 +51,7 @@ export default {
 
 <h2>Developing Coping Skills and Strategies Together</h2>
 
-<p>In group therapy, participants have the opportunity to collaborate on problem-solving and share coping strategies that work for them. It's a place where individuals can learn new techniques for managing stress, dealing with negative emotions, and addressing triggers. Whether it's practicing mindfulness exercises together, engaging in role-playing activities, or discussing how to cope with certain situations, group therapy offers a chance to collectively develop and refine these essential skills.</p>
+<p>In group therapy, participants have the opportunity to collaborate on problem-solving and share coping strategies that work for them. It's a place where individuals can learn new techniques for managing stress, dealing with negative emotions, and addressing triggers. Whether it's practicing <a href="/treatment-methods/mindfulness-meditation/">mindfulness exercises</a> together, engaging in role-playing activities, or discussing how to cope with certain situations, group therapy offers a chance to collectively develop and refine these essential skills.</p>
 
 <h2>Conclusion: Group Therapy is a Vital Tool for Healing</h2>
 

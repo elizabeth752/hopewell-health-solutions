@@ -159,7 +159,7 @@ export default {
       h2: "What Treatment Options Help With Silent Panic Attacks?",
       blocks: [
         {
-          p: "<a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive Behavioral Therapy (CBT)</a> is the most well-supported approach for panic attacks and panic disorder, often paired with interoceptive exposure, a technique that helps the body become less reactive to the physical sensations that trigger panic in the first place.",
+          p: "<a href=\"/treatment-methods/cbt/\">Cognitive Behavioral Therapy (CBT)</a> is the most well-supported approach for panic attacks and panic disorder, often paired with interoceptive exposure, a technique that helps the body become less reactive to the physical sensations that trigger panic in the first place.",
         },
         {
           p: "A 2025 review of digital CBT programs found that interoceptive exposure consistently strengthened treatment outcomes for panic disorder and <a href=\"/post/fear-of-flying-or-fear-of-leaving-home/\">agoraphobia</a>.",

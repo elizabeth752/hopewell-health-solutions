@@ -31,7 +31,7 @@ export default {
           p: "At Hopewell Health Solutions, we have an IOP specifically designed for teenagers aged 13–17. The program runs from our center in Glastonbury for 8 to 12 weeks, Monday to Thursday, 5pm–8pm. We offer both in-person and virtual treatment.",
         },
         {
-          p: "Most IOPs (including ours) integrate evidence-based therapies such as <a href=\"/treatment-methods/therapeutic-treatments/\">cognitive behavioral therapy (CBT)</a> and dialectical behavior therapy (DBT), with <a href=\"/programs/medication-management/\">medication management</a> (e.g. for antidepressants and mood stabilizers) if needed, and wellness activities, such as yoga and meditation. Our program additionally has parent night and support for parents to ensure that you are updated on your child's progress and have your own dedicated care.",
+          p: "Most IOPs (including ours) integrate evidence-based therapies such as <a href=\"/treatment-methods/cbt/\">cognitive behavioral therapy (CBT)</a> and dialectical behavior therapy (DBT), with <a href=\"/programs/medication-management/\">medication management</a> (e.g. for antidepressants and mood stabilizers) if needed, and wellness activities, such as <a href=\"/treatment-methods/yoga-therapy/\">yoga</a> and <a href=\"/treatment-methods/mindfulness-meditation/\">meditation</a>. Our program additionally has parent night and support for parents to ensure that you are updated on your child's progress and have your own dedicated care.",
         },
         {
           img: "/Assets/Blogs/teen-iop-bridge-to-mental-health.webp",

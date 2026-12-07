@@ -27,7 +27,7 @@ export default {
 
 <h2>Philosophy on Medication-Assisted Treatment</h2>
 
-<p>Katherine believes strongly in the integration of medication with cognitive therapies such as mindfulness, among other psychotherapeutic approaches. To her, the power of being "still" in mindfulness complements the physiological benefits of medication, creating a holistic path to wellness that is often life-changing for her clients. This belief in the synergy between medication and therapy is central to her practice and to the success of MAT at Hopewell Health Solutions.</p>
+<p>Katherine believes strongly in the integration of medication with cognitive therapies such as <a href="/treatment-methods/mindfulness-meditation/">mindfulness</a>, among other psychotherapeutic approaches. To her, the power of being "still" in mindfulness complements the physiological benefits of medication, creating a holistic path to wellness that is often life-changing for her clients. This belief in the synergy between medication and therapy is central to her practice and to the success of MAT at Hopewell Health Solutions.</p>
 
 <h2>Creating a Safe Space for Healing</h2>
 

@@ -41,7 +41,7 @@ export default {
 
 <p>At Hopewell Health Solutions, we created our <strong>First Responder Intensive Outpatient Program (IOP)</strong> to provide that <a href="/post/php-vs-iop-which-level-of-care-is-right-for-you/">level of care</a> for our first responders. The program was designed by clinicians who understand the culture and realities of public safety work. It provides a safe, confidential space where first responders can process trauma, build emotional resilience and learn practical coping strategies for both on and off duty.</p>
 
-<p>We use evidence-based treatments such as <a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a> and <a href="/treatment-methods/therapeutic-treatments/">Cognitive Behavioral Therapy (CBT)</a> to help first responders regulate emotions, manage intrusive memories, and reconnect with their values and purpose.</p>
+<p>We use evidence-based treatments such as <a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a> and <a href="/treatment-methods/cbt/">Cognitive Behavioral Therapy (CBT)</a> to help first responders regulate emotions, manage intrusive memories, and reconnect with their values and purpose.</p>
 
 <h2>Healing the Healers</h2>
 

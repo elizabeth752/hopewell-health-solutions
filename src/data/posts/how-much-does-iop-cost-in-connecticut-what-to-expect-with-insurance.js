@@ -24,9 +24,9 @@ export default {
         { p: "An IOP is structured, intense treatment for addiction disorders and mental health disorders. With IOP, you don't stay overnight at the treatment facility. IOP typically helps people who are stable enough to live independently but still require more than weekly therapy." },
         { p: "IOPs tend to run from Monday to Friday for several hours a day and last for up to 12 weeks. Care includes:" },
         { ul: [
-          "Evidence-based therapies such as <a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive Behavioral Therapy (CBT)</a> and <a href=\"/treatment-methods/dbt/\">Dialectical Behavioral Therapy (DBT)</a> to help identify and reframe detrimental thought patterns and behaviors",
+          "Evidence-based therapies such as <a href=\"/treatment-methods/cbt/\">Cognitive Behavioral Therapy (CBT)</a> and <a href=\"/treatment-methods/dbt/\">Dialectical Behavioral Therapy (DBT)</a> to help identify and reframe detrimental thought patterns and behaviors",
           "Medication-Assisted Treatment, which may also be used in severe cases to help alleviate substance withdrawal symptoms and reduce cravings",
-          "Wellness activities such as yoga and meditation that nurture self-care and healthy habits",
+          "Wellness activities such as <a href=\"/treatment-methods/yoga-therapy/\">yoga</a> and <a href=\"/treatment-methods/mindfulness-meditation/\">meditation</a> that nurture self-care and healthy habits",
         ] },
         { p: "IOPs are an effective type of treatment. Groups in outpatient programs have had higher response rates to treatment for depression than groups in inpatient programs, and IOPs have also been shown to have higher retention rates than alternative program types." },
       ],
@@ -92,7 +92,7 @@ export default {
       blocks: [
         { p: "Our <a href=\"/programs/intensive-outpatient-program/\">Intensive Outpatient Programs</a> (IOPs) are designed to support people overcoming substance use disorders and mental health disorders. Our licensed team helps you as you integrate skills in the real world in real time and move forward on your journey of recovery." },
         { p: "We accept most commercial insurance providers, and we are happy to answer any questions around insurance and payment. We believe that everyone has the right to feel better, which is why we have multiple centers across Connecticut. We strive to make high-quality addiction and mental health treatment accessible and affordable, and, above all, human-centered." },
-        { p: "Our IOP includes CBT, DBT, Accelerated Resolution Therapy (ART), play therapy, and mindfulness practices. Additionally, we can create personalized psychiatric medication management plans." },
+        { p: "Our IOP includes CBT, DBT, Accelerated Resolution Therapy (ART), <a href=\"/treatment-methods/play-therapy/\">play therapy</a>, and mindfulness practices. Additionally, we can create personalized psychiatric medication management plans." },
         { p: "Contact us for a full breakdown of IOP care and costs. We're waiting to help you develop the confidence and conviction to create the life you deserve." },
       ],
     },

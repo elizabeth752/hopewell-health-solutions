@@ -17,7 +17,7 @@ export default {
 <h2>What is the Women's Trauma Group?</h2>
 <p>This group is an 8-week program tailored specifically for women navigating the aftermath of traumatic experiences. It integrates principles from <a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a> and other effective therapeutic approaches to offer a comprehensive healing environment. Each session is thoughtfully designed to foster self-discovery, resilience, and emotional regulation through:</p>
 <ul>
-<li><strong>Mindfulness:</strong> Learning to stay present and grounded.</li>
+<li><strong><a href="/treatment-methods/mindfulness-meditation/">Mindfulness</a>:</strong> Learning to stay present and grounded.</li>
 <li><strong>Distress Tolerance:</strong> Developing skills to tolerate and reduce emotional pain.</li>
 <li><strong>Emotion Regulation:</strong> Understanding and managing intense emotions.</li>
 <li><strong>Interpersonal Effectiveness:</strong> Enhancing communication and relationship skills.</li>

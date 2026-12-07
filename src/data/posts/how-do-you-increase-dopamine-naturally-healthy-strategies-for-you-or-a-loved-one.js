@@ -160,7 +160,7 @@ export default {
       h2: "Does Exercise Increase Dopamine?",
       blocks: [
         {
-          p: 'In the pilot trial above, 40 adults with major depression received eight weeks of <a href="/treatment-methods/therapeutic-treatments/">Cognitive Behavioral Therapy (CBT)</a>, and for half of them every session was preceded by 30 minutes of moderate exercise. That group showed greater behavioral activation and a higher remission rate.',
+          p: 'In the pilot trial above, 40 adults with major depression received eight weeks of <a href="/treatment-methods/cbt/">Cognitive Behavioral Therapy (CBT)</a>, and for half of them every session was preceded by 30 minutes of moderate exercise. That group showed greater behavioral activation and a higher remission rate.',
         },
         {
           img: "/Assets/Blogs/dopamine-exercise-remission-stat.svg",

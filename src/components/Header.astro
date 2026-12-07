@@ -42,7 +42,6 @@ const menu = [
     { label: "ADHD Testing", href: "/treatment-methods/adhd-testing/" },
   ]},
   { label: "Therapies", href: "/therapies/", children: [
-    { label: "All Therapies", href: "/therapies/" },
     { label: "CBT", href: "/treatment-methods/cbt/" },
     { label: "Exposure Therapy & ERP", href: "/treatment-methods/exposure-therapy/" },
     { label: "Art Therapy", href: "/treatment-methods/art-therapy/" },
@@ -64,13 +63,14 @@ const menu = [
   { label: "About", href: "/about-us/", align: "right", children: [
     { label: "About Us", href: "/about-us/" },
     { label: "Our Team", href: "/about-us/team/" },
-    { label: "Locations", href: "/locations/" },
-    { label: "Glastonbury, Pratt St", href: "/location/glastonbury-ct/" },
-    { label: "Downtown Glastonbury, Hebron Ave", href: "/location/glastonbury-ct-2/" },
-    { label: "South Glastonbury, Main St", href: "/location/glastonbury-ct-3/" },
-    { label: "West Hartford", href: "/location/west-hartford-ct/" },
-    { label: "East Hampton", href: "/location/east-hampton-ct/" },
-    { label: "Westbrook", href: "/location/westbrook-ct/" },
+    { label: "Locations", href: "/locations/", children: [
+      { label: "Glastonbury, Pratt St", href: "/location/glastonbury-ct/" },
+      { label: "Downtown Glastonbury, Hebron Ave", href: "/location/glastonbury-ct-2/" },
+      { label: "South Glastonbury, Main St", href: "/location/glastonbury-ct-3/" },
+      { label: "West Hartford", href: "/location/west-hartford-ct/" },
+      { label: "East Hampton", href: "/location/east-hampton-ct/" },
+      { label: "Westbrook", href: "/location/westbrook-ct/" },
+    ]},
     { label: "Careers", href: "/about-us/careers/" },
   ]},
   { label: "Admissions", href: "/admissions/", align: "right", children: [
@@ -81,7 +81,10 @@ const menu = [
   ]},
 ];
 const path = Astro.url.pathname;
-const isActive = (m) => (path !== "/" && path.startsWith(m.href)) || m.children.some((c) => path === c.href.split("#")[0]);
+// A menu that lists this exact page wins (therapy pages live under /treatment-methods/ but belong to Therapies).
+const flat = (m) => m.children.flatMap((c) => [c, ...(c.children ?? [])]);
+const owner = menu.find((m) => flat(m).some((c) => path === c.href.split("#")[0]));
+const isActive = (m) => (owner ? m === owner : path !== "/" && path.startsWith(m.href));
 ---
 <header class="hw-header">
   <div class="hw-top">
@@ -103,7 +106,15 @@ const isActive = (m) => (path !== "/" && path.startsWith(m.href)) || m.children.
         <div class:list={["hw-drop", m.align === "right" && "is-right"]} data-expanded="false">
           <a href={m.href} class:list={["hw-nav-top", isActive(m) && "is-active"]}>{m.label}<Icon name="chevron" class="hw-caret" /></a>
           <div class:list={["hw-panel", m.children.length > 6 && "is-cols"]}>
-            {m.children.map((c) => <a href={c.href}>{c.label}</a>)}
+            {m.children.map((c) => c.children ? (
+              <div class="hw-sub" data-expanded="false">
+                <a href={c.href} class="hw-sub-top">{c.label}<Icon name="chevron" class="hw-sub-caret" /></a>
+                <div class="hw-subpanel">
+                  <a href={c.href}>All {c.label.toLowerCase()}</a>
+                  {c.children.map((g) => <a href={g.href}>{g.label}</a>)}
+                </div>
+              </div>
+            ) : <a href={c.href}>{c.label}</a>)}
             <a href={m.href} class="hw-panel-all">All {m.label.toLowerCase()}</a>
           </div>
         </div>
@@ -140,6 +151,11 @@ const isActive = (m) => (path !== "/" && path.startsWith(m.href)) || m.children.
   .hw-nav-top:hover, .hw-nav-top.is-active { color: var(--hw-bright); }
   .hw-nav-top :global(.hw-caret) { width: 15px; height: 15px; transition: transform .16s ease; }
   .hw-drop { position: relative; }
+  /* Nested menu (About → Locations → six offices; user 2026-12-07: "when someone clicks on it, we should see the locations"). */
+  .hw-sub { position: relative; }
+  .hw-sub-top { display: flex !important; align-items: center; justify-content: space-between; gap: 10px; }
+  .hw-sub :global(.hw-sub-caret) { width: 16px; height: 16px; transition: transform .2s; }
+  .hw-subpanel { display: none; }
   .hw-panel { display: none; }
   .hw-panel a { display: block; padding: 9px 14px; border-radius: 10px; color: var(--hw-navy); text-decoration: none; font-size: 14.5px; font-weight: 500; }
   .hw-panel a:hover { background: var(--hw-stone); color: var(--hw-blue); }
@@ -155,6 +171,14 @@ const isActive = (m) => (path !== "/" && path.startsWith(m.href)) || m.children.
       background: #fff; border: 1px solid var(--hw-line); border-radius: 16px; box-shadow: 0 18px 40px rgba(0,29,55,.14);
     }
     .hw-drop.is-right:hover .hw-panel, .hw-drop.is-right:focus-within .hw-panel { left: auto; right: -14px; }
+    .hw-sub :global(.hw-sub-caret) { transform: rotate(90deg); }
+    .hw-sub:hover .hw-subpanel, .hw-sub:focus-within .hw-subpanel {
+      display: block; position: absolute; top: -8px; right: calc(100% + 8px); min-width: 280px; padding: 8px;
+      background: #fff; border: 1px solid var(--hw-line); border-radius: 16px; box-shadow: 0 18px 40px rgba(0,29,55,.14);
+    }
+    .hw-sub:hover .hw-sub-top, .hw-sub:focus-within .hw-sub-top { background: var(--hw-stone); color: var(--hw-blue); }
+    /* hover bridge across the 8px gap */
+    .hw-sub::before { content: ""; position: absolute; top: 0; bottom: 0; right: 100%; width: 10px; }
     /* Two real columns (each flows on its own), so a long label that wraps never leaves a gap in the other column (2026-11-17). */
     .hw-drop:hover .hw-panel.is-cols, .hw-drop:focus-within .hw-panel.is-cols { display: block; columns: 2; column-gap: 4px; width: 540px; }
     .hw-panel.is-cols a { break-inside: avoid; }
@@ -184,6 +208,8 @@ const isActive = (m) => (path !== "/" && path.startsWith(m.href)) || m.children.
     .hw-nav[data-open="true"] { max-height: calc(100dvh - 124px); box-shadow: 0 18px 30px rgba(0,29,55,.12); }
     .hw-drop[data-expanded="true"] .hw-panel { display: block; padding: 6px 0 10px 12px; }
     .hw-drop[data-expanded="true"] :global(.hw-caret) { transform: rotate(180deg); }
+    .hw-sub[data-expanded="true"] .hw-subpanel { display: block; padding: 2px 0 6px 14px; border-left: 2px solid var(--hw-line); margin-left: 14px; }
+    .hw-sub[data-expanded="true"] :global(.hw-sub-caret) { transform: rotate(180deg); }
     .hw-nav-actions { flex-direction: column; align-items: stretch; margin: 18px 0 0; gap: 12px; }
     .hw-call { justify-content: center; min-height: 52px; border: 2px solid var(--hw-navy); border-radius: 999px; }
     .hw-bar { position: relative; }
@@ -197,6 +223,13 @@ const isActive = (m) => (path !== "/" && path.startsWith(m.href)) || m.children.
     const open = nav?.dataset.open !== "true";
     if (nav) nav.dataset.open = String(open);
     btn.setAttribute("aria-expanded", String(open));
+  });
+  // Phone menu: the first tap on Locations (inside About) opens the office list; a second tap follows the link.
+  document.querySelectorAll<HTMLElement>(".hw-sub").forEach((s) => {
+    s.querySelector(".hw-sub-top")?.addEventListener("click", (e) => {
+      if (window.matchMedia("(min-width: 1281px)").matches) return;
+      if (s.dataset.expanded !== "true") { e.preventDefault(); s.dataset.expanded = "true"; }
+    });
   });
   // Phone menu: the first tap on a top item opens its list; a second tap follows the link.
   document.querySelectorAll<HTMLElement>(".hw-drop").forEach((d) => {

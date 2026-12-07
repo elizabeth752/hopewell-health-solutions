@@ -46,7 +46,7 @@ export default {
 
 <p>The <a href="/programs/womens-wellness-iop/">Women's Wellness IOP</a> at Hopewell provides a safe, all-female environment where women can heal without fear of stigma. Through group therapy, skill-building and supportive community connection, group members learn healthier ways to cope with their emotions, rebuild trust in themselves, foster a sense of renewed self-confidence and create a balanced life in recovery.</p>
 
-<p>For those with co-occurring mental health and substance use disorders, our Adult Mental Health IOP offers a co-ed, trauma-informed setting that promotes healing, self-awareness, and relapse prevention. Each program combines evidence-based therapies such as Dialectical Behavior Therapy (DBT) and <a href="/treatment-methods/therapeutic-treatments/">Cognitive Behavioral Therapy (CBT)</a> to help our clients understand the connection between emotions, behaviors, and triggers.</p>
+<p>For those with co-occurring mental health and substance use disorders, our Adult Mental Health IOP offers a co-ed, trauma-informed setting that promotes healing, self-awareness, and <a href="/treatment-methods/relapse-prevention/">relapse prevention</a>. Each program combines evidence-based therapies such as Dialectical Behavior Therapy (DBT) and <a href="/treatment-methods/cbt/">Cognitive Behavioral Therapy (CBT)</a> to help our clients understand the connection between emotions, behaviors, and triggers.</p>
 
 <h2>There Is Hope and Help</h2>
 <p>Addiction in women often grows from pain - not from pleasure. But healing is possible, and no one has to do it alone. With the right support, women can recover, rebuild relationships, and rediscover purpose.</p>

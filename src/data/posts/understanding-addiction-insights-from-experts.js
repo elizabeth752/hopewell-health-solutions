@@ -39,7 +39,7 @@ export default {
 
 <h2>The Role of Treatment: Therapy and Medication</h2>
 
-<p>The good news is that addiction is treatable, and recovery is possible with the right approach. <a href="/treatment-methods/therapeutic-treatments/">Cognitive Behavioral Therapy (CBT)</a>, <a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a>, and Motivational Interviewing (MI) are widely recognized as effective therapeutic treatments for addiction. These evidence-based therapies help individuals recognize their triggers, develop coping skills, and change unhealthy thought patterns.</p>
+<p>The good news is that addiction is treatable, and recovery is possible with the right approach. <a href="/treatment-methods/cbt/">Cognitive Behavioral Therapy (CBT)</a>, <a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a>, and <a href="/treatment-methods/relapse-prevention/">Motivational Interviewing</a> (MI) are widely recognized as effective therapeutic treatments for addiction. These evidence-based therapies help individuals recognize their triggers, develop coping skills, and change unhealthy thought patterns.</p>
 
 <p>In addition to therapy, <a href="/treatment-methods/medication-assisted-treatment/">medication-assisted treatment</a> (MAT) is often a crucial component of addiction recovery. Experts like Dr. Wakeman advocate for the use of medications such as naltrexone, buprenorphine, and methadone in treating <a href="/what-we-treat/drug/">opioid addiction</a>:</p>
 
@@ -60,7 +60,7 @@ export default {
 <p>At Hopewell Health Solutions, we understand that addiction is a complex and deeply personal experience. That's why we offer a comprehensive approach to treatment, combining individual therapy, <a href="/programs/medication-management/">medication management</a>, and ongoing support to meet the needs of each individual. Our treatment programs include:</p>
 
 <ul>
-<li><strong>DBT-based therapy</strong>, focusing on building mindfulness, distress tolerance, emotion regulation, and interpersonal effectiveness.</li>
+<li><strong>DBT-based therapy</strong>, focusing on building <a href="/treatment-methods/mindfulness-meditation/">mindfulness</a>, distress tolerance, emotion regulation, and interpersonal effectiveness.</li>
 <li><strong>Optional medication management</strong> to support individuals who may benefit from MAT during their recovery journey.</li>
 <li><strong>Family involvement</strong>, recognizing that addiction impacts not only the individual but their loved ones as well.</li>
 </ul>

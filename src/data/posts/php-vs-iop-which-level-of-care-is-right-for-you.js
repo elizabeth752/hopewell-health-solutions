@@ -30,7 +30,7 @@ export default {
       id: "what-is-a-partial-hospitalization-program",
       h2: "What Is a Partial Hospitalization Program (PHP)?",
       blocks: [
-        { p: "A <a href=\"/programs/partial-hospitalization-program/\">Partial Hospitalization Program</a> sits below residential care and above IOP on the care continuum. It is a structured type of care that typically includes evidence-based therapies, <a href=\"/treatment-methods/medication-assisted-treatment/\">Medication-Assisted Therapy</a> (MAT) if needed, and wellness activities such as yoga and meditation. Unlike residential programs, you return home in the evening during PHP." },
+        { p: "A <a href=\"/programs/partial-hospitalization-program/\">Partial Hospitalization Program</a> sits below residential care and above IOP on the care continuum. It is a structured type of care that typically includes evidence-based therapies, <a href=\"/treatment-methods/medication-assisted-treatment/\">Medication-Assisted Therapy</a> (MAT) if needed, and wellness activities such as <a href=\"/treatment-methods/yoga-therapy/\">yoga</a> and <a href=\"/treatment-methods/mindfulness-meditation/\">meditation</a>. Unlike residential programs, you return home in the evening during PHP." },
         { p: "Most PHPs run Monday to Friday for around 25-35 hours per week. Programs last, on average, 6 weeks. PHPs suit people who are stable enough to live independently but still require intense therapeutic support." },
         { p: "Because you live at home while undergoing PHP, you can stay connected to your personal networks that offer support and motivation. This social support has been linked to positive health outcomes for individuals in recovery." },
       ],
@@ -92,7 +92,7 @@ export default {
       h2: "Start Healing With IOP and PHP at Hopewell Health Solutions, Connecticut",
       blocks: [
         { p: "At Hopewell Health Solutions, we believe that everyone can heal. We have Partial Hospitalization Programs (PHPs) and <a href=\"/programs/intensive-outpatient-program/\">Intensive Outpatient Programs</a> (IOPs) to help people overcome substance use disorders and mental health disorders." },
-        { p: "We have a licensed team that carries out approaches such as <a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive Behavioral Therapy (CBT)</a>, <a href=\"/treatment-methods/dbt/\">Dialectical Behavioral Therapy (DBT)</a>, Accelerated Resolution Therapy (ART), play therapy, and mindfulness practices. We can also create personalized psychiatric medication management plans. All our treatment is tailored to each individual and focused on helping people gain confidence and clarity to build the life they long for and deserve." },
+        { p: "We have a licensed team that carries out approaches such as <a href=\"/treatment-methods/cbt/\">Cognitive Behavioral Therapy (CBT)</a>, <a href=\"/treatment-methods/dbt/\">Dialectical Behavioral Therapy (DBT)</a>, Accelerated Resolution Therapy (ART), <a href=\"/treatment-methods/play-therapy/\">play therapy</a>, and mindfulness practices. We can also create personalized psychiatric medication management plans. All our treatment is tailored to each individual and focused on helping people gain confidence and clarity to build the life they long for and deserve." },
         { p: "Our admissions team is happy to discuss the right level of care for you. Take a step forward. Contact us today." },
       ],
     },

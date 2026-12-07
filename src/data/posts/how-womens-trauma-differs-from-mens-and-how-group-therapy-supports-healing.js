@@ -32,7 +32,7 @@ export default {
 
 <h2>Why Group Therapy for Women?</h2>
 
-<p>In group settings designed for women, the focus can shift to creating an atmosphere that resonates with the ways women express and process emotions. Often, these groups address not only the trauma itself but also the underlying issues that keep women from healing, such as self-esteem struggles, guilt, or societal expectations. Group therapy for women encourages vulnerability in a safe, empathetic environment. These groups might incorporate mindfulness practices, cognitive behavioral strategies, or creative outlets that allow women to process trauma in a holistic way.</p>
+<p>In group settings designed for women, the focus can shift to creating an atmosphere that resonates with the ways women express and process emotions. Often, these groups address not only the trauma itself but also the underlying issues that keep women from healing, such as self-esteem struggles, guilt, or societal expectations. Group therapy for women encourages vulnerability in a safe, empathetic environment. These groups might incorporate <a href="/treatment-methods/mindfulness-meditation/">mindfulness practices</a>, cognitive behavioral strategies, or creative outlets that allow women to process trauma in a holistic way.</p>
 
 <p>And it's not just about talking, it's about being heard. Women who feel that their trauma is minimized in everyday life often find that group therapy validates their experiences in ways they may not have experienced before. When a group of women comes together, the collective power can ignite healing that feels deeply personal yet communal.</p>
 

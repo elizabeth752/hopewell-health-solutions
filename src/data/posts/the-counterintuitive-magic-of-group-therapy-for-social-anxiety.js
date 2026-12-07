@@ -26,7 +26,7 @@ export default {
 <p>At Hopewell Health Solutions in Glastonbury, Connecticut, we recognize the profound impact group therapy can have across all ages. That's why we offer specialized <a href="/programs/intensive-outpatient-program/">Intensive Outpatient Programs</a> (IOPs) tailored to different age groups and needs:</p>
 
 <ul>
-<li><strong>Teen and Tween IOPs</strong>: These programs are designed to help young people navigate the challenges of adolescence and early teenage years. Using a DBT-based curriculum, we focus on mindfulness, emotion regulation, distress tolerance, and interpersonal effectiveness.</li>
+<li><strong>Teen and Tween IOPs</strong>: These programs are designed to help young people navigate the challenges of adolescence and early teenage years. Using a DBT-based curriculum, we focus on <a href="/treatment-methods/mindfulness-meditation/">mindfulness</a>, emotion regulation, distress tolerance, and interpersonal effectiveness.</li>
 <li><strong>Upcoming Adult Mental Health IOP</strong>: We're excited to introduce a new program aimed at adults looking to overcome mental health challenges through a supportive, community-focused approach.</li>
 <li><strong>Women's Trauma IOP</strong>: Tailored specifically for women, this program addresses the unique ways in which trauma can affect women's lives, providing tools and a supportive network to foster healing and understanding.</li>
 </ul>

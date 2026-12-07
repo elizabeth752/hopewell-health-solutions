@@ -88,7 +88,7 @@ export default {
       h2: "What Approaches Actually Show Up in a Session?",
       blocks: [
         {
-          p: "Across tracks, sessions blend <a href=\"/treatment-methods/dbt/\">Dialectical Behavior Therapy (DBT)</a>, <a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive Behavioral Therapy (CBT)</a>, Interpersonal Therapy, mindfulness, and experiential work like art therapy, music therapy, and yoga therapy.",
+          p: "Across tracks, sessions blend <a href=\"/treatment-methods/dbt/\">Dialectical Behavior Therapy (DBT)</a>, <a href=\"/treatment-methods/cbt/\">Cognitive Behavioral Therapy (CBT)</a>, Interpersonal Therapy, <a href=\"/treatment-methods/mindfulness-meditation/\">mindfulness</a>, and experiential work like <a href=\"/treatment-methods/art-therapy/\">art therapy</a>, music therapy, and <a href=\"/treatment-methods/yoga-therapy/\">yoga therapy</a>.",
         },
         {
           p: "The Addiction and Substance Use IOP adds relapse-prevention education, life-skills training, and <a href=\"/treatment-methods/medication-assisted-treatment/\">Medication-Assisted Treatment</a> (MAT) when it is part of someone's plan. Every track is run by a multidisciplinary team with ten to thirty years of experience.",

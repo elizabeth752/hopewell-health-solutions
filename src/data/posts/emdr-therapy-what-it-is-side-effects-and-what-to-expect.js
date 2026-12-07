@@ -22,7 +22,7 @@ export default {
       h2: "What Is EMDR Therapy?",
       blocks: [
         { p: "<a href=\"/treatment-methods/emdr/\">EMDR</a> is an evidence-based therapy that can reduce the mental and emotional intensity of trauma, and help release somatic trauma held in the body." },
-        { p: "Unlike other types of evidence-based therapies (e.g., <a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive Behavioral Therapy</a>), EMDR doesn't focus on talking about trauma. Instead, it uses 8 phases that integrate bilateral stimulation and somatic experiencing. It tends to work faster than traditional therapy." },
+        { p: "Unlike other types of evidence-based therapies (e.g., <a href=\"/treatment-methods/cbt/\">Cognitive Behavioral Therapy</a>), EMDR doesn't focus on talking about trauma. Instead, it uses 8 phases that integrate bilateral stimulation and somatic experiencing. It tends to work faster than traditional therapy." },
         { p: "EMDR therapy was created by psychologist Francine Shapiro in 1987, after she observed that her own guided eye movements helped lower distress around her negative emotions. She tried the technique with patients and found that a single session was sufficient to desensitize traumatic subjects." },
         { p: "Years later, she turned the discovery into structured treatment, combining bilateral stimulation of the brain with memory recall to create EMDR therapy." },
       ],
@@ -69,7 +69,7 @@ export default {
       h2: "EMDR Treatment at Hopewell Health Solutions, Connecticut",
       blocks: [
         { p: "At Hopewell Health Solutions, we believe that everyone can heal. We integrate EMDR therapy as part of our trauma-informed treatment programs." },
-        { p: "Our team of licensed experts carries out EMDR, prioritizing your comfort and progress, and considering co-occurring disorders that you may have. We provide personalized care for each person, and we offer mindfulness practices that nurture your physical and mental well-being." },
+        { p: "Our team of licensed experts carries out EMDR, prioritizing your comfort and progress, and considering co-occurring disorders that you may have. We provide personalized care for each person, and we offer <a href=\"/treatment-methods/mindfulness-meditation/\">mindfulness practices</a> that nurture your physical and mental well-being." },
         { p: "We have centers across Connecticut in Glastonbury, West Hartford, East Hampton, and Westbrook. We've helped many people transform their lives, and we're proud to say that we've been a guiding hand along the way." },
         { p: "There's always hope to heal. Contact us today." },
       ],

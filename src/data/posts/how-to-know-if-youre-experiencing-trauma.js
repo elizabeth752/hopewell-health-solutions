@@ -48,7 +48,7 @@ export default {
 
 <ul>
 <li><strong>Talk to a Professional:</strong> A trauma-informed therapist can help you explore what you're feeling without pressure or judgment</li>
-<li><strong>Practice Self-Care and Grounding Techniques:</strong> Mindfulness, movement, and breathing exercises can help calm the nervous system</li>
+<li><strong>Practice Self-Care and Grounding Techniques:</strong> <a href="/treatment-methods/mindfulness-meditation/">Mindfulness</a>, movement, and breathing exercises can help calm the nervous system</li>
 <li><strong>Be Gentle With Yourself:</strong> Healing from trauma is not a straight line. Progress may be slow and that's okay.</li>
 </ul>
 

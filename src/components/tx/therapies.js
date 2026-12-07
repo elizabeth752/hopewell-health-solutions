@@ -74,7 +74,7 @@ export const THERAPIES = [
       image: phHero(ph.sgTween),
     },
     intro: {
-      h2: "When words aren't enough",
+      h2: "Art therapy for when words aren't enough",
       paras: [
         "Some feelings are hard to name. Art therapy gives them somewhere to go. You draw, paint, collage or build, and then you talk with the therapist about what came up. The point isn't a good picture. It's what you notice along the way.",
         `At Hopewell, art therapy is led by credentialed art therapists, including ${a("/provider/erica-schwartz-lcat/", "Erica Schwartz, LCAT")}, a board-certified and licensed clinical art therapist, and ${a("/provider/traci-schneider-maatc-lpc-a-atr-p/", "Traci Schneider, ATR-P")}. Sessions happen in groups and one-on-one.`,
@@ -91,16 +91,16 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who art therapy helps",
+      h2: "Art therapy for teens and adults",
       paras: [
         "Our art therapists work with children, teens and adults, across every program. It can be especially helpful when talking feels stuck, when feelings are big or confusing, or when trauma makes words hard to find.",
         `Art therapy is used alongside other approaches, such as ${a("/treatment-methods/dbt/", "DBT skills")} and ${a("/treatment-methods/group-therapy/", "group therapy")}, never instead of them.`,
       ],
-      cardTitle: "Art therapy can help with",
+      cardTitle: "Art therapy for anxiety, depression &amp; PTSD",
       list: [a("/what-we-treat/anxiety/", "Anxiety"), a("/what-we-treat/depression/", "Depression"), a("/what-we-treat/trauma-ptsd/", "Trauma and PTSD"), "Stress and burnout", "Grief and big life changes", "Feelings that are hard to put into words"],
     },
     fit: {
-      h2: "Expressive arts and music",
+      h2: "Expressive arts therapy and music",
       paras: [
         "Art therapy is offered every week in our adult IOP and PHP, the Women's Wellness IOP, and the Teen and Tween IOPs. Expressive arts groups also run at our Westbrook office.",
         `Teens in our ${a("/programs/teen-iop/", "Teen IOP")} also have music therapy every other week, a chance to use rhythm, songs and lyrics to talk about what's going on.`,
@@ -108,12 +108,12 @@ export const THERAPIES = [
       photos: [ph.beachMural, ph.tropical],
     },
     where: {
-      h2: "Where art therapy is offered",
+      h2: "Art therapy near you in Connecticut",
       lede: "Art therapy runs inside these programs, at the offices below.",
       programs: [prog.adult, prog.php, prog.ww, prog.teen, prog.tween],
       offices: ["glastonbury-ct-3", "glastonbury-ct-2", "glastonbury-ct", "westbrook-ct"],
     },
-    team: { heading: "Meet Our Team", lede: `Our art therapists, ${a("/provider/erica-schwartz-lcat/", "Erica Schwartz, LCAT")} and ${a("/provider/traci-schneider-maatc-lpc-a-atr-p/", "Traci Schneider, ATR-P")}, work with clinicians across our programs. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["erica-schwartz-lcat", "traci-schneider-maatc-lpc-a-atr-p"] },
+    team: { heading: "Meet Our Art Therapists", lede: `Our art therapists, ${a("/provider/erica-schwartz-lcat/", "Erica Schwartz, LCAT")} and ${a("/provider/traci-schneider-maatc-lpc-a-atr-p/", "Traci Schneider, ATR-P")}, work with clinicians across our programs. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["erica-schwartz-lcat", "traci-schneider-maatc-lpc-a-atr-p"] },
     faq: [
       ["What is art therapy?", "A form of therapy where you use art-making, such as drawing, painting or collage, to explore and express feelings, guided by a credentialed art therapist."],
       ["Do I need to be good at art?", "No. Nobody grades your work. What matters is what you notice and talk about while you make it."],
@@ -145,7 +145,7 @@ export const THERAPIES = [
       imagePos: "center 60%",
     },
     intro: {
-      h2: "Calming the body helps calm the mind",
+      h2: "Yoga therapy for mental health",
       paras: [
         "Anxiety, stress and trauma don't just live in your thoughts. They show up as a tight chest, shallow breathing and a body that won't settle. Yoga therapy uses breath, simple postures and meditation to help your body feel safe again, so the work you do in therapy has somewhere steady to land.",
         "Our sessions are taught by a certified yoga instructor. They're trauma-informed and chair-friendly, so you can join whatever your fitness, flexibility or experience.",
@@ -153,7 +153,7 @@ export const THERAPIES = [
       photos: [ph.beachGroup, ph.beachPier],
     },
     session: {
-      h2: "What a yoga session looks like",
+      h2: "What a yoga therapy session looks like",
       lede: "Slow, simple and adapted to you. You can stay in a chair the whole time.",
       steps: [
         ["Arrive and breathe", "Each session starts with a few minutes of slow breathing to help you notice how your body feels today."],
@@ -162,16 +162,16 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who yoga therapy helps",
+      h2: "Yoga therapy for teens and adults",
       paras: [
         "Yoga is part of our adult, teen and women's programs. It's a good fit if stress lives in your body, if you find it hard to relax or sleep, or if you want a calming skill you can use between sessions.",
         "Trauma-informed means you're always in control. You can rest or sit out any pose.",
       ],
-      cardTitle: "Yoga therapy can help with",
+      cardTitle: "Yoga therapy for anxiety, stress &amp; trauma",
       list: [a("/what-we-treat/anxiety/", "Anxiety"), "Stress and tension", a("/what-we-treat/trauma-ptsd/", "Trauma"), a("/what-we-treat/depression/", "Low mood"), "Trouble relaxing or sleeping", "Recovery from addiction"],
     },
     fit: {
-      h2: "How yoga fits into your program",
+      h2: "Trauma-informed yoga in your program",
       paras: [
         "Yoga is part of the program schedule. Each group has its own yoga day during the week, so your admissions team can tell you which day yours meets.",
         "If you'd like more, you can also see our yoga instructor one-on-one. Sessions are in person, and telehealth is available too.",
@@ -180,7 +180,7 @@ export const THERAPIES = [
       photos: [ph.beachMural, ph.beachWalk],
     },
     where: {
-      h2: "Where yoga is offered",
+      h2: "Yoga therapy near you in Connecticut",
       lede: "Yoga runs inside these programs, at the offices below.",
       programs: [prog.adult, prog.php, prog.ww, prog.teen],
       offices: ["glastonbury-ct-2", "glastonbury-ct-3", "westbrook-ct"],
@@ -209,14 +209,14 @@ export const THERAPIES = [
     metaTitle: "Mindfulness & Meditation Therapy in CT | Hopewell",
     metaDesc: "Mindfulness and meditation taught in our DBT groups, IOP and PHP in Glastonbury and Westbrook, CT, with guided practice, journaling and take-home exercises.",
     hero: {
-      title: "Mindfulness &amp; Meditation in Connecticut",
+      title: "Mindfulness Therapy &amp; Meditation in Connecticut",
       lede: `Learn to slow down and notice your thoughts without getting swept away by them. Mindfulness is taught in our ${a("/treatment-methods/dbt/", "DBT")} groups, ${IOP} and one-on-one sessions.`,
       bullets: ["Guided meditation and journaling", "Practices to take home", "Part of DBT skills training"],
       facts: [{ icon: "pin", text: "Glastonbury & Westbrook, CT" }, { icon: "users", text: "Groups and one-on-one" }],
       image: phHero(ph.meditate),
     },
     intro: {
-      h2: "A skill you can use anywhere",
+      h2: "Mindfulness therapy: a skill you can use anywhere",
       paras: [
         "Mindfulness means paying attention to the present moment, on purpose and without judging it. It sounds simple. In the middle of panic, a craving or a racing mind, it's hard. That's why we practice it together, again and again, until it becomes something you can reach for on your own.",
         `It's also the first of the four core skills in ${a("/treatment-methods/dbt/", "dialectical behavior therapy (DBT)")}, which shapes our intensive outpatient programs.`,
@@ -224,7 +224,7 @@ export const THERAPIES = [
       photos: [ph.meditate, ph.wbOffice2],
     },
     session: {
-      h2: "How we practice",
+      h2: "How we practice mindfulness and meditation",
       lede: "Every practice comes with an explanation, so you know what you're doing and why.",
       steps: [
         ["Learn the why", "Your clinician explains the practice and how it helps with what you're working on."],
@@ -233,7 +233,7 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who mindfulness helps",
+      h2: "Mind-body therapy for stress, anxiety and mood",
       paras: [
         "Mindfulness supports almost every part of recovery. It's built into our groups for adults, teens and women, and many of our clinicians use it in one-on-one sessions.",
         "Some people like to keep practicing with free apps such as Buddhify, Calm, Insight Timer or Headspace between sessions.",
@@ -242,7 +242,7 @@ export const THERAPIES = [
       list: [a("/what-we-treat/anxiety/", "Anxiety and worry"), a("/what-we-treat/depression/", "Depression"), "Stress", a("/what-we-treat/substance-use-disorder/", "Cravings in recovery"), "Strong emotions", "Trouble sleeping"],
     },
     fit: {
-      h2: "In groups and on its own",
+      h2: "Mindfulness in DBT therapy and on its own",
       paras: [
         "Mindfulness is taught both ways at Hopewell: as a skill inside DBT and other groups, and as its own session. Groups often do meditations and journaling together.",
         `You can keep practicing one-on-one with your therapist in ${COUNSELING}.`,
@@ -250,7 +250,7 @@ export const THERAPIES = [
       photos: [ph.wheel, ph.wheel2],
     },
     where: {
-      h2: "Where mindfulness and meditation are offered",
+      h2: "Mindfulness therapy near you in Connecticut",
       lede: "Mindfulness and meditation groups run at these offices.",
       programs: [prog.iop, prog.php, prog.ww, prog.counseling],
       offices: ["glastonbury-ct-3", "glastonbury-ct-2", "westbrook-ct"],
@@ -285,7 +285,7 @@ export const THERAPIES = [
       image: phHero(ph.talk),
     },
     intro: {
-      h2: "How CBT works",
+      h2: "How CBT therapy works",
       paras: [
         "Cognitive behavioral therapy looks at the link between what you think, how you feel and what you do. When a thought like \"I'll fail\" or \"Something bad will happen\" runs on repeat, it shapes your mood and your choices. CBT helps you catch those thoughts, test them against the facts, and try new ways of responding.",
         "It's one of the most widely studied talk therapies, and most of our one-on-one therapists use it.",
@@ -293,7 +293,7 @@ export const THERAPIES = [
       photos: [ph.talk, ph.sgOffice],
     },
     session: {
-      h2: "What CBT looks like",
+      h2: "What CBT therapy sessions look like",
       lede: "Structured, collaborative and focused on the problems you're facing now.",
       steps: [
         ["Set goals", "You and your therapist agree on what you want to change and how you'll know it's getting better."],
@@ -302,16 +302,16 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who CBT helps",
+      h2: "CBT for anxiety, social anxiety, depression and OCD",
       paras: [
         "CBT is used for a wide range of conditions in children, teens and adults. Our clinicians use it for OCD in particular, and several are trained in trauma-focused CBT (TF-CBT) for trauma.",
         `For OCD, anxiety and phobias, CBT often includes ${a("/treatment-methods/exposure-therapy/", "exposure therapy and ERP")}.`,
       ],
-      cardTitle: "CBT can help with",
-      list: [a("/what-we-treat/anxiety/", "Anxiety"), a("/what-we-treat/depression/", "Depression"), a("/what-we-treat/ocd/", "OCD"), a("/what-we-treat/trauma-ptsd/", "Trauma (TF-CBT)"), "Panic and phobias", a("/what-we-treat/substance-use-disorder/", "Substance use")],
+      cardTitle: "CBT therapy can help with",
+      list: [a("/what-we-treat/anxiety/", "Anxiety"), a("/what-we-treat/depression/", "Depression"), a("/what-we-treat/ocd/", "OCD"), a("/what-we-treat/trauma-ptsd/", "Trauma (TF-CBT)"), "Social anxiety, panic and phobias", a("/what-we-treat/substance-use-disorder/", "Substance use")],
     },
     fit: {
-      h2: "CBT, DBT and our programs",
+      h2: "CBT vs DBT: how they work together",
       paras: [
         `Most of our one-on-one therapy uses CBT. Our intensive outpatient programs are built around ${a("/treatment-methods/dbt/", "DBT")}, which grew out of CBT and adds skills for intense emotions.`,
         "How many sessions you need depends on what you're working on, and on whether you've already completed an IOP. Your therapist will talk this through with you at the start.",
@@ -320,7 +320,7 @@ export const THERAPIES = [
       photos: [ph.insight, ph.wbOffice],
     },
     where: {
-      h2: "Where CBT is offered",
+      h2: "CBT therapy near you in Connecticut",
       lede: "CBT is available at all six Hopewell offices, in person or by video.",
       programs: [prog.counseling, prog.iop, prog.teen],
       offices: "all",
@@ -351,7 +351,7 @@ export const THERAPIES = [
     metaTitle: "Exposure Therapy & ERP for OCD in Connecticut | Hopewell",
     metaDesc: "Exposure therapy and ERP for OCD, anxiety and phobias at all six Hopewell offices in Connecticut. Step-by-step, at your pace, with a licensed clinician.",
     hero: {
-      title: "Exposure Therapy &amp; ERP in Connecticut",
+      title: "Exposure Therapy &amp; ERP for OCD in Connecticut",
       lede: `Facing fears in small, planned steps, with a clinician beside you. Exposure therapy and ERP are offered at every Hopewell office for ${a("/what-we-treat/ocd/", "OCD")}, ${a("/what-we-treat/anxiety/", "anxiety")} and phobias.`,
       bullets: ["Offered at all six offices", "One small step at a time", "Part of CBT for OCD"],
       facts: [{ icon: "pin", text: "Glastonbury, Westbrook, West Hartford & East Hampton, CT" }, { icon: "users", text: "Children, teens & adults" }],
@@ -366,7 +366,7 @@ export const THERAPIES = [
       photos: [ph.trauma, ph.wbOffice2],
     },
     session: {
-      h2: "How exposure therapy works",
+      h2: "How ERP and exposure therapy work",
       lede: "Always planned with you, at a pace you agree to. You're never forced into anything.",
       steps: [
         ["Build a ladder", "Together you list feared situations from least to most difficult."],
@@ -375,12 +375,12 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who exposure therapy helps",
+      h2: "Exposure therapy for OCD, anxiety and phobias",
       paras: [
         "Exposure-based therapy is one of the most studied treatments for anxiety disorders and OCD. It's used with children, teens and adults.",
         `A related approach, systematic desensitization, pairs each step with relaxation skills to replace the fear response with a calmer one, for example with a ${a("/post/fear-of-flying-or-fear-of-leaving-home/", "fear of flying or leaving home")}.`,
       ],
-      cardTitle: "Exposure therapy can help with",
+      cardTitle: "ERP and exposure therapy can help with",
       list: [a("/what-we-treat/ocd/", "OCD"), "Phobias", "Panic attacks", "Social anxiety", "Health anxiety", a("/what-we-treat/anxiety/", "Generalized anxiety")],
     },
     fit: {
@@ -392,7 +392,7 @@ export const THERAPIES = [
       photos: [ph.whOffice, ph.sgOffice],
     },
     where: {
-      h2: "Where exposure therapy is offered",
+      h2: "ERP therapy near you in Connecticut",
       lede: "Exposure therapy and ERP are available at all six Hopewell offices.",
       programs: [prog.counseling],
       offices: "all",
@@ -436,7 +436,7 @@ export const THERAPIES = [
       photos: [ph.family, ph.sgTween],
     },
     session: {
-      h2: "What play therapy looks like",
+      h2: "Play therapy techniques: what sessions look like",
       lede: "To your child, it feels like play. To the therapist, it's a window into what's going on.",
       steps: [
         ["Getting comfortable", "Your child gets to know the therapist and the playroom at their own pace."],
@@ -445,7 +445,7 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who play therapy helps",
+      h2: "Play therapy for kids with anxiety and big feelings",
       paras: [
         "Play therapy is for children from age 5. It can help with big feelings, behavior changes, worries and hard life events.",
         `For older children, our ${a("/programs/tween-iop/", "Tween IOP")} (ages 8 to 12) blends play, skills and parent coaching after school.`,
@@ -462,7 +462,7 @@ export const THERAPIES = [
       photos: [ph.whOffice, ph.green],
     },
     where: {
-      h2: "Where play therapy is offered",
+      h2: "Play therapy near you in Connecticut",
       lede: "Play therapy is offered at these three offices.",
       programs: [prog.counseling, prog.tween],
       offices: ["glastonbury-ct-3", "glastonbury-ct", "west-hartford-ct"],
@@ -497,7 +497,7 @@ export const THERAPIES = [
       image: phHero(ph.family),
     },
     intro: {
-      h2: "Healing happens in relationships",
+      h2: "Family counseling that heals relationships",
       paras: [
         "Mental health and addiction don't happen in isolation. Arguments, worry, silence and old patterns can keep a family stuck, even when everyone wants things to get better. Family therapy gives you a safe place to talk, listen and try new ways of being together, with a therapist keeping the conversation on track.",
         "Sessions can include parents, children, partners, siblings or anyone who plays an important role in the person's life.",
@@ -505,7 +505,7 @@ export const THERAPIES = [
       photos: [ph.family, ph.sgWaiting],
     },
     session: {
-      h2: "What family therapy looks like",
+      h2: "What family therapy and counseling look like",
       lede: "The therapist doesn't take sides. The goal is a family that works better for everyone.",
       steps: [
         ["Hear everyone", "Each person gets a chance to share how things look from where they sit."],
@@ -514,7 +514,7 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who family therapy helps",
+      h2: "Family therapy for conflict, addiction and change",
       paras: [
         "Family therapy helps families with young children, teens and adult members. It's often part of care when a child or teen is in treatment, and when someone is recovering from addiction.",
         `For couples on their own, see ${a("/treatment-methods/couples-therapy/", "couples therapy")}.`,
@@ -531,7 +531,7 @@ export const THERAPIES = [
       photos: [ph.sgOffice, ph.wbOffice3],
     },
     where: {
-      h2: "Where family therapy is offered",
+      h2: "Family counseling near you in Connecticut",
       lede: "Family therapy is available at all six Hopewell offices.",
       programs: [prog.counseling, prog.teen, prog.tween, prog.adult],
       offices: "all",
@@ -575,7 +575,7 @@ export const THERAPIES = [
       photos: [ph.wbOffice3, ph.sgOffice],
     },
     session: {
-      h2: "What couples therapy looks like",
+      h2: "What to expect in couples therapy",
       lede: "Your therapist is there for the relationship, not for one side.",
       steps: [
         ["Tell your story", "In the first sessions, each partner shares what brought you in and what you hope will change."],
@@ -584,7 +584,7 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who couples therapy helps",
+      h2: "Couples therapy for conflict, trust and infidelity",
       paras: [
         "Couples therapy is for partners at any stage, married or not. It can also help when one partner is dealing with depression, anxiety, trauma or addiction and the relationship is feeling the strain.",
         `If children or other family members are part of the picture, ${a("/treatment-methods/family-therapy/", "family therapy")} may help too.`,
@@ -593,7 +593,7 @@ export const THERAPIES = [
       list: ["Communication problems", "Frequent conflict", "Trust and infidelity", "Intimacy and connection", "Parenting stress", a("/what-we-treat/substance-use-disorder/", "Addiction in a relationship")],
     },
     fit: {
-      h2: "Couples therapy at Hopewell",
+      h2: "Couples therapy cost and insurance",
       paras: [
         `Our team includes licensed marriage and family therapists and associates, such as ${a("/provider/dori-bessette-crail-lmft/", "Dori Bessette-Crail, LMFT")}, ${a("/provider/nathan-truong-lmft-a/", "Nathan Truong, LMFT-A")} and ${a("/provider/zephlin-luna-lmfta/", "Zephlin Luna, LMFTA")}, along with other clinicians who see couples.`,
         `Couples therapy can be covered by insurance or paid privately. Our team will ${a("/rates-and-insurance-coverage/", "check your benefits")} before your first session.`,
@@ -601,7 +601,7 @@ export const THERAPIES = [
       photos: [ph.whOffice, ph.wbOffice2],
     },
     where: {
-      h2: "Where couples therapy is offered",
+      h2: "Couples therapy near you in Connecticut",
       lede: "Couples therapy is available at all six Hopewell offices.",
       programs: [prog.counseling],
       offices: "all",
@@ -637,7 +637,7 @@ export const THERAPIES = [
       image: phHero(ph.green),
     },
     intro: {
-      h2: "Stress lives in the body too",
+      h2: "Somatic therapy: stress lives in the body too",
       paras: [
         "A racing heart, clenched jaw, tight shoulders or a feeling of being frozen can stay with you long after a stressful or traumatic moment has passed. Somatic therapy works with those body signals directly. You learn to notice them, and to use your breath, senses and movement to bring your nervous system back to calm.",
         "It's gentle and you stay in control. Nothing is forced, and you only go as far as feels okay.",
@@ -645,7 +645,7 @@ export const THERAPIES = [
       photos: [ph.green, ph.bright],
     },
     session: {
-      h2: "What somatic work looks like at Hopewell",
+      h2: "Somatic therapy techniques at Hopewell",
       lede: "Simple practices you can use again on your own.",
       steps: [
         ["Notice", "You learn to check in with your body and name what you feel, such as tension, heat or restlessness."],
@@ -654,7 +654,7 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who somatic therapy helps",
+      h2: "Somatic therapy for trauma, stress and anxiety",
       paras: [
         `Somatic practices are part of our ${a("/programs/womens-trauma-iop/", "Women's Trauma IOP")}, ${a("/programs/womens-wellness-iop/", "Women's Wellness IOP")}, ${a("/programs/teen-iop/", "Teen IOP")}, adult IOP and PHP.`,
         `They work well alongside talk therapies such as ${a("/treatment-methods/emdr/", "EMDR")} and ${a("/treatment-methods/dbt/", "DBT")}.`,
@@ -671,7 +671,7 @@ export const THERAPIES = [
       photos: [ph.beachMural, ph.tropical],
     },
     where: {
-      h2: "Where somatic therapy is offered",
+      h2: "Somatic therapy near you in Connecticut",
       lede: "Somatic practices run inside these programs, at the offices below.",
       programs: [prog.adult, prog.php, prog.teen, prog.ww, prog.wt],
       offices: ["glastonbury-ct-3", "glastonbury-ct-2", "westbrook-ct"],
@@ -721,12 +721,12 @@ export const THERAPIES = [
       ],
     },
     helps: {
-      h2: "Who this helps",
+      h2: "Relapse prevention therapy for addiction recovery",
       paras: [
         `Relapse prevention and MI are core to our ${a("/what-we-treat/substance-use-disorder/", "addiction treatment")}, for ${a("/what-we-treat/alcohol/", "alcohol")}, ${a("/what-we-treat/drug/", "drug")} and ${a("/what-we-treat/prescription-drugs/", "prescription drug")} use. MI is also helpful any time you feel stuck about making a change.`,
         `For some people, ${a("/treatment-methods/medication-assisted-treatment/", "medication-assisted treatment (MAT)")} is part of the plan as well.`,
       ],
-      cardTitle: "Useful for",
+      cardTitle: "Relapse prevention can help with",
       list: [a("/what-we-treat/alcohol/", "Alcohol use"), a("/what-we-treat/drug/", "Drug use"), a("/what-we-treat/co-occurring/", "Co-occurring conditions"), "Mixed feelings about change", "Life after IOP", "Cravings and high-risk moments"],
     },
     fit: {
@@ -740,7 +740,7 @@ export const THERAPIES = [
       band: "Your relapse prevention plan comes with you",
     },
     where: {
-      h2: "Where it's offered",
+      h2: "Relapse prevention programs near you",
       lede: "Relapse prevention and motivational interviewing are available at all six Hopewell offices.",
       programs: [prog.add, prog.adult, prog.php, prog.counseling],
       offices: "all",

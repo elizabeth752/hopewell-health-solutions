@@ -237,7 +237,7 @@ export default {
         {
           ul: [
             '<a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a> for emotional regulation, distress tolerance, and crisis skills, including safety planning.',
-            '<a href="/treatment-methods/therapeutic-treatments/">Cognitive Behavioral Therapy (CBT)</a>, adapted with concrete language and written materials.',
+            '<a href="/treatment-methods/cbt/">Cognitive Behavioral Therapy (CBT)</a>, adapted with concrete language and written materials.',
             '<a href="/treatment-methods/emdr/">Eye Movement Desensitization and Reprocessing (EMDR)</a> or Accelerated Resolution Therapy (ART) when trauma is part of the picture.',
             'Psychiatric medication management for co-occurring depression, anxiety, or ADHD, informed by <a href="/treatment-methods/genesight-testing/">GeneSight testing</a> where useful.',
             '<a href="/treatment-methods/group-therapy/">Group therapy</a>, which addresses the isolation that drives so much of the risk.',

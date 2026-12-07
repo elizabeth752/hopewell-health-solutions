@@ -49,7 +49,7 @@ export default {
 
 <ul>
 <li>Intensive skill-based therapies like Dialectical Behavior Therapy (DBT) in our <a href="/programs/adult-mental-health-iop/">Adult IOP</a> to improve coping strategies</li>
-<li>Trauma-informed therapy such as EMDR (Eye Movement Desensitization and Reprocessing) or trauma-focused CBT</li>
+<li>Trauma-informed therapy such as EMDR (Eye Movement Desensitization and Reprocessing) or trauma-focused <a href="/treatment-methods/cbt/">CBT</a></li>
 <li>Addiction recovery programs that understand and account for the impact of trauma</li>
 <li>Support networks that reduce isolation and offer understanding</li>
 </ul>
