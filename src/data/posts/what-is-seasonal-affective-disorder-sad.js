@@ -158,7 +158,7 @@ export default {
         },
         { h3: "Does Talk Therapy Help With SAD?" },
         {
-          p: "Cognitive behavioral therapy (CBT) helps people notice and change unhelpful thoughts and behaviors. A version adapted for SAD, called CBT-SAD, replaces negative thoughts about winter with more positive ones. It also uses behavioral activation, which means planning enjoyable activities to counter the loss of interest that winter brings.",
+          p: "<a href=\"/treatment-methods/cbt/\">Cognitive behavioral therapy (CBT)</a> helps people notice and change unhelpful thoughts and behaviors. A version adapted for SAD, called CBT-SAD, replaces negative thoughts about winter with more positive ones. It also uses behavioral activation, which means planning enjoyable activities to counter the loss of interest that winter brings.",
         },
         {
           p: "In research that compared CBT-SAD with light therapy, both improved symptoms about equally. A study that followed people for two winters found that the benefits of CBT seemed to last longer.",

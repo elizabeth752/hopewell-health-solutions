@@ -196,7 +196,7 @@ export default {
         {
           ul: [
             "Behavioral work that restores activity before motivation returns, on the principle that action comes first and feeling follows.",
-            '<a href="/treatment-methods/therapeutic-treatments/">Cognitive Behavioral Therapy (CBT)</a> for the thinking patterns that keep pulling you back from people and activities.',
+            '<a href="/treatment-methods/cbt/">Cognitive Behavioral Therapy (CBT)</a> for the thinking patterns that keep pulling you back from people and activities.',
             '<a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a> for emotional regulation, distress tolerance, and a steadier sense of self.',
             '<a href="/treatment-methods/emdr/">Eye Movement Desensitization and Reprocessing (EMDR)</a> and Accelerated Resolution Therapy (ART) when unprocessed trauma is driving the numbness.',
             '<a href="/treatment-methods/group-therapy/">Group therapy</a>, which addresses the isolation that emptiness tends to deepen.',

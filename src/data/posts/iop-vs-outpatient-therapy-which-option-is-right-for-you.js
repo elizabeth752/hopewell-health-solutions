@@ -21,7 +21,7 @@ export default {
 <h2>Key Differences Between IOP and Outpatient Therapy:</h2>
 <ul>
 <li>Time Commitment: Outpatient therapy typically means 1 session/week; IOP involves 3–5 days/week, 3–4 hours/day.</li>
-<li>Therapy Format: Outpatient is usually one-on-one; IOP includes group therapy, individual sessions, and sometimes family therapy.</li>
+<li>Therapy Format: Outpatient is usually one-on-one; IOP includes group therapy, individual sessions, and sometimes <a href="/treatment-methods/family-therapy/">family therapy</a>.</li>
 <li>Goals: Outpatient therapy is great for long-term growth or managing mild to moderate concerns. IOP helps with acute distress, crisis stabilization, and developing stronger day-to-day <a href="/post/anxiety-coping-strategies-expert-tips-for-finding-calm/">coping strategies</a>.</li>
 <li>Community: IOP provides peer connection, which can be especially powerful for individuals feeling isolated or misunderstood.</li>
 </ul>

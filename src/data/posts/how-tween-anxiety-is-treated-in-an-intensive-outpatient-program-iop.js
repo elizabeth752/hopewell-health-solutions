@@ -17,7 +17,7 @@ export default {
 
 <h3>Dialectical Behavioral Therapy (DBT)</h3>
 <ul>
-<li><a href="/treatment-methods/dbt/">DBT</a> focuses on emotional regulation, distress tolerance, and mindfulness. For tweens with anxiety, DBT helps them learn to manage overwhelming emotions and learn to build healthier responses to stress.</li>
+<li><a href="/treatment-methods/dbt/">DBT</a> focuses on emotional regulation, distress tolerance, and <a href="/treatment-methods/mindfulness-meditation/">mindfulness</a>. For tweens with anxiety, DBT helps them learn to manage overwhelming emotions and learn to build healthier responses to stress.</li>
 <li>DBT skills is particularly helpful for tweens who are struggling with intense emotions, self-harm, suicidal ideation, or impulsivity, alongside anxiety.</li>
 </ul>
 
@@ -33,7 +33,7 @@ export default {
 
 <h3>Family Therapy</h3>
 <ul>
-<li>Our IOP includes family involvement which is a crucial component of IOP for tweens. Family therapy helps improve communication and understanding between the tween and their family members. It teaches parents the skills being taught in IOP as well as the language being utilized to support the children. There is also an opportunity for family therapy through Hopewell Health Solutions. This allows parents to support their child's recovery and manage family dynamics that may be contributing to anxiety.</li>
+<li>Our IOP includes family involvement which is a crucial component of IOP for tweens. <a href="/treatment-methods/family-therapy/">Family therapy</a> helps improve communication and understanding between the tween and their family members. It teaches parents the skills being taught in IOP as well as the language being utilized to support the children. There is also an opportunity for family therapy through Hopewell Health Solutions. This allows parents to support their child's recovery and manage family dynamics that may be contributing to anxiety.</li>
 </ul>
 
 <h3>Development of Coping Skills</h3>

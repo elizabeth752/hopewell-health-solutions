@@ -196,7 +196,7 @@ export default {
           p: "A synthesis of 125 studies on problematic digital technology use found that structured psychological therapies produced the most consistent benefit. The strongest results came from approaches aimed at regaining control of use and reducing the cues that drive unhealthy use.",
         },
         {
-          p: "The APA identifies assessment and counseling as the first step. <a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive Behavioral Therapy (CBT)</a> is most commonly used, while family involvement in therapy is also helpful for many people.",
+          p: "The APA identifies assessment and counseling as the first step. <a href=\"/treatment-methods/cbt/\">Cognitive Behavioral Therapy (CBT)</a> is most commonly used, while family involvement in therapy is also helpful for many people.",
         },
         {
           p: "At Hopewell Health Solutions, our clinicians use CBT, <a href=\"/treatment-methods/dbt/\">Dialectical Behavior Therapy (DBT)</a>, <a href=\"/treatment-methods/emdr/\">Eye Movement Desensitization and Reprocessing (EMDR)</a>, and Accelerated Resolution Therapy (ART) to treat scrolling addiction and the causes that sit deeper beneath.",

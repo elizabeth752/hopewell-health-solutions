@@ -184,7 +184,7 @@ export default {
         },
         { h3: "Talk Therapy" },
         {
-          p: "<a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive behavioral therapy (CBT)</a> is a type of talk therapy that helps you notice anxious thoughts and change how you respond to them. CBT teaches new ways to react to the bodily sensations of fear. Exposure therapy, a part of CBT, helps you face situations you have been avoiding, one step at a time.",
+          p: "<a href=\"/treatment-methods/cbt/\">Cognitive behavioral therapy (CBT)</a> is a type of talk therapy that helps you notice anxious thoughts and change how you respond to them. CBT teaches new ways to react to the bodily sensations of fear. <a href=\"/treatment-methods/exposure-therapy/\">Exposure therapy</a>, a part of CBT, helps you face situations you have been avoiding, one step at a time.",
         },
         {
           p: "Here is how that can look in practice. A mother who has stopped taking the baby outside because she fears something will happen might start with a short walk around the block with her partner. Later steps build from there, at a pace she and her therapist set together.",

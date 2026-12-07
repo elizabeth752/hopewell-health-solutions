@@ -143,10 +143,10 @@ export default {
         {
           ul: [
             "<a href=\"/treatment-methods/dbt/\">Dialectical Behavior Therapy (DBT)</a> for emotional regulation, distress tolerance, and crisis skills.",
-            "<a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive Behavioral Therapy (CBT)</a> for the thought patterns that keep depression and anxiety in place.",
+            "<a href=\"/treatment-methods/cbt/\">Cognitive Behavioral Therapy (CBT)</a> for the thought patterns that keep depression and anxiety in place.",
             "<a href=\"/treatment-methods/emdr/\">Eye Movement Desensitization and Reprocessing (EMDR)</a> and Accelerated Resolution Therapy (ART) when trauma is part of the picture.",
             "<a href=\"/treatment-methods/group-therapy/\">Group therapy</a>, which addresses the isolation that drives so much of the difficulty.",
-            "Mindfulness and yoga therapy, for the body-based side of anxiety and trauma that talk alone does not reach.",
+            "<a href=\"/treatment-methods/mindfulness-meditation/\">Mindfulness</a> and <a href=\"/treatment-methods/yoga-therapy/\">yoga therapy</a>, for the body-based side of anxiety and trauma that talk alone does not reach.",
             "The Gottman Method when relationship work is part of what a client needs.",
             "<a href=\"/treatment-methods/medication-assisted-treatment/\">Medication-Assisted Treatment (MAT)</a>, where clinically appropriate, within the co-occurring program.",
             "GeneSight testing to inform psychiatric prescribing.",

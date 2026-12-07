@@ -38,7 +38,7 @@ export default {
 <p>By focusing on the senses, you bring your mind back to the present and away from the traumatic memory or trigger.</p>
 </li>
 <li>
-<p><strong>Mindfulness and Deep Breathing</strong></p>
+<p><strong><a href="/treatment-methods/mindfulness-meditation/">Mindfulness</a> and Deep Breathing</strong></p>
 <p>Taking deep, slow breaths can help calm the nervous system. When you're in the middle of a trauma response, your body is flooded with adrenaline, making it hard to think clearly. By practicing mindful breathing, you can slow your heart rate, steady your breathing, and remind your brain that you're safe. A simple breathing exercise is the <em>4-7-8 technique</em>:</p>
 <ul>
 <li>Inhale for 4 seconds.</li>

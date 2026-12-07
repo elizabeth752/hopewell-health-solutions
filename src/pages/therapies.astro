@@ -33,9 +33,9 @@ const card = (s) => ({ t: by[s].name, d: by[s].card, href: href(s), icon: by[s].
 const a = (s, text) => `<a class="inl" href="${href(s)}">${text ?? by[s].name}</a>`;
 
 const groups = [
-  { key: "talk", name: "Talk & skills therapies", note: "Practical tools for thoughts, habits and change", icon: "chat", tone: "navy", items: ["cbt", "exposure-therapy", "relapse-prevention"].map(card) },
-  { key: "mind-body", name: "Mind-body & creative therapies", note: "Ways to heal that go beyond words", icon: "sparkles", tone: "blue", items: ["art-therapy", "yoga-therapy", "mindfulness-meditation", "somatic-therapy"].map(card) },
-  { key: "family", name: "Children, families & couples", note: "Care for the people around you, too", icon: "users", tone: "sage", items: ["play-therapy", "family-therapy", "couples-therapy"].map(card) },
+  { key: "talk", name: "Talk & behavioral therapies", note: "Practical tools for thoughts, habits and change", icon: "chat", tone: "navy", items: ["cbt", "exposure-therapy", "relapse-prevention"].map(card) },
+  { key: "mind-body", name: "Mind-body & expressive therapies", note: "Ways to heal that go beyond words", icon: "sparkles", tone: "blue", items: ["art-therapy", "yoga-therapy", "mindfulness-meditation", "somatic-therapy"].map(card) },
+  { key: "family", name: "Child, family & couples therapy", note: "Care for the people around you, too", icon: "users", tone: "sage", items: ["play-therapy", "family-therapy", "couples-therapy"].map(card) },
 ];
 
 // "Which therapy fits?" rows: what people usually come in with → the therapy that fits it.
@@ -79,10 +79,10 @@ const faqs = [
 const list = { "@context": "https://schema.org", "@type": "ItemList", name: "Therapies at Hopewell Health Solutions", itemListElement: groups.flatMap((g) => g.items).map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.t, url: SITE + t.href })) };
 ---
 
-<Base title="Therapy Services in Connecticut: CBT, Art, Play & More" description="CBT, exposure therapy, art, yoga, mindfulness, somatic, play, family and couples therapy at Hopewell's six Connecticut offices, in person or by telehealth." canonical={canonical} image={P + "sg-therapy-office.webp"}>
+<Base title="Types of Therapy in Connecticut: CBT, Art, Play & More" description="CBT, exposure therapy, art, yoga, mindfulness, somatic, play, family and couples therapy at Hopewell's six Connecticut offices, in person or by telehealth." canonical={canonical} image={P + "sg-therapy-office.webp"}>
   <Header />
   <CrumbSchema items={[["Therapies", "/therapies/"]]} />
-  <PageSchema kind="method" title="Therapy Services in Connecticut" items={groups.flatMap((g) => g.items).map((i) => ({ name: i.t, href: i.href }))} />
+  <PageSchema kind="method" title="Types of Therapy in Connecticut" items={groups.flatMap((g) => g.items).map((i) => ({ name: i.t, href: i.href }))} />
   <script type="application/ld+json" set:html={JSON.stringify(list)} />
   <main id="main" tabindex="-1" class="hw">
     <section class="wq-hero has-photo">
@@ -91,7 +91,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", name: "The
       <div class="container wq-hero-grid">
         <div>
           <nav class="wq-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Therapies</span></nav>
-          <h1>Therapy Services in Connecticut</h1>
+          <h1>Types of Therapy in Connecticut</h1>
           <p class="lede">From CBT and exposure therapy to art, yoga and play therapy, Hopewell's clinicians match each person with the approaches that fit, one-on-one, in groups and inside our programs.</p>
           <ul class="wq-facts">
             <li><Icon name="users" class="h-[18px] w-[18px]" />Children, teens &amp; adults</li>
@@ -117,7 +117,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", name: "The
 
     <section class="section is-stone" id="therapies">
       <div class="container">
-        <div class="sec-head"><h2>Types of therapy at Hopewell</h2><p class="lede">Ten approaches, grouped by what they help with. Most plans combine more than one, and they work alongside <a class="inl" href="/treatment-methods/dbt/">DBT</a>, <a class="inl" href="/treatment-methods/emdr/">EMDR</a> and <a class="inl" href="/treatment-methods/group-therapy/">group therapy</a>.</p></div>
+        <div class="sec-head"><h2>Types of therapy for mental health at Hopewell</h2><p class="lede">Ten approaches, grouped by what they help with. Most plans combine more than one, and they work alongside <a class="inl" href="/treatment-methods/dbt/">DBT</a>, <a class="inl" href="/treatment-methods/emdr/">EMDR</a> and <a class="inl" href="/treatment-methods/group-therapy/">group therapy</a>.</p></div>
         <div class="wq-groups">
           {groups.map((g) => (
             <section class={`wq-group t-${g.tone}`} id={g.key} aria-labelledby={`h-${g.key}`}>
@@ -141,7 +141,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", name: "The
 
     <section class="section is-navy" id="fit">
       <div class="container">
-        <div class="sec-head"><h2>Which therapy fits what you're facing?</h2><p class="lede">A quick guide. Your clinician will help you decide, and many plans combine more than one.</p></div>
+        <div class="sec-head"><h2>Which type of therapy fits what you're facing?</h2><p class="lede">A quick guide. Your clinician will help you decide, and many plans combine more than one.</p></div>
         <ul class="tx-phases th-fit">
           {fit.map(([icon, slug, need]) => <li class="tx-phase"><b><Icon name={icon} class="h-5 w-5" /></b><span><strong><a href={href(slug)} style="color:#fff;text-decoration:underline;text-decoration-color:rgba(156,195,234,.6);text-underline-offset:3px">{short[slug] ?? by[slug].name}</a></strong>{need}</span></li>)}
         </ul>
@@ -150,7 +150,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", name: "The
 
     <section class="section is-white" id="offices">
       <div class="container">
-        <div class="sec-head"><h2>What each office offers</h2><p class="lede">Talk therapies run at all six offices. Mind-body and children's therapies are offered at the offices below. Call and we'll match you by therapy and location.</p></div>
+        <div class="sec-head"><h2>Therapy near you: what each office offers</h2><p class="lede">Talk therapies run at all six offices. Mind-body and children's therapies are offered at the offices below. Call and we'll match you by therapy and location.</p></div>
         <ul class="th-offices">
           {offices.map((l) => (
             <li>
@@ -192,7 +192,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", name: "The
     <Insurance heading="Therapy is covered by most major plans" lede="We'll verify your benefits for free before you start. <a class='inl' href='/rates-and-insurance-coverage/'>See rates &amp; insurance</a>." />
     <Locations />
     <Reviews tone="stone" heading="Clients describe feeling genuinely heard" />
-    <Faq faqs={faqs} heading="Therapy questions" tone="white" />
+    <Faq faqs={faqs} heading="Types of therapy FAQs" tone="white" />
     <ClosingCta heading="Not sure which therapy to start with?" lede="Our Connecticut team will help you find the right approach and the right clinician, confidentially, with no pressure." />
   </main>
   <Footer />

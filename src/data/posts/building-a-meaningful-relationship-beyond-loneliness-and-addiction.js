@@ -276,8 +276,8 @@ export default {
         {
           ul: [
             'Individual therapy fits when active substance use, untreated trauma, <a href="/what-we-treat/depression/">depression</a>, or <a href="/what-we-treat/anxiety/">anxiety</a> is making steady conversation impossible.',
-            "Couples therapy fits when both partners want the relationship and the difficulty sits in the pattern between them, including communication, secrecy, mismatched needs, or a breach of trust.",
-            "Family therapy fits when household roles have organized themselves around one person's illness or when children are absorbing tension nobody has named.",
+            "<a href=\"/treatment-methods/couples-therapy/\">Couples therapy</a> fits when both partners want the relationship and the difficulty sits in the pattern between them, including communication, secrecy, mismatched needs, or a breach of trust.",
+            "<a href=\"/treatment-methods/family-therapy/\">Family therapy</a> fits when household roles have organized themselves around one person's illness or when children are absorbing tension nobody has named.",
           ],
         },
         {
@@ -311,7 +311,7 @@ export default {
           p: 'If connection has become difficult, Hopewell Health Solutions provides individual, couples, and family <a href="/programs/counseling/">counseling</a> across six Connecticut locations, including Glastonbury, West Hartford, East Hampton, and Westbrook, plus telehealth statewide.',
         },
         {
-          p: 'Our couples work uses The Gottman Method, and our clinicians are trained in approaches including <a href="/treatment-methods/therapeutic-treatments/">Cognitive Behavioral Therapy (CBT)</a>, <a href="/treatment-methods/emdr/">Eye Movement Desensitization and Reprocessing (EMDR)</a>, and Attachment-Based Family Therapy. We are a Joint Commission-accredited practice serving Connecticut clients since 2013.',
+          p: 'Our couples work uses The Gottman Method, and our clinicians are trained in approaches including <a href="/treatment-methods/cbt/">Cognitive Behavioral Therapy (CBT)</a>, <a href="/treatment-methods/emdr/">Eye Movement Desensitization and Reprocessing (EMDR)</a>, and Attachment-Based Family Therapy. We are a Joint Commission-accredited practice serving Connecticut clients since 2013.',
         },
         {
           p: 'When substance use or a <a href="/what-we-treat/co-occurring/">co-occurring condition</a> is part of the picture, our <a href="/programs/intensive-outpatient-program/">Intensive Outpatient Program (IOP)</a>, <a href="/programs/partial-hospitalization-program/">Partial Hospitalization Program (PHP)</a>, and <a href="/programs/medication-management/">medication management</a> sit under the same roof.',

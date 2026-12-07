@@ -37,7 +37,7 @@ export default {
 
 <h2>Breaking the Cycle of Addiction</h2>
 
-<p>Breaking free from substance abuse isn't easy, but it's possible with the right support system. At <strong>Hopewell Health Solutions</strong>, we work closely with young adults to create personalized treatment plans that address their unique needs. Whether it's through <a href="/treatment-methods/therapeutic-treatments/">cognitive-behavioral therapy (CBT)</a>, <a href="/treatment-methods/dbt/">dialectical behavior therapy (DBT)</a>, or group support, we provide a variety of tools to help our clients build healthier coping mechanisms.</p>
+<p>Breaking free from substance abuse isn't easy, but it's possible with the right support system. At <strong>Hopewell Health Solutions</strong>, we work closely with young adults to create personalized treatment plans that address their unique needs. Whether it's through <a href="/treatment-methods/cbt/">cognitive-behavioral therapy (CBT)</a>, <a href="/treatment-methods/dbt/">dialectical behavior therapy (DBT)</a>, or group support, we provide a variety of tools to help our clients build healthier coping mechanisms.</p>
 
 <p>Jake's recovery journey involved not only therapy sessions focused on managing stress and anxiety but also learning practical strategies for avoiding relapse triggers. At Hopewell, we believe in empowering our clients to develop the skills they need to stay sober and maintain their mental wellness long-term.</p>
 
@@ -48,7 +48,7 @@ export default {
 <ul>
 <li><strong>Individualized therapy</strong> to address both the substance use and the underlying mental health concerns.</li>
 <li><strong>Medication management</strong> to ensure that clients are receiving the best possible care.</li>
-<li><strong>Relapse prevention strategies</strong>, focusing on building healthy habits and coping mechanisms that last.</li>
+<li><strong><a href="/treatment-methods/relapse-prevention/">Relapse prevention strategies</a></strong>, focusing on building healthy habits and coping mechanisms that last.</li>
 </ul>
 
 <p>We also believe in a strong support network. Recovery isn't something that happens overnight, and it's not something anyone should have to go through alone. Our clinicians work closely with clients to ensure that they have the ongoing support and resources they need to maintain their sobriety and mental health.</p>

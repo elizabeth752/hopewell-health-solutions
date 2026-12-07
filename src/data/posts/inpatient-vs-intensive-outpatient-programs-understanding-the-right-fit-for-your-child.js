@@ -22,7 +22,7 @@ export default {
 <li><strong>Severity of Symptoms:</strong> Inpatient care is necessary for severe, immediate crises, while IOPs are designed to manage moderate symptoms with structured support and ongoing risk assessment.</li>
 <li><strong>Safety Needs:</strong> If your child can be safely managed at home, an IOP can provide the therapeutic support they need without hospitalization, allowing for a more comfortable and less disruptive treatment experience.</li>
 <li><strong>Daily Functioning:</strong> IOPs enable children to stay engaged in their daily activities, such as attending school and spending time with family, which helps them apply new skills in their real-world environment.</li>
-<li><strong>Family Involvement:</strong> Our IOP at Hopewell integrates family therapy and education, helping you stay involved in your child's recovery and equipping you with the tools to support them at home.</li>
+<li><strong>Family Involvement:</strong> Our IOP at Hopewell integrates <a href="/treatment-methods/family-therapy/">family therapy</a> and education, helping you stay involved in your child's recovery and equipping you with the tools to support them at home.</li>
 </ol>
 <h2>Communication: Talking to Your Child About Their Care</h2>
 <p>Discussing a higher level of care with your child can be challenging, and it's important to approach this conversation with empathy. I've seen how scared kids can be about entering a more structured program, so it's essential to validate their feelings and keep the focus on the positives of getting the help they need while staying connected to home. This approach can help them feel more at ease and supported.</p>

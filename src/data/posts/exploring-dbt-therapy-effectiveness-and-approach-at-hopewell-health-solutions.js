@@ -15,7 +15,7 @@ export default {
 
 <h3><strong>What is DBT?</strong></h3>
 
-<p>Developed by Dr. Marsha Linehan in the late 1980s to treat borderline personality disorder (BPD), DBT has since demonstrated its effectiveness across a spectrum of conditions including depression, bipolar disorder, <a href="/what-we-treat/trauma-ptsd/">PTSD</a>, eating disorders, and <a href="/what-we-treat/substance-use-disorder/">substance abuse</a>. The therapy combines cognitive-behavioral techniques with mindfulness principles based on Eastern meditative practices.</p>
+<p>Developed by Dr. Marsha Linehan in the late 1980s to treat borderline personality disorder (BPD), DBT has since demonstrated its effectiveness across a spectrum of conditions including depression, bipolar disorder, <a href="/what-we-treat/trauma-ptsd/">PTSD</a>, eating disorders, and <a href="/what-we-treat/substance-use-disorder/">substance abuse</a>. The therapy combines cognitive-behavioral techniques with <a href="/treatment-methods/mindfulness-meditation/">mindfulness</a> principles based on Eastern meditative practices.</p>
 
 <p>DBT focuses on the psychosocial aspects of treatment. It theorizes that some people react more intensely in certain emotional situations, primarily in relationships. DBT introduces skills to manage these emotions and decrease conflicts.</p>
 

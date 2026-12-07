@@ -39,7 +39,7 @@ export default {
 
 <h2>Fear of the Unknown</h2>
 <p>Some people have never heard of or had experience with Intensive Outpatient Programs (IOP). This can leave people feeling uncertain, anxious, or fearful of what IOP looks like and if it will be a good fit for them.</p>
-<p><strong>TIP:</strong> Our staff is more than happy to speak with you about the structure of IOP, how it works, and if we feel it would be a good fit for you. Our IOP includes group therapy, individual check ins, activities, and opportunities for family therapy. If you have questions regarding the program - feel free to reach out!</p>
+<p><strong>TIP:</strong> Our staff is more than happy to speak with you about the structure of IOP, how it works, and if we feel it would be a good fit for you. Our IOP includes group therapy, individual check ins, activities, and opportunities for <a href="/treatment-methods/family-therapy/">family therapy</a>. If you have questions regarding the program - feel free to reach out!</p>
 
 <p>It can feel incredibly challenging and overwhelming to consider an Intensive Outpatient Program (IOP) for you or a loved one. However, many sources of resistance or challenges in starting can be worked through with the support of your care team. There's never shame in getting the help you need. IOP is an excellent opportunity to build knowledge of emotional regulation, skills, and strategies that will benefit you for the rest of your life!</p>
 

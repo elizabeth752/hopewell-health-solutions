@@ -185,7 +185,7 @@ export default {
           p: "Hopewell Health Solutions offers the <a href=\"/programs/addiction-iop/\">Addiction and Substance Use IOP</a> at two Connecticut offices: <a href=\"/location/glastonbury-ct-2/\">Downtown Glastonbury at 300 Hebron Avenue, Suite 203</a>, and <a href=\"/location/westbrook-ct/\">Westbrook at 70 Essex Road</a>. Evening scheduling lets you attend treatment after your workday, so you can keep working and live at home while receiving care.",
         },
         {
-          p: "Most people in the program attend three to five sessions a week, for a few hours per session, usually over six to eight weeks. Each week combines individual therapy, group therapy, cognitive behavioral therapy (CBT) and <a href=\"/treatment-methods/dbt/\">dialectical behavior therapy (DBT)</a> skills, relapse-prevention planning, and life skills such as stress management and communication.",
+          p: "Most people in the program attend three to five sessions a week, for a few hours per session, usually over six to eight weeks. Each week combines individual therapy, group therapy, <a href=\"/treatment-methods/cbt/\">cognitive behavioral therapy (CBT)</a> and <a href=\"/treatment-methods/dbt/\">dialectical behavior therapy (DBT)</a> skills, relapse-prevention planning, and life skills such as stress management and communication.",
         },
         {
           p: "As part of <a href=\"/what-we-treat/alcohol/\">alcohol addiction treatment</a>, our psychiatric team can review FDA-approved medications that reduce cravings, and our clinicians treat <a href=\"/what-we-treat/co-occurring/\">co-occurring</a> anxiety, depression, and trauma alongside drinking when they are present.",

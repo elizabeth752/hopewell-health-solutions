@@ -224,7 +224,7 @@ export default {
         { p: "In practice, a plan usually combines several of the following:" },
         {
           ul: [
-            '<a href="/treatment-methods/therapeutic-treatments/">Cognitive Behavioral Therapy (CBT)</a> for the thinking patterns and situational triggers that precede use.',
+            '<a href="/treatment-methods/cbt/">Cognitive Behavioral Therapy (CBT)</a> for the thinking patterns and situational triggers that precede use.',
             "Acceptance and values-based work, which reduces the shame cycle rather than adding another rule to break.",
             '<a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a> skills for distress tolerance and emotional regulation.',
             '<a href="/treatment-methods/emdr/">Eye Movement Desensitization and Reprocessing (EMDR)</a> or Accelerated Resolution Therapy (ART) when trauma, including sexual and betrayal trauma, is part of the history.',

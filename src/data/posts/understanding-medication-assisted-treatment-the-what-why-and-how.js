@@ -21,7 +21,7 @@ export default {
 <ul>
 <li><strong>Suboxone (Buprenorphine/Naloxone):</strong> This medication is used primarily for opioid addiction. It reduces cravings and withdrawal symptoms without producing the high associated with opioid misuse.</li>
 <li><strong><a href="/post/vivitrol-a-key-player-in-opioid-and-alcohol-dependence-treatment-at-hopewell-health-solutions/">Vivitrol</a> (Naltrexone for extended-release injectable suspension):</strong> Used for both opioid and alcohol dependence, Vivitrol blocks opioid receptors and reduces the feelings of pleasure associated with drinking alcohol or taking opioids.</li>
-<li><strong>Other Relapse Prevention Medications:</strong> We also provide additional medications that help manage withdrawal symptoms and prevent relapse, each selected based on the patient's unique health needs and recovery goals.</li>
+<li><strong>Other <a href="/treatment-methods/relapse-prevention/">Relapse Prevention</a> Medications:</strong> We also provide additional medications that help manage withdrawal symptoms and prevent relapse, each selected based on the patient's unique health needs and recovery goals.</li>
 </ul>
 
 <h2>Why MAT is Critical in Addiction Treatment</h2>

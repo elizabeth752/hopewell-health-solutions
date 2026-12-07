@@ -33,7 +33,7 @@ export default {
         { p: "Most people with an anxiety disorder suffer from GAD. People with GAD feel anxious about many things to the point where it interferes with their daily functioning. It's common for GAD to occur alongside an existing mood disorder." },
         { p: "Symptoms of GAD include:" },
         { ul: ["Problems sleeping", "Restlessness", "Fatigue", "Feeling tense", "Digestion issues", "Heart palpitations", "Low mood"] },
-        { p: "Suicidal thoughts and behaviors are also severe symptoms that may arise from GAD. Generally, GAD can be treated using evidence-based therapies such as <a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive Behavioral Therapy (CBT)</a>. Therapy focuses on identifying and challenging negative thought patterns and developing practical skills to overcome irrational fears and live with greater confidence." },
+        { p: "Suicidal thoughts and behaviors are also severe symptoms that may arise from GAD. Generally, GAD can be treated using evidence-based therapies such as <a href=\"/treatment-methods/cbt/\">Cognitive Behavioral Therapy (CBT)</a>. Therapy focuses on identifying and challenging negative thought patterns and developing practical skills to overcome irrational fears and live with greater confidence." },
         { p: "Medication can also be prescribed to reduce symptoms for GAD, including antidepressants such as Selective Serotonin Re-uptake Inhibitors (SSRIs) to regulate mood. Lifestyle factors play a big part in treatment, as regular exercise, low/no caffeine intake, and relaxation techniques can significantly alleviate anxiety." },
       ],
     },
@@ -52,7 +52,7 @@ export default {
           "Heart palpitations, sweating, shaking",
         ] },
         { p: "<a href=\"/post/silent-panic-attacks-what-they-are-and-when-to-seek-treatment/\">Panic attacks</a> may arise from social anxiety. These are moments of strong psychological and physical distress when the ‘fight or flight’ response has been activated. They can last between 5 and 20 minutes, and while not physically dangerous, are very uncomfortable." },
-        { p: "CBT is effective for social anxiety, to address the root cause of the anxiety, and gradually find a balanced perspective about social scenarios. Exposure therapy can also help someone slowly and calmly adjust to social situations. SSRIs may be given to support CBT efforts as part of treatment for social anxiety." },
+        { p: "CBT is effective for social anxiety, to address the root cause of the anxiety, and gradually find a balanced perspective about social scenarios. <a href=\"/treatment-methods/exposure-therapy/\">Exposure therapy</a> can also help someone slowly and calmly adjust to social situations. SSRIs may be given to support CBT efforts as part of treatment for social anxiety." },
       ],
     },
     {
@@ -69,7 +69,7 @@ export default {
           "Avoiding hospitals, medical programs, or things that are related to serious illness",
           "Behaving as if ill after being told otherwise",
         ] },
-        { p: "Health anxiety is complex because it can cause physical symptoms such as headaches and heart palpitations that can be mistaken for illness. Talk therapy is the standard treatment path for health anxiety, alongside self-help practices including keeping a health journal, meditation, and breathing exercises." },
+        { p: "Health anxiety is complex because it can cause physical symptoms such as headaches and heart palpitations that can be mistaken for illness. Talk therapy is the standard treatment path for health anxiety, alongside self-help practices including keeping a health journal, <a href=\"/treatment-methods/mindfulness-meditation/\">meditation</a>, and breathing exercises." },
       ],
     },
     {
@@ -97,7 +97,7 @@ export default {
       h2: "Mental Health Treatment in Trusted Hands. Join a Program at Hopewell Health Solutions, Connecticut",
       blocks: [
         { p: "At Hopewell Health Solutions, we believe that everyone can heal. We have <a href=\"/programs/partial-hospitalization-program/\">Partial Hospitalization Programs</a> (PHPs) and <a href=\"/programs/intensive-outpatient-program/\">Intensive Outpatient Programs</a> (IOPs) to help people struggling with anxiety." },
-        { p: "We have a licensed team that carries out approaches such as Cognitive Behavioral Therapy (CBT), Dialectical Behavioral Therapy (DBT), Accelerated Resolution Therapy (ART), play therapy, and mindfulness practices. We can also create personalized medication management plans. All our treatment is tailored to each individual and focused on helping people gain confidence and clarity to build the life they long for and deserve." },
+        { p: "We have a licensed team that carries out approaches such as Cognitive Behavioral Therapy (CBT), Dialectical Behavioral Therapy (DBT), Accelerated Resolution Therapy (ART), <a href=\"/treatment-methods/play-therapy/\">play therapy</a>, and mindfulness practices. We can also create personalized medication management plans. All our treatment is tailored to each individual and focused on helping people gain confidence and clarity to build the life they long for and deserve." },
         { p: "Our admissions team is happy to discuss the right level of care for you. Take a step forward. Contact us today." },
       ],
     },

@@ -17,7 +17,7 @@ export default {
 
 <p>An Intensive Outpatient Program combines high-level care with the flexibility to live at home and continue with daily routines. IOP clients attend multiple weekly sessions, where they engage in various therapeutic modalities tailored to address addiction and build long-term recovery skills. It's a program that fosters growth and resilience, allowing individuals to develop healthy coping mechanisms while actively participating in everyday life.</p>
 
-<p>Through IOP, clients participate in <a href="/treatment-methods/group-therapy/">group therapy</a> where we create a supportive environment where everyone can explore personal challenges and connect with others facing similar struggles. This structured program also includes skill-building and educational components, where clients learn about addiction, uncover personal triggers, and practice relapse prevention techniques. These sessions are practical and transformative, preparing clients to face and navigate real-life challenges with confidence.</p>
+<p>Through IOP, clients participate in <a href="/treatment-methods/group-therapy/">group therapy</a> where we create a supportive environment where everyone can explore personal challenges and connect with others facing similar struggles. This structured program also includes skill-building and educational components, where clients learn about addiction, uncover personal triggers, and practice <a href="/treatment-methods/relapse-prevention/">relapse prevention</a> techniques. These sessions are practical and transformative, preparing clients to face and navigate real-life challenges with confidence.</p>
 
 <h2>Why Does IOP Work for Addiction?</h2>
 
@@ -31,7 +31,7 @@ export default {
 
 <h2>The Role of Evidence-Based Therapies</h2>
 
-<p>At Hopewell Health Solutions, our IOP incorporates evidence-based treatments like <a href="/treatment-methods/therapeutic-treatments/">Cognitive Behavioral Therapy (CBT)</a>, <a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a>, and Motivational Interviewing (MI). These therapies have proven effective in treating addiction, helping clients shift negative thought patterns, regulate emotions, and stay motivated. By integrating these therapeutic approaches, we support clients in building a strong mental framework for recovery.</p>
+<p>At Hopewell Health Solutions, our IOP incorporates evidence-based treatments like <a href="/treatment-methods/cbt/">Cognitive Behavioral Therapy (CBT)</a>, <a href="/treatment-methods/dbt/">Dialectical Behavior Therapy (DBT)</a>, and Motivational Interviewing (MI). These therapies have proven effective in treating addiction, helping clients shift negative thought patterns, regulate emotions, and stay motivated. By integrating these therapeutic approaches, we support clients in building a strong mental framework for recovery.</p>
 
 <h2>What to Expect in an IOP Session</h2>
 

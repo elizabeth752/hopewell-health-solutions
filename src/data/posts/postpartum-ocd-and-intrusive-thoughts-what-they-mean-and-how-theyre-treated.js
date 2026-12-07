@@ -190,7 +190,7 @@ export default {
         },
         { h3: "Exposure and Response Prevention (ERP)" },
         {
-          p: "ERP is a type of <a href=\"/treatment-methods/therapeutic-treatments/\">cognitive behavioral therapy</a>, a talk therapy that helps people change unhelpful patterns of thinking and behavior. In ERP, a therapist guides a person to face feared thoughts and situations in small, planned steps without turning to compulsions to ease the anxiety. Postpartum Support International lists ERP among the therapies used for perinatal OCD.",
+          p: "<a href=\"/treatment-methods/exposure-therapy/\">ERP</a> is a type of <a href=\"/treatment-methods/cbt/\">cognitive behavioral therapy</a>, a talk therapy that helps people change unhelpful patterns of thinking and behavior. In ERP, a therapist guides a person to face feared thoughts and situations in small, planned steps without turning to compulsions to ease the anxiety. Postpartum Support International lists ERP among the therapies used for perinatal OCD.",
         },
         {
           p: "Here is how that can look in practice. A mother who fears hurting her baby during bath time might start by filling the baby tub with her therapist's guidance. A later step might be giving the baby a full bath without checking the water again and again. You and your therapist choose each step together.",

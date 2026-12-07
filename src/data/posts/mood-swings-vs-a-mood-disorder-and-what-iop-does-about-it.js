@@ -26,7 +26,7 @@ export default {
         { ul: ["Going through puberty", "Menstruation", "Being sleep-deprived", "Taking certain medications", "Having a substance use disorder (SUD)"] },
         { p: "Mental health conditions also influence the likelihood of having mood swings. Research shows that mood instability was reported in 40-60% of people with depression, <a href=\"/what-we-treat/anxiety/\">anxiety disorders</a>, post-traumatic stress disorder, and OCD [1]." },
         { p: "Shifts in mood are part of life, and most mood swings don't require treatment, but there are recommended ways to reduce the frequency and intensity of them. These include:" },
-        { ul: ["Exercising regularly", "Eating well (fewer sugars and processed foods)", "Spending time outdoors or in nature", "Practicing mindfulness and meditation"] },
+        { ul: ["Exercising regularly", "Eating well (fewer sugars and processed foods)", "Spending time outdoors or in nature", "Practicing <a href=\"/treatment-methods/mindfulness-meditation/\">mindfulness</a> and meditation"] },
         { p: "If you start to experience mood swings more often, more strongly, and notice that they impact your relationships and daily routine, you should seek medical care. These signs may suggest a deeper issue to address, such as a mood disorder." },
         { h3: "What Is a Mood Disorder?" },
         { p: "A mood disorder is a mental health disorder that's characterized by long periods of extreme emotions such as sadness, happiness, or anger. Changes in mood can last for weeks and lead to changes in your behavior that make daily activities such as working or studying very difficult. Around 9.7% of U.S. adults have a mood disorder [2]. The most common mood disorders include:" },
@@ -35,7 +35,7 @@ export default {
         { p: "Symptoms of a mood disorder include:" },
         { ul: ["Feeling sad and hopeless most days", "Fatigue, low energy, and mood", "Inability to experience pleasure", "Suicidal thoughts", "Problems focusing", "Oversleeping or sleeping too little", "Loss of appetite", "Manic episodes (a period of extreme, elevated mood, often present with bipolar disorder)"] },
         { p: "Biological, genetic, and environmental factors can increase the likelihood of having a mood disorder. People with <a href=\"/what-we-treat/depression/\">major depressive disorder</a> and bipolar disorder have been found to have increased activity or enlarged volume in the amygdala compared to healthy individuals [6]. Mood disorders share several genetic associations, meaning they are highly heritable [7]. Trauma and stress are both linked to mood disorders [8]." },
-        { p: "Treatment for mood disorders is effective and accessible, and combines psychotherapy such as <a href=\"/treatment-methods/therapeutic-treatments/\">Cognitive Behavioral Therapy (CBT)</a> and <a href=\"/treatment-methods/dbt/\">Dialectical Behavioral Therapy (DBT)</a>, with medication such as antidepressants and mood stabilizers. The exact structure and elements of treatment vary depending on the mood disorder and symptoms." },
+        { p: "Treatment for mood disorders is effective and accessible, and combines psychotherapy such as <a href=\"/treatment-methods/cbt/\">Cognitive Behavioral Therapy (CBT)</a> and <a href=\"/treatment-methods/dbt/\">Dialectical Behavioral Therapy (DBT)</a>, with medication such as antidepressants and mood stabilizers. The exact structure and elements of treatment vary depending on the mood disorder and symptoms." },
       ],
     },
     {
@@ -60,7 +60,7 @@ export default {
           "Transcranial magnetic stimulation (TMS) to restore healthy brain activity if you have a treatment-resistant mood disorder such as depression. Treatment is non-invasive and uses electromagnetic pulses to stimulate the area of your brain responsible for mood regulation.",
         ] },
         { p: "IOPs also offer medication management, which involves monitoring your medication, altering your doses if needed, and recommending other medications where appropriate." },
-        { p: "Wellness activities are part of IOPs, too. Yoga, meditation, hiking, and mindfulness practices can complement your clinical care, and ensure that both your mind and body are healthy." },
+        { p: "Wellness activities are part of IOPs, too. <a href=\"/treatment-methods/yoga-therapy/\">Yoga</a>, meditation, hiking, and mindfulness practices can complement your clinical care, and ensure that both your mind and body are healthy." },
       ],
     },
     {

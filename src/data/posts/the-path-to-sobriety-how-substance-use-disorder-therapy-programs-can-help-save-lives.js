@@ -31,7 +31,7 @@ export default {
 
 <p>Every person's path to sobriety is different. Factors like genetics, mental health, trauma, and even environment can all play a role in why someone develops an addiction. For some, it's an escape from pain or stress; for others, it's the thrill of something new. But no matter the reason, addiction grips the mind and body in ways that are hard to untangle without help.</p>
 
-<p>Substance use disorder therapy programs focus on breaking that grip. Through a mix of behavioral therapies, <a href="/programs/medication-management/">medication management</a>, and support groups, these programs treat not just the addiction but the underlying causes. <a href="/treatment-methods/therapeutic-treatments/">Cognitive-behavioral therapy (CBT)</a> is a common approach used in these programs, helping people recognize the thoughts and behaviors that lead to substance use. Support groups like Alcoholics Anonymous (AA) or Narcotics Anonymous (NA) also offer community, reminding those in recovery that they don't have to do it alone.</p>
+<p>Substance use disorder therapy programs focus on breaking that grip. Through a mix of behavioral therapies, <a href="/programs/medication-management/">medication management</a>, and support groups, these programs treat not just the addiction but the underlying causes. <a href="/treatment-methods/cbt/">Cognitive-behavioral therapy (CBT)</a> is a common approach used in these programs, helping people recognize the thoughts and behaviors that lead to substance use. Support groups like Alcoholics Anonymous (AA) or Narcotics Anonymous (NA) also offer community, reminding those in recovery that they don't have to do it alone.</p>
 
 <h2>Why Treatment Is Life-Saving</h2>
 

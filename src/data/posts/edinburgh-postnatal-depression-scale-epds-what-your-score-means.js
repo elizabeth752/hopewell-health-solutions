@@ -193,7 +193,7 @@ export default {
           p: "Care at Hopewell Health Solutions starts with an assessment. A clinician will ask about your mood, sleep, worry, feeding, support at home, and any medicines you take.",
         },
         {
-          p: "Our prescribers offer <a href=\"/programs/medication-management/\">psychiatric medication management</a> in person or by telehealth, including a review of whether a medicine fits with breastfeeding. Our therapists use cognitive behavioral therapy (CBT) and <a href=\"/treatment-methods/dbt/\">dialectical behavior therapy (DBT)</a> as part of depression treatment.",
+          p: "Our prescribers offer <a href=\"/programs/medication-management/\">psychiatric medication management</a> in person or by telehealth, including a review of whether a medicine fits with breastfeeding. Our therapists use <a href=\"/treatment-methods/cbt/\">cognitive behavioral therapy (CBT)</a> and <a href=\"/treatment-methods/dbt/\">dialectical behavior therapy (DBT)</a> as part of depression treatment.",
         },
         {
           p: "Our <a href=\"/programs/womens-wellness-iop/\">Women's Wellness Intensive Outpatient Program</a> offers structured care for women who need more support than weekly therapy, with groups in Glastonbury and Westbrook, in person or online.",

@@ -134,7 +134,7 @@ export default {
             "Creative and expressive work with art, music, and movement",
             "Psychoeducation and coping skills",
             "Optional medication management",
-            "Optional family therapy",
+            "Optional <a href=\"/treatment-methods/family-therapy/\">family therapy</a>",
             "Support for any concurrent substance use",
             "Step-down planning before you finish",
           ],

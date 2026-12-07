@@ -24,7 +24,7 @@ export default {
 <ul>
 <li><strong>Group Therapy Sessions:</strong> Facilitated by experienced therapists, these sessions encourage sharing, learning, and healing together.</li>
 <li><strong>Medication Management:</strong> For those who may benefit, medication management is available to help manage withdrawal symptoms, cravings, and any co-occurring mental health conditions.</li>
-<li><strong>Educational Workshops:</strong> These sessions provide valuable information about addiction, relapse prevention, and healthy coping mechanisms.</li>
+<li><strong>Educational Workshops:</strong> These sessions provide valuable information about addiction, <a href="/treatment-methods/relapse-prevention/">relapse prevention</a>, and healthy coping mechanisms.</li>
 <li><strong>Individual Counseling:</strong> To deepen personal insights and address specific issues, individual sessions with a counselor are also part of the program.</li>
 </ul>
 
