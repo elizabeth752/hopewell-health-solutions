@@ -18,7 +18,6 @@ import Locations from "../../components/hw/Locations.astro";
 import Faq from "../../components/hw/Faq.astro";
 import ClosingCta from "../../components/hw/ClosingCta.astro";
 import { TREATMENTS } from "../../components/tx/treatments.js";
-import { THERAPY_CARDS } from "../../components/tx/therapies.js";
 import VideoCarousel from "../../components/hw/VideoCarousel.astro";
 import { STORIES } from "../../data/videos.js";
 import "../../styles/pages/treatments.css";
@@ -82,7 +81,7 @@ const all = Object.fromEntries(groups.flatMap((g) => g.items).map((c) => [c.href
 const medMgmt = { t: "Medication Management", short: "Medication management", href: "/programs/medication-management/", d: "Psychiatric evaluations and follow-up with our board-certified prescribers.", more: `Board-certified prescribers who build personalized plans, never one-size-fits-all, for ages 4 and up. See <a class="inl" href="/programs/medication-management/">psychiatry and medication management</a>.`, helps: ["Depression and anxiety", "ADHD", "Bipolar disorder"] };
 const pick = (hrefs) => hrefs.map((h) => all[h]);
 const briefGroups = [
-  { key: "therapies", name: "Therapies", note: "Talk-based and skills-based approaches, in person, one-on-one or in groups", icon: "chat", tone: "navy", img: "/Assets/hhs-2026/group-room-feelings-wheel.webp", alt: "A Hopewell group therapy room", items: [...pick(["/treatment-methods/emdr/", "/treatment-methods/dbt/", "/treatment-methods/group-therapy/", "/treatment-methods/therapeutic-treatments/"]), ...THERAPY_CARDS] },
+  { key: "therapies", name: "Therapies", note: "Talk-based and skills-based approaches, in person, one-on-one or in groups", icon: "chat", tone: "navy", img: "/Assets/hhs-2026/group-room-feelings-wheel.webp", alt: "A Hopewell group therapy room", items: [...pick(["/treatment-methods/emdr/", "/treatment-methods/dbt/", "/treatment-methods/group-therapy/", "/treatment-methods/therapeutic-treatments/"]), { t: "All Therapies", href: "/therapies/", d: "CBT, ERP, art, yoga, mindfulness, somatic, play, family and couples therapy, and relapse prevention." }] },
   { key: "medical", name: "Medical treatments", note: "Treatments led by psychiatric and medical providers", icon: "brain", tone: "blue", img: "/Assets/hhs-2026/tms-neurostar-room.webp", alt: "The NeuroStar TMS room at Hopewell", items: [...pick(["/treatment-methods/tms/", "/treatment-methods/medication-assisted-treatment/"]), medMgmt] },
   { key: "testing", name: "Testing", note: "Clear answers that guide the treatment plan", icon: "clipboard", tone: "sage", img: "/Assets/hhs-2026/tx-east-hampton-play-room.webp", alt: "A testing and play room at our East Hampton office", items: pick(["/treatment-methods/adhd-testing/", "/treatment-methods/neuropsychological-testing/", "/treatment-methods/genesight-testing/"]) },
 ];
@@ -121,7 +120,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", name: "Tre
 <Base title="Types of Therapy & Treatment in CT: TMS, EMDR, DBT" description="TMS, EMDR, DBT, group therapy, medication-assisted treatment and ADHD, neuropsychological and GeneSight® testing at Hopewell’s Connecticut offices." canonical={canonical} image="/Assets/Blogs/mood-swings-vs-a-mood-disorder-and-what-iop-does-about-it.webp">
   <Header />
   <CrumbSchema items={[["Treatments", "/treatment-methods/"]]} />
-  <PageSchema kind="method" title="Types of Therapy, Treatment & Testing in Connecticut" items={[...advanced.map((i) => ({ name: i.t, href: i.href })), ...THERAPY_CARDS.map((i) => ({ name: i.t, href: i.href })), ...testing.map((i) => ({ name: i.t, href: i.href, type: "MedicalTest" }))]} />
+  <PageSchema kind="method" title="Types of Therapy, Treatment & Testing in Connecticut" items={[...advanced.map((i) => ({ name: i.t, href: i.href })), ...testing.map((i) => ({ name: i.t, href: i.href, type: "MedicalTest" }))]} />
   <script type="application/ld+json" set:html={JSON.stringify(list)} />
   <main id="main" tabindex="-1" class="hw">
     <!-- Hero (Corner Canyon hub pattern, same as What We Treat): navy, H1 + facts, jump links -->

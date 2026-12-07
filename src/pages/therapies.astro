@@ -1,0 +1,218 @@
+---
+// Therapies hub (user 2026-12-07: "create a therapy hub for the new pages we created and move the therapies there").
+// Lists the ten therapy pages built from TJ's Programs by Location questionnaire (data: components/tx/therapies.js).
+// Same Corner Canyon content-rich hub pattern as /treatment-methods/ and /what-we-treat/. Page URLs stay under
+// /treatment-methods/<slug>/ (already submitted to Google); this hub is their parent in the menu and breadcrumbs.
+import Base from "../layouts/Base.astro";
+import CrumbSchema from "../components/CrumbSchema.astro";
+import PageSchema from "../components/PageSchema.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Icon from "../components/Icon.astro";
+import HeroCreds from "../components/hw/HeroCreds.astro";
+import Creds from "../components/hw/Creds.astro";
+import Team from "../components/hw/Team.astro";
+import Reviews from "../components/hw/Reviews.astro";
+import Insurance from "../components/hw/Insurance.astro";
+import Locations from "../components/hw/Locations.astro";
+import Faq from "../components/hw/Faq.astro";
+import ClosingCta from "../components/hw/ClosingCta.astro";
+import VideoCarousel from "../components/hw/VideoCarousel.astro";
+import { THERAPIES } from "../components/tx/therapies.js";
+import { locations } from "../data/locations.js";
+import { STORIES } from "../data/videos.js";
+import "../styles/pages/treatments.css";
+import "../styles/pages/hubs.css";
+
+const SITE = "https://www.hopewellhealthsolutions.com";
+const canonical = SITE + "/therapies/";
+const P = "/Assets/hhs-2026/";
+const by = Object.fromEntries(THERAPIES.map((t) => [t.slug, t]));
+const href = (s) => `/treatment-methods/${s}/`;
+const card = (s) => ({ t: by[s].name, d: by[s].card, href: href(s), icon: by[s].icon });
+const a = (s, text) => `<a class="inl" href="${href(s)}">${text ?? by[s].name}</a>`;
+
+const groups = [
+  { key: "talk", name: "Talk & skills therapies", note: "Practical tools for thoughts, habits and change", icon: "chat", tone: "navy", items: ["cbt", "exposure-therapy", "relapse-prevention"].map(card) },
+  { key: "mind-body", name: "Mind-body & creative therapies", note: "Ways to heal that go beyond words", icon: "sparkles", tone: "blue", items: ["art-therapy", "yoga-therapy", "mindfulness-meditation", "somatic-therapy"].map(card) },
+  { key: "family", name: "Children, families & couples", note: "Care for the people around you, too", icon: "users", tone: "sage", items: ["play-therapy", "family-therapy", "couples-therapy"].map(card) },
+];
+
+// "Which therapy fits?" rows: what people usually come in with → the therapy that fits it.
+const fit = [
+  ["brain", "cbt", "Anxious or negative thinking that keeps you stuck"],
+  ["shield", "exposure-therapy", "OCD, phobias or fears you've started avoiding"],
+  ["compass", "relapse-prevention", "Staying on track with recovery from addiction"],
+  ["sparkles", "art-therapy", "Feelings that are hard to put into words"],
+  ["sun", "yoga-therapy", "Stress you carry in your body"],
+  ["cloud", "mindfulness-meditation", "A racing mind and trouble slowing down"],
+  ["refresh", "somatic-therapy", "Trauma that keeps your body on alert"],
+  ["star", "play-therapy", "A young child who struggles to explain feelings"],
+  ["home", "family-therapy", "Conflict or change at home"],
+  ["heart", "couples-therapy", "Partners who want to communicate better"],
+];
+
+const short = { cbt: "CBT", "exposure-therapy": "Exposure & ERP", "relapse-prevention": "Relapse Prevention", "mindfulness-meditation": "Mindfulness" };
+
+// Office cards: which therapies each office offers (from each therapy's `where.offices`).
+const offeredAt = (slug) => THERAPIES.filter((t) => t.where.offices === "all" || t.where.offices.includes(slug));
+const offices = locations.map((l) => ({ ...l, list: offeredAt(l.slug) }));
+const tele = THERAPIES.filter((t) => t.where.telehealth);
+
+const steps = [
+  ["phone", "Reach out", "Call or request a callback. We check your insurance for free."],
+  ["clipboard", "Assessment", "A clinician learns what's going on and what you want to change."],
+  ["compass", "Your plan", "We match you with the therapies, clinician and office that fit."],
+  ["refresh", "Keep adjusting", "Your plan grows with you, in a program or one-on-one."],
+];
+
+const faqs = [
+  ["What types of therapy does Hopewell offer?", `We offer ${a("cbt", "cognitive behavioral therapy (CBT)")}, ${a("exposure-therapy", "exposure therapy and ERP")}, ${a("relapse-prevention", "relapse prevention and motivational interviewing")}, ${a("art-therapy", "art therapy")}, ${a("yoga-therapy", "yoga")}, ${a("mindfulness-meditation", "mindfulness and meditation")}, ${a("somatic-therapy", "somatic therapy")}, ${a("play-therapy", "play therapy")}, ${a("family-therapy", "family therapy")} and ${a("couples-therapy", "couples therapy")}, alongside <a class="inl" href="/treatment-methods/dbt/">DBT</a>, <a class="inl" href="/treatment-methods/emdr/">EMDR</a> and <a class="inl" href="/treatment-methods/group-therapy/">group therapy</a>.`],
+  ["Do I have to be in a program to get these therapies?", `No. CBT, exposure therapy, family and couples therapy are offered one-on-one through <a class="inl" href="/programs/counseling/">counseling</a> at all six offices. Art, yoga, mindfulness and somatic work are built into our <a class="inl" href="/programs/intensive-outpatient-program/">IOP</a> and <a class="inl" href="/programs/partial-hospitalization-program/">PHP</a> schedules.`],
+  ["Are these therapies covered by insurance?", `Therapies are covered as part of our IOP and PHP, and one-on-one therapy is covered by most major plans. ${a("couples-therapy", "Couples therapy")} can be covered by insurance or paid privately. We verify your benefits before you start. We don't accept Medicare or Medicaid (HUSKY).`],
+  ["Can I do therapy by telehealth?", `Yes, for many therapies. ${tele.map((t) => a(t.slug, t.name)).join(", ")} offer telehealth or hybrid sessions. Intensive programs meet in person.`],
+  ["What age do you start seeing children?", `${a("play-therapy", "Play therapy")} starts at age 5, with a Registered Play Therapist on staff. Our <a class="inl" href="/programs/tween-iop/">Tween IOP</a> starts at age 8 and the <a class="inl" href="/programs/teen-iop/">Teen IOP</a> serves ages 13 to 17.`],
+  ["How do I know which therapy is right for me?", `You don't have to decide alone. Your assessment looks at what's going on and builds a plan, and most plans combine more than one approach. <a class="inl" href="/admissions/">Start with admissions</a>.`],
+  ["What if I'm in crisis?", `Call or text <a class="inl" href="tel:988">988</a>, call 911, or go to the nearest emergency room.`],
+];
+
+const list = { "@context": "https://schema.org", "@type": "ItemList", name: "Therapies at Hopewell Health Solutions", itemListElement: groups.flatMap((g) => g.items).map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.t, url: SITE + t.href })) };
+---
+
+<Base title="Therapy Services in Connecticut: CBT, Art, Play & More" description="CBT, exposure therapy, art, yoga, mindfulness, somatic, play, family and couples therapy at Hopewell's six Connecticut offices, in person or by telehealth." canonical={canonical} image={P + "sg-therapy-office.webp"}>
+  <Header />
+  <CrumbSchema items={[["Therapies", "/therapies/"]]} />
+  <PageSchema kind="method" title="Therapy Services in Connecticut" items={groups.flatMap((g) => g.items).map((i) => ({ name: i.t, href: i.href }))} />
+  <script type="application/ld+json" set:html={JSON.stringify(list)} />
+  <main id="main" tabindex="-1" class="hw">
+    <section class="wq-hero has-photo">
+      <img class="sv-bg" src={P + "sg-green-room.webp"} alt="" width="1400" height="1050" fetchpriority="high" />
+      <div class="sv-scrim" aria-hidden="true"></div>
+      <div class="container wq-hero-grid">
+        <div>
+          <nav class="wq-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Therapies</span></nav>
+          <h1>Therapy Services in Connecticut</h1>
+          <p class="lede">From CBT and exposure therapy to art, yoga and play therapy, Hopewell's clinicians match each person with the approaches that fit, one-on-one, in groups and inside our programs.</p>
+          <ul class="wq-facts">
+            <li><Icon name="users" class="h-[18px] w-[18px]" />Children, teens &amp; adults</li>
+            <li><Icon name="pin" class="h-[18px] w-[18px]" />Six Connecticut offices</li>
+            <li><Icon name="chat" class="h-[18px] w-[18px]" />In person or telehealth</li>
+          </ul>
+          <div class="wq-ctas"><a href="tel:8607351448" class="btn btn-blue only-d"><Icon name="phone" />Call (860) 735-1448</a><a href="#verify" class="btn wq-ghost only-d">Check my coverage</a><a href="#verify-m" class="btn wq-ghost only-m">Check my coverage</a></div>
+          <HeroCreds />
+        </div>
+        <nav class="wq-jump" aria-label="Therapy groups">
+          {groups.map((g) => (
+            <a class={`wq-chip t-${g.tone}`} href={`#${g.key}`}>
+              <span class="wq-chip-icon"><Icon name={g.icon} /></span>
+              <span><strong>{g.name}</strong><small>{g.items.map((i) => i.t.replace(/ \(.*\)/, "")).join(", ")}</small></span>
+              <Icon name="arrow" class="h-[18px] w-[18px]" />
+            </a>
+          ))}
+          <a class="wq-chip t-stone" href="#offices"><span class="wq-chip-icon"><Icon name="pin" /></span><span><strong>What each office offers</strong><small>Six offices across Connecticut</small></span><Icon name="arrow" class="h-[18px] w-[18px]" /></a>
+        </nav>
+      </div>
+    </section>
+    <Creds />
+
+    <section class="section is-stone" id="therapies">
+      <div class="container">
+        <div class="sec-head"><h2>Types of therapy at Hopewell</h2><p class="lede">Ten approaches, grouped by what they help with. Most plans combine more than one, and they work alongside <a class="inl" href="/treatment-methods/dbt/">DBT</a>, <a class="inl" href="/treatment-methods/emdr/">EMDR</a> and <a class="inl" href="/treatment-methods/group-therapy/">group therapy</a>.</p></div>
+        <div class="wq-groups">
+          {groups.map((g) => (
+            <section class={`wq-group t-${g.tone}`} id={g.key} aria-labelledby={`h-${g.key}`}>
+              <div class="wq-group-head">
+                <span class="wq-group-icon"><Icon name={g.icon} /></span>
+                <div><h3 id={`h-${g.key}`}>{g.name}</h3><span>{g.note}</span></div>
+              </div>
+              <div class="wq-cards">
+                {g.items.map((c) => (
+                  <article class="wq-card">
+                    <h4><a href={c.href}>{c.t}</a></h4>
+                    <p>{c.d}</p>
+                  </article>
+                ))}
+              </div>
+            </section>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-navy" id="fit">
+      <div class="container">
+        <div class="sec-head"><h2>Which therapy fits what you're facing?</h2><p class="lede">A quick guide. Your clinician will help you decide, and many plans combine more than one.</p></div>
+        <ul class="tx-phases th-fit">
+          {fit.map(([icon, slug, need]) => <li class="tx-phase"><b><Icon name={icon} class="h-5 w-5" /></b><span><strong><a href={href(slug)} style="color:#fff;text-decoration:underline;text-decoration-color:rgba(156,195,234,.6);text-underline-offset:3px">{short[slug] ?? by[slug].name}</a></strong>{need}</span></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section is-white" id="offices">
+      <div class="container">
+        <div class="sec-head"><h2>What each office offers</h2><p class="lede">Talk therapies run at all six offices. Mind-body and children's therapies are offered at the offices below. Call and we'll match you by therapy and location.</p></div>
+        <ul class="th-offices">
+          {offices.map((l) => (
+            <li>
+              <a class="th-off-head" href={`/location/${l.slug}/`}><Icon name="pin" class="h-5 w-5" /><span><strong>{l.name}</strong><small>{l.street}, {l.city}</small></span></a>
+              <ul>{l.list.map((t) => <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span><a href={href(t.slug)}>{t.name}</a></li>)}</ul>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section class="section is-stone" id="plan">
+      <div class="container">
+        <div class="sec-head"><h2>How starting therapy works</h2><p class="lede">Therapy first, medication second, transformation third. Every plan starts with listening.</p></div>
+        <ol class="step-grid">
+          {steps.map(([icon, t, d], i) => <li class="step"><span class="step-dot"><Icon name={icon} /></span><span class="step-num">Step {i + 1}</span><h3>{t}</h3><p>{d}</p>{i < steps.length - 1 && <span class="step-arrow" aria-hidden="true"><Icon name="arrow" /></span>}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section is-white" id="programs">
+      <div class="container hb-split">
+        <div class="hb-photo"><img src={P + "sg-therapy-office.webp"} alt="A one-on-one therapy office at Hopewell's South Glastonbury office" width="1400" height="1050" loading="lazy" /></div>
+        <div>
+          <h2>Therapy on its own, or inside a program</h2>
+          <p class="lede" style="margin-top:14px">Many people start with weekly one-on-one <a class="inl" href="/programs/counseling/">counseling</a>. When you need more support, our <a class="inl" href="/programs/intensive-outpatient-program/">intensive outpatient programs</a> and <a class="inl" href="/programs/partial-hospitalization-program/">PHP</a> bring several of these therapies together in one schedule.</p>
+          <ul class="hb-check">
+            <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span>Art therapy every week in IOP, PHP and our teen and tween programs</li>
+            <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span>Yoga and mindfulness built into the program schedule</li>
+            <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span>Family sessions on non-program days</li>
+            <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span>Your therapist and prescriber share one plan</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <VideoCarousel videos={STORIES} heading="Stories of Hope, in Their Own Words" lede="Hopewell clients and families share what therapy and our programs were like." />
+    <Team tone="white" heading="The Therapists Behind These Approaches" lede="Licensed clinicians, art therapists and a Registered Play Therapist. <a class='inl' href='/about-us/team/'>Meet the full team</a>." />
+    <Insurance heading="Therapy is covered by most major plans" lede="We'll verify your benefits for free before you start. <a class='inl' href='/rates-and-insurance-coverage/'>See rates &amp; insurance</a>." />
+    <Locations />
+    <Reviews tone="stone" heading="Clients describe feeling genuinely heard" />
+    <Faq faqs={faqs} heading="Therapy questions" tone="white" />
+    <ClosingCta heading="Not sure which therapy to start with?" lede="Our Connecticut team will help you find the right approach and the right clinician, confidentially, with no pressure." />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  /* 10 items: 5 across on desktop, 2 across on phones, so every row is full. */
+  .hw .th-fit { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  @media (max-width: 1100px) { .hw .th-fit { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .hw .th-offices { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .hw .th-offices > li { display: flex; flex-direction: column; border-radius: 22px; background: #fff; border: 1px solid var(--hw-line); overflow: hidden; box-shadow: 0 12px 30px rgba(0,29,55,.05); }
+  .hw .th-off-head { display: flex; gap: 12px; align-items: center; min-height: 86px; padding: 18px 20px; background: var(--hw-navy, #0b2f55); color: #fff; text-decoration: none; }
+  .hw .th-off-head svg { flex: none; color: var(--hw-gold, #b6863c); }
+  .hw .th-off-head strong { display: block; font-family: var(--hw-head); font-size: 18px; font-weight: 800; }
+  .hw .th-off-head small { display: block; margin-top: 2px; font-size: 13.5px; color: rgba(255,255,255,.78); }
+  .hw .th-off-head:hover strong { text-decoration: underline; }
+  .hw .th-offices > li > ul { list-style: none; margin: 0; padding: 18px 20px 20px; display: grid; gap: 9px; }
+  .hw .th-offices > li > ul li { display: flex; gap: 10px; align-items: center; font-size: 15px; }
+  .hw .th-offices > li > ul a { color: var(--hw-navy); font-weight: 600; text-decoration: none; }
+  .hw .th-offices > li > ul a:hover { color: var(--hw-blue); text-decoration: underline; }
+  @media (max-width: 999px) { .hw .th-offices { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (max-width: 600px) { .hw .th-offices { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .hw .th-off-head { padding: 12px; min-height: 76px; gap: 8px; } .hw .th-off-head strong { font-size: 14.5px; } .hw .th-off-head small { font-size: 11.5px; } .hw .th-offices > li > ul { padding: 12px; gap: 7px; } .hw .th-offices > li > ul li { font-size: 12.5px; gap: 6px; } }
+</style>
