@@ -16,9 +16,9 @@ const list = [...REVIEWS].sort((a, b) => (first.includes(b.tag) ? 1 : 0) - (firs
         <span class="rv-score-g"><img src="/Assets/home-b/google-g.svg" alt="Google" width="30" height="30" /></span>
         <p class="rv-score-num">{GOOGLE.rating}<span>/5</span></p>
         <p class="rv-score-stars" aria-label={`${GOOGLE.rating} out of 5 stars`}>★★★★★</p>
-        <p class="rv-score-count">{GOOGLE.count} Google reviews · As featured on Eyewitness News 3</p>
+        <p class="rv-score-count"><span>{GOOGLE.count} Google reviews</span><span class="rv-sep"> · </span><span class="rv-feat">As featured on Eyewitness News 3</span></p>
         <ul class="rv-gbps" aria-label="Read our reviews on Google">
-          {GBPS.map((g) => <li><a href={g.url} target="_blank" rel="noopener noreferrer"><span>{g.loc}</span><small>{g.num ? `${g.num} ★ · ${g.meta}` : g.meta}</small><b aria-hidden="true">&rarr;</b></a></li>)}
+          {GBPS.map((g) => <li><a href={g.url} target="_blank" rel="noopener noreferrer"><span>{g.loc}</span><small>{g.num ? `${g.num} ★ · ${g.meta}` : g.meta}</small><em class="rv-gbp-cta">Read reviews</em><b aria-hidden="true">&rarr;</b></a></li>)}
         </ul>
       </div>
       <div class="rv-loop" data-reviews>
