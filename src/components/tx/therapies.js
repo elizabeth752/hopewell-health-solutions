@@ -55,6 +55,8 @@ const phHero = (p) => p.src;
 export const THERAPIES = [
   {
     slug: "art-therapy",
+    name: "Art Therapy",
+    icon: "sparkles",
     crumb: "Art Therapy",
     topic: "Art Therapy",
     card: "Weekly art therapy with credentialed art therapists, plus expressive arts and music.",
@@ -123,6 +125,8 @@ export const THERAPIES = [
   },
   {
     slug: "yoga-therapy",
+    name: "Yoga Therapy",
+    icon: "sun",
     crumb: "Yoga",
     topic: "Yoga Therapy",
     card: "Trauma-informed, chair-friendly yoga built into our program schedule.",
@@ -193,6 +197,8 @@ export const THERAPIES = [
   },
   {
     slug: "mindfulness-meditation",
+    name: "Mindfulness & Meditation",
+    icon: "cloud",
     crumb: "Mindfulness & Meditation",
     topic: "Mindfulness and Meditation",
     card: "Meditation, journaling and take-home practices, in groups and one-on-one.",
@@ -260,6 +266,8 @@ export const THERAPIES = [
   },
   {
     slug: "cbt",
+    name: "Cognitive Behavioral Therapy (CBT)",
+    icon: "brain",
     crumb: "CBT",
     topic: "Cognitive Behavioral Therapy (CBT)",
     card: "Practical therapy that changes unhelpful thoughts and habits, at every office.",
@@ -331,6 +339,8 @@ export const THERAPIES = [
   },
   {
     slug: "exposure-therapy",
+    name: "Exposure Therapy & ERP",
+    icon: "shield",
     crumb: "Exposure Therapy & ERP",
     topic: "Exposure Therapy and Exposure and Response Prevention (ERP)",
     card: "Gradual, guided exposure and ERP for OCD, anxiety and phobias.",
@@ -399,6 +409,8 @@ export const THERAPIES = [
   },
   {
     slug: "play-therapy",
+    name: "Play Therapy",
+    icon: "star",
     crumb: "Play Therapy",
     topic: "Play Therapy",
     card: "Therapy through play for children from age 5, with a Registered Play Therapist on staff.",
@@ -466,6 +478,8 @@ export const THERAPIES = [
   },
   {
     slug: "family-therapy",
+    name: "Family Therapy",
+    icon: "home",
     crumb: "Family Therapy",
     topic: "Family Therapy",
     card: "Working through problems together, on its own or alongside a program.",
@@ -534,6 +548,8 @@ export const THERAPIES = [
   },
   {
     slug: "couples-therapy",
+    name: "Couples Therapy",
+    icon: "heart",
     crumb: "Couples Therapy",
     topic: "Couples Therapy",
     card: "Therapy for partners who want to communicate and connect better.",
@@ -602,6 +618,8 @@ export const THERAPIES = [
   },
   {
     slug: "somatic-therapy",
+    name: "Somatic Therapy",
+    icon: "refresh",
     crumb: "Somatic Therapy",
     topic: "Somatic Therapy",
     card: "Body-based grounding and calming practices, in groups and one-on-one.",
@@ -667,6 +685,8 @@ export const THERAPIES = [
   },
   {
     slug: "relapse-prevention",
+    name: "Relapse Prevention & Motivational Interviewing",
+    icon: "compass",
     crumb: "Relapse Prevention & MI",
     topic: "Relapse Prevention and Motivational Interviewing",
     card: "Motivational interviewing and a personal relapse prevention plan.",
@@ -733,3 +753,6 @@ export const THERAPIES = [
     cta: { heading: "Build a plan that holds", lede: "Talk with our Connecticut team about addiction treatment and relapse prevention, confidentially, with no pressure." },
   },
 ];
+
+// Card shape for the hub, related-treatment cards and the nav (ProgramCards: t, d, href, icon, bar).
+export const THERAPY_CARDS = THERAPIES.map((x) => ({ t: x.name, d: x.card, href: `/treatment-methods/${x.slug}/`, icon: x.icon, bar: x.bar, img: x.hero.image }));

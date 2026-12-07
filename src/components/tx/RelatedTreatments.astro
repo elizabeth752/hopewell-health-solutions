@@ -3,10 +3,13 @@
 // `current` = the page's href, left out of the list. Replaces the old ServicesGrid cross-link block.
 import ProgramCards from "../hw/ProgramCards.astro";
 import { TREATMENTS } from "./treatments.js";
+import { THERAPY_CARDS } from "./therapies.js";
 interface Props { current?: string; heading?: string; lede?: string; tone?: "white" | "stone" | "mist" }
 const { current, heading = "More Treatments at Hopewell", lede = "Every treatment is coordinated by the same Connecticut team, so you can combine what helps.", tone = "stone" } = Astro.props;
 const here = current ?? Astro.url.pathname;
-const items = TREATMENTS.filter((t) => t.href !== here).slice(0, 4);
+// On a therapy page (art, yoga, CBT, ...) show the next four therapies in list order; elsewhere the main treatments.
+const ti = THERAPY_CARDS.findIndex((t) => t.href === here);
+const items = ti >= 0 ? [1, 2, 3, 4].map((k) => THERAPY_CARDS[(ti + k) % THERAPY_CARDS.length]) : TREATMENTS.filter((t) => t.href !== here).slice(0, 4);
 // Never link a page to itself: unwrap any link in the cross-link line that points at this page.
 const unself = (h: string) => h.replace(/<a class="inl" href="([^"]+)">(.*?)<\/a>/g, (m, href, txt) => (href === here ? txt : m));
 ---
