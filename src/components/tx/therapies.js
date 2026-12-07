@@ -34,6 +34,17 @@ const ph = {
   beachWalk: { src: P + "westbrook-beach-walk.webp", alt: "Two people walking together on the beach near Hopewell's Westbrook office", w: 736, h: 982 },
   green: { src: P + "sg-green-room.webp", alt: "A calm therapy room with plants at Hopewell's South Glastonbury office", w: 1400, h: 1050 },
   family: { src: P + "sg-family-room.webp", alt: "The family therapy room at Hopewell's South Glastonbury office, with a sofa, armchairs and a toy shelf", w: 1400, h: 1050 },
+  // Free stock (Unsplash License), cropped to 16:9 so slider pairs match (user 2026-12-07: therapy page galleries use stock photos, no office/room shots).
+  sArtTable: { src: P + "stock-art-painting-table.webp", alt: "Hands painting with watercolors at a table covered in art supplies", w: 1400, h: 788 },
+  sPaintPots: { src: P + "stock-art-paint-pots.webp", alt: "A brush dipping into pots of colorful paint", w: 1400, h: 787 },
+  sGuitar: { src: P + "stock-music-guitar.webp", alt: "Close-up of hands playing an acoustic guitar", w: 1400, h: 788 },
+  sGroupMed: { src: P + "stock-group-meditation.webp", alt: "A group meditating together, seated on the floor of a calm room", w: 1400, h: 788 },
+  sTherapistTalk: { src: P + "stock-woman-therapist-talk.webp", alt: "A woman talking with her therapist in a one-on-one session", w: 1400, h: 788 },
+  sToyShelf: { src: P + "stock-child-toy-shelf.webp", alt: "A young boy playing with toys from a low shelf", w: 1400, h: 788 },
+  sFamilySofa: { src: P + "stock-family-sofa.webp", alt: "A family laughing together on the sofa at home", w: 1400, h: 788 },
+  sTeenTherapist: { src: P + "stock-teen-therapist.webp", alt: "A teen talking with a therapist", w: 1400, h: 788 },
+  sBreathing: { src: P + "stock-breathing-eyes-closed.webp", alt: "A young woman breathing slowly with her eyes closed outdoors", w: 1400, h: 786 },
+  sSeatedBreath: { src: P + "stock-seated-breathing.webp", alt: "A man sitting cross-legged on a mat doing a breathing exercise", w: 1400, h: 788 },
   // Unsplash License (free), photo by Vitaly Gariev, unsplash.com/photos/inrYL3ffAsQ (user 2026-12-07: stock photo of parents).
   parentChild: { src: P + "stock-parent-child-drawing.webp", alt: "A mother and her young son drawing together at a table", w: 1400, h: 788 },
   circle: { src: "/Assets/AdobeStock_413328337-1747245457937.webp", alt: "A small support group sitting in a circle with coffee, talking together", w: 1024, h: 678 },
@@ -81,7 +92,7 @@ export const THERAPIES = [
         "Some feelings are hard to name. Art therapy gives them somewhere to go. You draw, paint, collage or build, and then you talk with the therapist about what came up. The point isn't a good picture. It's what you notice along the way.",
         `At Hopewell, art therapy is led by credentialed art therapists, including ${a("/provider/erica-schwartz-lcat/", "Erica Schwartz, LCAT")}, a board-certified and licensed clinical art therapist, and ${a("/provider/traci-schneider-maatc-lpc-a-atr-p/", "Traci Schneider, ATR-P")}. Sessions happen in groups and one-on-one.`,
       ],
-      photos: [ph.sgTween, ph.tween],
+      photos: [ph.sArtTable],
     },
     session: {
       h2: "What an art therapy session looks like",
@@ -107,7 +118,7 @@ export const THERAPIES = [
         "Art therapy is offered every week in our adult IOP and PHP, the Women's Wellness IOP, and the Teen and Tween IOPs. Expressive arts groups also run at our Westbrook office.",
         `Teens in our ${a("/programs/teen-iop/", "Teen IOP")} also have music therapy every other week, a chance to use rhythm, songs and lyrics to talk about what's going on.`,
       ],
-      photos: [ph.beachMural, ph.tropical],
+      photos: [ph.sPaintPots, ph.sGuitar],
     },
     where: {
       h2: "Art therapy near you in Connecticut",
@@ -179,7 +190,7 @@ export const THERAPIES = [
         "If you'd like more, you can also see our yoga instructor one-on-one. Sessions are in person, and telehealth is available too.",
         `Our Westbrook office sits close to the Connecticut shoreline, and the calm of the water is part of what our ${a("/location/westbrook-ct/", "Westbrook")} groups bring into the room.`,
       ],
-      photos: [ph.beachMural, ph.beachWalk],
+      photos: [ph.beachWalk],
     },
     where: {
       h2: "Yoga therapy near you in Connecticut",
@@ -223,7 +234,7 @@ export const THERAPIES = [
         "Mindfulness means paying attention to the present moment, on purpose and without judging it. It sounds simple. In the middle of panic, a craving or a racing mind, it's hard. That's why we practice it together, again and again, until it becomes something you can reach for on your own.",
         `It's also the first of the four core skills in ${a("/treatment-methods/dbt/", "dialectical behavior therapy (DBT)")}, which shapes our intensive outpatient programs.`,
       ],
-      photos: [ph.meditate, ph.wbOffice2],
+      photos: [ph.meditate],
     },
     session: {
       h2: "How we practice mindfulness and meditation",
@@ -249,7 +260,7 @@ export const THERAPIES = [
         "Mindfulness is taught both ways at Hopewell: as a skill inside DBT and other groups, and as its own session. Groups often do meditations and journaling together.",
         `You can keep practicing one-on-one with your therapist in ${COUNSELING}.`,
       ],
-      photos: [ph.wheel, ph.wheel2],
+      photos: [ph.sGroupMed],
     },
     where: {
       h2: "Mindfulness therapy near you in Connecticut",
@@ -292,7 +303,7 @@ export const THERAPIES = [
         "Cognitive behavioral therapy looks at the link between what you think, how you feel and what you do. When a thought like \"I'll fail\" or \"Something bad will happen\" runs on repeat, it shapes your mood and your choices. CBT helps you catch those thoughts, test them against the facts, and try new ways of responding.",
         "It's one of the most widely studied talk therapies, and most of our one-on-one therapists use it.",
       ],
-      photos: [ph.talk, ph.sgOffice],
+      photos: [ph.talk],
     },
     session: {
       h2: "What CBT therapy sessions look like",
@@ -319,7 +330,7 @@ export const THERAPIES = [
         "How many sessions you need depends on what you're working on, and on whether you've already completed an IOP. Your therapist will talk this through with you at the start.",
         `Our clinicians also draw on solution-focused therapy and motivational interviewing, depending on what fits you. CBT is also used for ${a("/post/what-is-seasonal-affective-disorder-sad/", "seasonal affective disorder (SAD)")} and for ${a("/post/why-do-i-feel-empty-causes-signs-and-treatment/", "feeling empty or numb")}.`,
       ],
-      photos: [ph.insight, ph.wbOffice],
+      photos: [ph.insight],
     },
     where: {
       h2: "CBT therapy near you in Connecticut",
@@ -365,7 +376,7 @@ export const THERAPIES = [
         "When something makes you anxious, avoiding it brings relief, for a while. But each time you avoid it, the fear gets a little stronger. Exposure therapy works the other way: you face the feared situation gradually and safely, until your brain learns it can handle it.",
         "Exposure and response prevention (ERP) is the version used for OCD. You face the thought or situation that triggers an obsession, and practice not doing the compulsion that usually follows.",
       ],
-      photos: [ph.trauma, ph.wbOffice2],
+      photos: [ph.trauma],
     },
     session: {
       h2: "How ERP and exposure therapy work",
@@ -391,7 +402,7 @@ export const THERAPIES = [
         `Exposure therapy and ERP are part of ${a("/treatment-methods/cbt/", "cognitive behavioral therapy (CBT)")}, which most of our one-on-one therapists use. Your therapist will combine them with skills for managing anxiety along the way.`,
         `If medication could help too, our ${a("/programs/medication-management/", "medication management")} team works alongside your therapist. Exposure also plays a part in treating ${a("/post/silent-panic-attacks-what-they-are-and-when-to-seek-treatment/", "panic attacks")} and ${a("/post/postpartum-anxiety-symptoms-how-long-it-lasts-and-treatment/", "postpartum anxiety")}.`,
       ],
-      photos: [ph.whOffice, ph.sgOffice],
+      photos: [ph.sTherapistTalk],
     },
     where: {
       h2: "ERP therapy near you in Connecticut",
@@ -435,7 +446,7 @@ export const THERAPIES = [
         "A young child may not be able to explain why they're anxious, angry or sad. But they can show it, in the stories they play out, the games they choose and the way they build and knock things down. Play therapy uses that natural language to help children explore their lives and express feelings they've been holding in.",
         "In a safe playroom, with a trained therapist, children learn healthier ways to express themselves, build empathy and solve problems.",
       ],
-      photos: [ph.family, ph.sgTween],
+      photos: [ph.sToyShelf],
     },
     session: {
       h2: "Play therapy techniques: what sessions look like",
@@ -504,7 +515,7 @@ export const THERAPIES = [
         "Mental health and addiction don't happen in isolation. Arguments, worry, silence and old patterns can keep a family stuck, even when everyone wants things to get better. Family therapy gives you a safe place to talk, listen and try new ways of being together, with a therapist keeping the conversation on track.",
         "Sessions can include parents, children, partners, siblings or anyone who plays an important role in the person's life.",
       ],
-      photos: [ph.family, ph.sgWaiting],
+      photos: [ph.sFamilySofa],
     },
     session: {
       h2: "What family therapy and counseling look like",
@@ -530,7 +541,7 @@ export const THERAPIES = [
         `Family therapy is available on its own. If someone in your family is in one of our ${IOP}, our clinicians can usually schedule family sessions on days the program doesn't meet.`,
         `Families also take part in our ${a("/programs/teen-iop/", "Teen IOP")} and ${a("/programs/tween-iop/", "Tween IOP")}. Our ${a("/admissions/for-families/", "guide for families")} explains how to support someone in care. If your child is struggling right now, read ${a("/post/how-to-help-your-kids-during-a-mental-health-crisis/", "how to help your kids during a mental health crisis")} and ${a("/post/inpatient-vs-intensive-outpatient-programs-understanding-the-right-fit-for-your-child/", "how to choose the right level of care for your child")}.`,
       ],
-      photos: [ph.sgOffice, ph.wbOffice3],
+      photos: [ph.sTeenTherapist],
     },
     where: {
       h2: "Family counseling near you in Connecticut",
@@ -600,7 +611,7 @@ export const THERAPIES = [
         `Our team includes licensed marriage and family therapists and associates, such as ${a("/provider/dori-bessette-crail-lmft/", "Dori Bessette-Crail, LMFT")}, ${a("/provider/nathan-truong-lmft-a/", "Nathan Truong, LMFT-A")} and ${a("/provider/zephlin-luna-lmfta/", "Zephlin Luna, LMFTA")}, along with other clinicians who see couples.`,
         `Couples therapy can be covered by insurance or paid privately. Our team will ${a("/rates-and-insurance-coverage/", "check your benefits")} before your first session.`,
       ],
-      photos: [ph.whOffice, ph.wbOffice2],
+      photos: [ph.hands],
     },
     where: {
       h2: "Couples therapy near you in Connecticut",
@@ -644,7 +655,7 @@ export const THERAPIES = [
         "A racing heart, clenched jaw, tight shoulders or a feeling of being frozen can stay with you long after a stressful or traumatic moment has passed. Somatic therapy works with those body signals directly. You learn to notice them, and to use your breath, senses and movement to bring your nervous system back to calm.",
         "It's gentle and you stay in control. Nothing is forced, and you only go as far as feels okay.",
       ],
-      photos: [ph.green, ph.bright],
+      photos: [ph.sBreathing],
     },
     session: {
       h2: "Somatic therapy techniques at Hopewell",
@@ -670,7 +681,7 @@ export const THERAPIES = [
         "In our groups, clinicians often use diffusers and guided meditation to help the room settle. You can keep building these skills with your therapist one-on-one.",
         `Somatic work also goes hand in hand with ${a("/treatment-methods/mindfulness-meditation/", "mindfulness and meditation")} and ${a("/treatment-methods/yoga-therapy/", "yoga")}.`,
       ],
-      photos: [ph.beachMural, ph.tropical],
+      photos: [ph.sSeatedBreath],
     },
     where: {
       h2: "Somatic therapy near you in Connecticut",
