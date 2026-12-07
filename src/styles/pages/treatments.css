@@ -329,7 +329,11 @@
 .hw .tt-top h3 { margin: 0; font-size: 18px; line-height: 1.25; }
 .hw .tt-short { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--c); }
 .hw .tt-d { margin: 0; padding: 0 22px; font-size: 15.5px; line-height: 1.6; color: var(--hw-body); }
+/* Card heads share one row height across the row (subgrid), so the coloured bars line up even when a title wraps. */
+.hw .tt-cards li { display: grid; grid-template-rows: subgrid; grid-row: span 2; align-content: start; }
+.hw .tt-cards .tt-top { align-self: stretch; }
 @media (max-width: 999px) { .hw .tt-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 999px) { .hw .tt-cards li { grid-template-rows: auto auto; grid-row: auto; } }
 @media (max-width: 460px) { .hw .db-list { grid-template-columns: minmax(0, 1fr); } }
 
 .hw .db-list li span { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 13px; font-weight: 800; }
