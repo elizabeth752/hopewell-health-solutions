@@ -1,0 +1,7 @@
+---
+// Therapy page built from src/components/tx/therapies.js (TJ's questionnaire, 2026-11-17).
+import TherapyPage from "../../components/tx/TherapyPage.astro";
+import { THERAPIES } from "../../components/tx/therapies.js";
+const t = THERAPIES.find((x) => x.slug === "mindfulness-meditation");
+---
+<TherapyPage t={t} />
