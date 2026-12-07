@@ -7,11 +7,12 @@ const menu = [
   { label: "Programs", href: "/programs/", children: [
     { label: "IOP Overview", href: "/programs/intensive-outpatient-program/" },
     { label: "Adult Mental Health IOP", href: "/programs/adult-mental-health-iop/" },
-    { label: "Teen & Tween IOP (8–17)", href: "/programs/teen-tween-iop/" },
+    { label: "Teen IOP (13–17)", href: "/programs/teen-iop/" },
+    { label: "Tween IOP (8–12)", href: "/programs/tween-iop/" },
     { label: "Women's Wellness IOP", href: "/programs/womens-wellness-iop/" },
     { label: "Women's Trauma IOP", href: "/programs/womens-trauma-iop/" },
     { label: "First Responder IOP", href: "/programs/first-responder-iop/" },
-    { label: "Addiction and Substance Use IOP", href: "/programs/substance-use-iop/" },
+    { label: "Addiction and Substance Use IOP", href: "/programs/addiction-iop/" },
     { label: "Partial Hospitalization (PHP)", href: "/programs/partial-hospitalization-program/" },
     { label: "Medication Management", href: "/programs/medication-management/" },
     { label: "Counseling", href: "/programs/counseling/" },
@@ -51,6 +52,7 @@ const menu = [
   { label: "Resources", href: "/blog/", align: "right", children: [
     { label: "Blog", href: "/blog/" },
     { label: "Testimonials", href: "/testimonials/" },
+    { label: "Podcast", href: "/podcast/" },
     { label: "Handouts", href: "/handouts/" },
     { label: "Media", href: "/media/" },
   ]},
@@ -62,14 +64,12 @@ const menu = [
   { label: "Admissions", href: "/admissions/", align: "right", children: [
     { label: "Verify Insurance", href: "/admissions/#verify" },
     { label: "Rates & Insurance", href: "/rates-and-insurance-coverage/" },
+    { label: "What to Expect", href: "/admissions/what-to-expect/" },
+    { label: "For Families", href: "/admissions/for-families/" },
   ]},
 ];
 const path = Astro.url.pathname;
 const isActive = (m) => (path !== "/" && path.startsWith(m.href)) || m.children.some((c) => path === c.href.split("#")[0]);
-// Homepage-only go-live (2026-11-19): the inner pages are still the old design and have no <main> of their own, so
-// the header opens <main id="main"> for them and Footer.astro closes it. Redesigned pages render their own <main> and
-// pass ownMain. Drop this once every page is redesigned (the redesign branch has no wrapper).
-const { ownMain = false } = Astro.props;
 ---
 <header class="hw-header">
   <div class="hw-top">
@@ -107,7 +107,6 @@ const { ownMain = false } = Astro.props;
     </div>
   </div>
 </header>
-{!ownMain && <Fragment set:html={`<main id="main" tabindex="-1">`} />}
 
 <style>
   .hw-header { position: sticky; top: 0; z-index: 40; background: #fff; border-bottom: 1px solid var(--hw-line); font-family: var(--hw-head); }

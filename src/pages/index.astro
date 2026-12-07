@@ -60,9 +60,9 @@ const teamPhotos = [
 ];
 const wheel = [
   ["Depression", "/what-we-treat/depression/", "#2f76c4", "Low mood, no energy, losing interest in things you used to enjoy.", [["Counseling", "/programs/counseling/"], ["Medication management", "/programs/medication-management/"], ["Adult Mental Health IOP", "/programs/adult-mental-health-iop/"], ["PHP", "/programs/partial-hospitalization-program/"], ["TMS", "/treatment-methods/tms/"]]],
-  ["Anxiety", "/what-we-treat/anxiety/", "#265489", "Constant worry, panic or avoiding things because of fear.", [["Counseling", "/programs/counseling/"], ["Adult Mental Health IOP", "/programs/adult-mental-health-iop/"], ["Teen & Tween IOP", "/programs/teen-tween-iop/"]]],
+  ["Anxiety", "/what-we-treat/anxiety/", "#265489", "Constant worry, panic or avoiding things because of fear.", [["Counseling", "/programs/counseling/"], ["Adult Mental Health IOP", "/programs/adult-mental-health-iop/"], ["Teen & Tween IOP", "/programs/teen-iop/"]]],
   ["Trauma", "/what-we-treat/trauma-ptsd/", "#5c7c6b", "Past events still showing up in nightmares, fear or numbness.", [["Women’s Trauma IOP", "/programs/womens-trauma-iop/"], ["First Responder IOP", "/programs/first-responder-iop/"], ["Counseling", "/programs/counseling/"]]],
-  ["Addiction", "/what-we-treat/substance-use-disorder/", "#0b2f55", "When alcohol or drug use is hard to control.", [["Addiction IOP", "/programs/substance-use-iop/"], ["MAT", "/treatment-methods/medication-assisted-treatment/"], ["Counseling", "/programs/counseling/"]]],
+  ["Addiction", "/what-we-treat/substance-use-disorder/", "#0b2f55", "When alcohol or drug use is hard to control.", [["Addiction IOP", "/programs/addiction-iop/"], ["MAT", "/treatment-methods/medication-assisted-treatment/"], ["Counseling", "/programs/counseling/"]]],
   ["ADHD", "/what-we-treat/adhd/", "#b6863c", "Trouble focusing, staying organized or sitting still.", [["ADHD testing", "/treatment-methods/adhd-testing/"], ["Medication management", "/programs/medication-management/"], ["Counseling", "/programs/counseling/"]]],
   ["Bipolar", "/what-we-treat/bipolar/", "#2f76c4", "Highs and lows in mood, energy and sleep.", [["Medication management", "/programs/medication-management/"], ["PHP", "/programs/partial-hospitalization-program/"], ["Adult Mental Health IOP", "/programs/adult-mental-health-iop/"]]],
   ["OCD", "/what-we-treat/ocd/", "#265489", "Unwanted thoughts and rituals that are hard to stop.", [["Counseling", "/programs/counseling/"], ["Medication management", "/programs/medication-management/"], ["IOP", "/programs/intensive-outpatient-program/"]]],
@@ -80,10 +80,10 @@ const helps = [
   { q: "“Weekly therapy isn’t enough anymore.”", t: "Adult Mental Health IOP & PHP", img: "/Assets/Blogs/opt/php-vs-iop-which-level-of-care-is-right-for-you.webp", icon: "users", bar: "#2f76c4",
     html: `Structured care while you live at home: our <a class="inl" href="/programs/adult-mental-health-iop/">adult mental health IOP</a> meets a few hours a day, and our <a class="inl" href="/programs/partial-hospitalization-program/">partial hospitalization program (PHP)</a> adds full days when you need more.` },
   { q: "“Drinking or drug use is getting harder to control.”", t: "Addiction & Substance Use IOP", img: "/Assets/Blogs/anxiety-coping-strategies-expert-tips-for-finding-calm.webp", icon: "link", bar: "#0b2f55",
-    html: `Our <a class="inl" href="/programs/substance-use-iop/">addiction IOP</a> treats addiction with <a class="inl" href="/what-we-treat/co-occurring/">co-occurring mental health and addiction</a> care alongside it, including step-down care after rehab, at 300 Hebron Ave and Westbrook.` },
+    html: `Our <a class="inl" href="/programs/addiction-iop/">addiction IOP</a> treats addiction with <a class="inl" href="/what-we-treat/co-occurring/">co-occurring mental health and addiction</a> care alongside it, including step-down care after rehab, at 300 Hebron Ave and Westbrook.` },
   { q: "“My teen or tween is struggling.”", t: "Teen & Tween IOP", img: P + "teen-iop-outside.webp", icon: "sparkles", bar: "#5c7c6b",
-    html: `After-school groups for ages 8–17, with the family part of the work. Learn about our <a class="inl" href="/programs/teen-tween-iop/">teen and tween IOP</a>.` },
-  { q: "“I’m carrying too much, and I want women who get it.”", t: "Women’s Wellness IOP", img: "/Assets/hhs-2026/womens-wellness-circle-table.webp", icon: "heart", bar: "#b6863c",
+    html: `After-school groups for ages 8–17, with the family part of the work. Learn about our <a class="inl" href="/programs/teen-iop/">teen and tween IOP</a>.` },
+  { q: "“I’m carrying too much, and I want women who get it.”", t: "Women’s Wellness IOP", img: P + "womens-wellness-circle-table.webp", icon: "heart", bar: "#b6863c",
     html: `A women-only group, mornings or evenings, for burnout, anxiety and life transitions. See the <a class="inl" href="/programs/womens-wellness-iop/">Women’s Wellness IOP</a>.` },
   { q: "“The job is following me home.”", t: "First Responder IOP", img: "/Assets/service/first-responder-session.webp", icon: "shield", bar: "#265489",
     html: `For police, fire, EMS and dispatch, with clinicians who understand the work. Explore the <a class="inl" href="/programs/first-responder-iop/">first responder IOP</a>.` },
@@ -127,7 +127,7 @@ const insurers = [
 const admit = [
   ["phone", "Call or send the form", `Call <a class="inl" href="${PHONE.href}">${PHONE.display}</a> or use the coverage form. An admissions specialist talks with you about what’s going on.`],
   ["shield", "We check your insurance", "We verify your benefits for free before you start, so you know what’s covered."],
-  ["calendar", "Assessment and start date", `A <a class="inl" href="/admissions/">clinical assessment</a> matches you to the right program, and we set a start date that works.`],
+  ["calendar", "Assessment and start date", `A <a class="inl" href="/admissions/what-to-expect/">clinical assessment</a> matches you to the right program, and we set a start date that works.`],
 ];
 
 // 9. Team teaser.
@@ -149,8 +149,8 @@ const faqGroups = [
   ]],
   ["Programs and care", [
     ["What’s the difference between IOP and PHP?", `Both are structured outpatient programs where you go home each day. The <a class="inl" href="/programs/partial-hospitalization-program/">partial hospitalization program (PHP)</a> is the more intensive level, with more hours each day. An <a class="inl" href="/programs/intensive-outpatient-program/">intensive outpatient program (IOP)</a> meets for fewer hours a week, so it’s easier to fit around work or school. Your assessment helps decide which fits.`],
-    ["Do you treat addiction?", `Yes. We offer an <a class="inl" href="/programs/substance-use-iop/">addiction IOP</a> for adults, care for <a class="inl" href="/what-we-treat/co-occurring/">co-occurring mental health and substance use</a>, and <a class="inl" href="/treatment-methods/medication-assisted-treatment/">medication-assisted treatment (MAT)</a>. Addiction care is offered at our 300 Hebron Ave (Glastonbury) and Westbrook offices.`],
-    ["What ages do you see?", `We care for children, teens and adults, ages 4 and up. We run separate <a class="inl" href="/programs/teen-tween-iop/">teen</a> and <a class="inl" href="/programs/teen-tween-iop/">tween IOPs</a>, and adult programs for ages 18 and up.`],
+    ["Do you treat addiction?", `Yes. We offer an <a class="inl" href="/programs/addiction-iop/">addiction IOP</a> for adults, care for <a class="inl" href="/what-we-treat/co-occurring/">co-occurring mental health and substance use</a>, and <a class="inl" href="/treatment-methods/medication-assisted-treatment/">medication-assisted treatment (MAT)</a>. Addiction care is offered at our 300 Hebron Ave (Glastonbury) and Westbrook offices.`],
+    ["What ages do you see?", `We care for children, teens and adults, ages 4 and up. We run separate <a class="inl" href="/programs/teen-iop/">teen</a> and <a class="inl" href="/programs/tween-iop/">tween IOPs</a>, and adult programs for ages 18 and up.`],
     ["Do you offer psychiatry and medication management?", `Yes. Our psychiatric providers offer evaluations and ongoing <a class="inl" href="/programs/medication-management/">medication management</a>, and we also offer <a class="inl" href="/treatment-methods/tms/">TMS</a> and <a class="inl" href="/treatment-methods/neuropsychological-testing/">ADHD and neuropsychological testing</a>.`],
   ]],
   ["Locations and visits", [
@@ -189,7 +189,7 @@ const videoLd = [tour, ...matched].filter(Boolean).map((v) => videoSchema(v, SIT
 ---
 
 <Base title="Hopewell Health Solutions | Therapy & IOP in Glastonbury, CT" description="In-person mental health, addiction and psychiatry care in Glastonbury, West Hartford, East Hampton and Westbrook, CT. IOP, PHP and more. Check coverage." canonical={SITE + "/"} image={heroSlides[0].img}>
-  <Header ownMain />
+  <Header />
   <script type="application/ld+json" set:html={JSON.stringify(orgSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(faqSchema)} />
   <script type="application/ld+json" set:html={JSON.stringify(videoLd)} />
@@ -247,7 +247,7 @@ const videoLd = [tour, ...matched].filter(Boolean).map((v) => videoSchema(v, SIT
           </div>
         </div>
         <figure class="wh-wheel">
-          <svg viewBox="0 0 340 340" role="group" aria-label="Conditions we treat">
+          <svg viewBox="0 0 340 340" role="img" aria-label="Conditions we treat: depression, anxiety, trauma and PTSD, addiction, ADHD, bipolar disorder, OCD and co-occurring disorders">
             {wheel.map(([t, href, c], i) => { const s = seg(i, wheel.length); return (
               <a href={href} aria-label={`${t} treatment`} data-i={i} class="wh-seg-a">
                 <g class="wh-seg"><path d={s.d} fill={c} /><text x={s.lx} y={s.ly + 4} text-anchor="middle" font-size="11.5" font-weight="800" fill="#fff" font-family="Urbanist, sans-serif">{t}</text></g>
@@ -262,7 +262,7 @@ const videoLd = [tour, ...matched].filter(Boolean).map((v) => videoSchema(v, SIT
         </figure>
       </div>
       <div class="wh-feel">
-        <div class="wh-feel-head"><h3>Or start with how you feel</h3><p><a class="inl" href="/admissions/">Helping someone you love?</a> · <a class="inl" href="/programs/">All programs</a></p></div>
+        <div class="wh-feel-head"><h3>Or start with how you feel</h3><p><a class="inl" href="/admissions/for-families/">Helping someone you love?</a> · <a class="inl" href="/programs/">All programs</a></p></div>
         <ul class="wh-feel-list">
           {helps.map((h) => (
             <li style={`--bar-c:${h.bar}`}><img class="wh-feel-img" src={h.img} alt={`${h.t} at Hopewell`} width="1200" height="900" loading="lazy" decoding="async" style={h.pos ? `object-position:${h.pos}` : undefined} /><span class="wh-feel-icon"><Icon name={h.icon} class="h-4 w-4" /></span><span><span class="wh-feel-q">{h.q.replace(/^“|”$/g, "")}</span><a class="wh-feel-p" href={h.href}>{h.t}</a></span></li>
@@ -312,7 +312,7 @@ const videoLd = [tour, ...matched].filter(Boolean).map((v) => videoSchema(v, SIT
       <div class="sec-head">
         <h2>Our Mission: Helping You Live Well</h2>
         <p class="lede">Hopewell Health Solutions is a mental health practice rooted in Glastonbury and West Hartford, Connecticut. Our board-certified specialists take an innovative, multidisciplinary approach to care for clients aged 4 and older, in a compassionate, safe environment, whether in person or by telehealth. While others go all-virtual, our IOP, PHP, therapy and medication management happen face to face, with telehealth when you need it.</p>
-        <p class="lede" style="margin-top:12px">We offer <a class="inl" href="/treatment-methods/dbt/">dialectical behavior therapy (DBT)</a>, <a class="inl" href={TT}>cognitive behavioral therapy (CBT)</a>, <a class="inl" href={TT}>play therapy</a>, <a class="inl" href="/treatment-methods/emdr/">EMDR</a> and <a class="inl" href={TT}>accelerated resolution therapy (ART)</a>, the <a class="inl" href={TT}>Gottman Method</a> for couples, trauma treatments, and mind-body approaches like <a class="inl" href={TT}>mindfulness</a> and <a class="inl" href={TT}>yoga therapy</a>. When medication is part of the plan, our prescribers build personalized psychiatric plans, never one-size-fits-all, alongside advanced options like <a class="inl" href="/treatment-methods/tms/">TMS</a> for treatment-resistant depression.</p>
+        <p class="lede" style="margin-top:12px">We offer <a class="inl" href="/treatment-methods/dbt/">dialectical behavior therapy (DBT)</a>, <a class="inl" href={`${TT}#talk-therapies`}>cognitive behavioral therapy (CBT)</a>, <a class="inl" href={`${TT}#mind-body`}>play therapy</a>, <a class="inl" href="/treatment-methods/emdr/">EMDR</a> and <a class="inl" href={`${TT}#trauma-therapies`}>accelerated resolution therapy (ART)</a>, the <a class="inl" href={`${TT}#gottman-method`}>Gottman Method</a> for couples, trauma treatments, and mind-body approaches like <a class="inl" href={`${TT}#mindfulness`}>mindfulness</a> and <a class="inl" href={`${TT}#mind-body`}>yoga therapy</a>. When medication is part of the plan, our prescribers build personalized psychiatric plans, never one-size-fits-all, alongside advanced options like <a class="inl" href="/treatment-methods/tms/">TMS</a> for treatment-resistant depression.</p>
       </div>
       <ProgramCards items={advanced} />
     </div>
@@ -392,8 +392,8 @@ const videoLd = [tour, ...matched].filter(Boolean).map((v) => videoSchema(v, SIT
   <ClosingCta heading="You Don’t Have to Do This Alone." lede="Reach out today and a real person will help you figure out the next step, confidentially, with no pressure. Forms sent after hours or on weekends are answered the next business day." />
 
   </main>
-  <aside aria-label="Insurance check"><a href="#verify" class="hw-sticky-cta" aria-label="Check your coverage"><Icon name="shield" class="h-5 w-5" />Check coverage</a></aside>
-  <Footer ownMain />
+  <a href="#verify" class="hw-sticky-cta" aria-label="Check your coverage"><Icon name="shield" class="h-5 w-5" />Check coverage</a>
+  <Footer />
 </Base>
 
 <script>

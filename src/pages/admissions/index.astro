@@ -1,152 +1,276 @@
 ---
+// Admissions hub, 2026-11-16 "Admissions: Content Briefs" (hub tab + Verify Insurance tab). Navy hero with the
+// insurance form (What We Treat pattern), four-step numbered row, cards to the sub-pages, the Verify Insurance brief as
+// the #verify-insurance section (the form itself stays at #verify, so no competing /verify-insurance/ URL), then every
+// earlier section and sentence of this page. [confirm] items in the briefs are left out (hours, callback time,
+// referral, admissions team names). Bottom order: testimonials, team, offices, reviews, media, FAQ, closing.
 import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
 import LeadForm from "../../components/LeadForm.astro";
+import Creds from "../../components/hw/Creds.astro";
+import VideoCarousel from "../../components/hw/VideoCarousel.astro";
+import Team from "../../components/hw/Team.astro";
+import Locations from "../../components/hw/Locations.astro";
+import Reviews from "../../components/hw/Reviews.astro";
+import Faq from "../../components/hw/Faq.astro";
+import ClosingCta from "../../components/hw/ClosingCta.astro";
+import Prose from "../../components/seo/Prose.astro";
+import AdHero from "./_parts/AdHero.astro";
+import { STORIES } from "../../data/videos.js";
+import "../../styles/pages/hubs.css";
+import "../../styles/pages/seo.css";
+import "../../styles/pages/admissions.css";
 
 const canonical = "https://www.hopewellhealthsolutions.com/admissions/";
+const P = "/Assets/hhs-2026/";
 
+// Brief: "(1) Call or send the form → (2) We check your insurance for free → (3) Assessment with a clinician →
+// (4) Your program, office and start date". Descriptions are the earlier step copy, verbatim.
 const steps = [
-  { icon: "phone", t: "Reach out", d: "Call us, or request a confidential callback — no commitment." },
-  { icon: "shield", t: "Verify insurance", d: "We check your benefits for you — free, in minutes." },
-  { icon: "clipboard", t: "Assessment", d: "A clinical assessment matches you to the right care." },
-  { icon: "compass", t: "Begin care", d: "Start at the right level — and adjust as you heal." },
+  { t: "Call or send the form", d: "Call us, or request a confidential callback, no commitment." },
+  { t: "We check your insurance for free", d: "We check your benefits for you, free, in minutes." },
+  { t: "Assessment with a clinician", d: "A clinical assessment matches you to the right care." },
+  { t: "Your program, office and start date", d: "Start at the right level, and adjust as you heal." },
 ];
+const subpages = [
+  { t: "Verify Insurance", c: "#2f76c4", art: '<svg viewBox="0 0 240 150" aria-hidden="true"><rect x="58" y="34" width="124" height="82" rx="12" fill="#fff"/><rect x="58" y="34" width="124" height="22" rx="12" fill="#cfe0f3"/><rect x="72" y="70" width="48" height="8" rx="4" fill="#9cc3ea"/><rect x="72" y="86" width="70" height="8" rx="4" fill="#dbe8f6"/><circle cx="172" cy="104" r="26" fill="#e0b56a"/><path d="M160 104l8 8 16-16" fill="none" stroke="#0b2f55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>', href: "#verify-insurance", img: P + "sg-front-desk.webp", d: "A free, confidential check of your benefits before you commit to anything." },
+  { t: "Rates & Insurance", c: "#b6863c", art: '<svg viewBox="0 0 240 150" aria-hidden="true"><rect x="70" y="22" width="100" height="112" rx="10" fill="#fff"/><path d="M70 122l12 12 12-12 12 12 12-12 12 12 12-12 12 12 12-12 4 4V22H70z" fill="#fff"/><rect x="84" y="40" width="56" height="8" rx="4" fill="#e7d3ae"/><rect x="84" y="58" width="72" height="6" rx="3" fill="#f1e5cf"/><rect x="84" y="72" width="64" height="6" rx="3" fill="#f1e5cf"/><rect x="84" y="86" width="72" height="6" rx="3" fill="#f1e5cf"/><circle cx="178" cy="44" r="24" fill="#0b2f55"/><text x="178" y="53" text-anchor="middle" font-size="26" font-weight="800" fill="#e0b56a" font-family="Urbanist, sans-serif">$</text></svg>', href: "/rates-and-insurance-coverage/", img: P + "downtown-glastonbury-entrance.webp", d: "How coverage works for each level of care, plans we accept, and payment." },
+  { t: "What to Expect", c: "#5c7c6b", art: '<svg viewBox="0 0 240 150" aria-hidden="true"><path d="M50 108h140" stroke="#cfe0d6" stroke-width="4" stroke-dasharray="6 8"/><circle cx="60" cy="108" r="20" fill="#fff"/><text x="60" y="115" text-anchor="middle" font-size="18" font-weight="800" fill="#5c7c6b" font-family="Urbanist, sans-serif">1</text><circle cx="120" cy="80" r="24" fill="#fff"/><text x="120" y="88" text-anchor="middle" font-size="20" font-weight="800" fill="#5c7c6b" font-family="Urbanist, sans-serif">2</text><circle cx="180" cy="52" r="28" fill="#e0b56a"/><path d="M168 52l8 8 16-16" fill="none" stroke="#0b2f55" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/></svg>', href: "/admissions/what-to-expect/", img: P + "group-room-bright.webp", d: "Your first call, the assessment and your first day, step by step." },
+  { t: "For Families", c: "#265489", art: '<svg viewBox="0 0 240 150" aria-hidden="true"><circle cx="92" cy="58" r="20" fill="#fff"/><path d="M60 128c0-28 14-44 32-44s32 16 32 44z" fill="#fff"/><circle cx="150" cy="74" r="15" fill="#cfe0f3"/><path d="M126 128c0-22 10-34 24-34s24 12 24 34z" fill="#cfe0f3"/><path d="M182 40c-6-10-22-6-20 6 2 8 20 18 20 18s18-10 20-18c2-12-14-16-20-6z" fill="#e0b56a"/></svg>', href: "/admissions/for-families/", img: P + "sg-family-room.webp", d: "How to help a child, teen, partner or parent get care." },
+];
+// Earlier "What to expect" rows, verbatim.
 const expect = [
-  { icon: "phone", t: "A real person, not a portal", d: "When you call, you’ll reach a caring member of our team — never an automated maze." },
+  { icon: "phone", t: "A real person, not a portal", d: "When you call, you’ll reach a caring member of our team, never an automated maze." },
   { icon: "shield", t: "A free benefits check", d: "We verify your insurance for you, so you know your coverage before you commit to anything." },
   { icon: "clipboard", t: "A thorough assessment", d: "A clinical assessment matches you with the right clinician and the right level of care." },
-  { icon: "compass", t: "A plan built around you", d: "You’ll start at the level that fits — and we adjust the plan as you heal." },
+  { icon: "compass", t: "A plan built around you", d: "You’ll start at the level that fits, and we adjust the plan as you heal." },
 ];
-const insurers = [
-  ["Aetna","/Assets/Insurance/AETNA.webp"],["Anthem","/Assets/Insurance/Anthem.webp"],
-  ["Blue Cross Blue Shield","/Assets/Insurance/BCBS.webp"],["Cigna","/Assets/Insurance/CIGNA.webp"],
-  ["Magellan","/Assets/Insurance/Magellan%20Health.webp"],["Optum","/Assets/Insurance/Optum.webp"],
-  ["TRICARE","/Assets/Insurance/TRICARE.webp"],["UMR","/Assets/Insurance/URM.webp"],
-  ["UnitedHealthcare","/Assets/Insurance/UnitedHealthcare.webp"],["VA Community Care","/Assets/Insurance/VA%20Community%20Care.webp"],
-  ["ConnectiCare","/Assets/ConnnectiCare.webp"],["Harvard Pilgrim","/Assets/Harvard%20Pilgrim.webp"],
+// Verify Insurance brief: plans list matches the form's carrier list (LeadForm.astro).
+// Logos for the plans list (user 2026-11-18: "logos instead of names"); plans without a logo file show their name in the same tile.
+const PLAN_LOGOS = { "Aetna": "/Assets/Insurance/AETNA.webp", "Anthem": "/Assets/Insurance/Anthem.webp", "Blue Cross Blue Shield": "/Assets/home-b/insurance/bcbs.svg", "Cigna": "/Assets/Insurance/CIGNA.webp", "ConnectiCare": "/Assets/home-b/insurance/connecticare.svg", "Harvard Pilgrim": "/Assets/home-b/insurance/harvard-pilgrim.svg", "Magellan": "/Assets/Insurance/Magellan%20Health.webp", "Optum": "/Assets/home-b/insurance/optum.svg", "TRICARE": "/Assets/Insurance/TRICARE.webp", "UMR": "/Assets/home-b/insurance/umr.svg", "UnitedHealthcare": "/Assets/home-b/insurance/unitedhealthcare.svg", "VA Community Care": "/Assets/Insurance/VA%20Community%20Care.webp" };
+const plans = ["Aetna", "Anthem", "Blue Cross Blue Shield", "Cigna", "ConnectiCare", "Evernorth", "Harvard Pilgrim", "Magellan", "Meritain", "Optum", "TRICARE", "UMR", "UnitedHealthcare", "VA Community Care"];
+const next = [
+  ["We check your benefits", "Our admissions team contacts your insurer for you, free and with no obligation."],
+  ["We call you", "A member of our team calls you back with what we found."],
+  ["We explain what’s covered and next steps", "Including any prior authorization your plan needs, and how to set up your assessment."],
+];
+// Long-form SEO copy (2026-11-16). Primary keyword: "how to start IOP / mental health intake in Connecticut";
+// variants: mental health admissions CT, how to start therapy, intake assessment. Facts from the site and KB.
+const blocks = [
+  { id: "how-to-start", h2: "How to start IOP or mental health treatment in Connecticut",
+    paras: [
+      `Starting mental health treatment can feel like a lot to figure out: which kind of program you need, whether insurance covers it, and how to fit it around work, school and family. At Hopewell Health Solutions, you don’t have to work any of that out alone. One call to <a class="inl" href="tel:8607351448">(860) 735-1448</a> connects you with our admissions team, who guide you from your first question to your first session.`,
+      `The process is the same whether you are looking for weekly <a class="inl" href="/programs/counseling/">counseling</a>, <a class="inl" href="/programs/medication-management/">medication management</a>, an <a class="inl" href="/programs/intensive-outpatient-program/">intensive outpatient program (IOP)</a> or a <a class="inl" href="/programs/partial-hospitalization-program/">partial hospitalization program (PHP)</a>. We listen to what is going on, verify your insurance benefits for free, complete a clinical assessment and recommend the level of care that fits. If you are unsure whether you need IOP at all, that is exactly what the assessment is for.`,
+      `You can reach out for yourself or for someone you love, and you don’t need a referral or a diagnosis first. We care for clients aged 4 and older, in person at six Connecticut offices or by telehealth.`,
+    ],
+    aside: { type: "points", title: "Before you call", items: [["clipboard", "Your insurance card, if you have one"], ["pill", "A list of current medications"], ["calendar", "Days and times that work for you"], ["pin", "Which office is closest"]] } },
+  { id: "levels-of-care", h2: "Which level of care is right for you?",
+    paras: [
+      `Hopewell offers a full continuum of outpatient care, so admissions is really about finding the right starting point. Weekly therapy works well for many people. When symptoms are getting in the way of work, school or relationships, or weekly sessions aren’t enough, an IOP adds structure: about three hours a day, Monday through Thursday, in day or evening tracks, for 8–12 weeks.`,
+      `When more support is needed, the PHP provides about six hours of programming a day, Monday through Friday, at our 300 Hebron Ave office in Glastonbury, without an overnight stay. The same team stays with you as you step up or down, so you never have to start over with new clinicians. Our articles on <a class="inl" href="/post/iop-vs-outpatient-therapy-which-option-is-right-for-you/">IOP vs. outpatient therapy</a> and <a class="inl" href="/post/php-vs-iop-which-level-of-care-is-right-for-you/">PHP vs. IOP</a> explain the differences in more detail.`,
+    ],
+    aside: { type: "table", title: "Levels of care at Hopewell", head: ["Level", "Typical schedule"], rows: [["Counseling", "Weekly sessions"], ["Medication management", "Regular follow-ups"], ["IOP", "~3 h/day, Mon–Thu, 8–12 weeks"], ["PHP", "~6 h/day, Mon–Fri"]] } },
+  { id: "intake", h2: "What happens at your intake assessment",
+    paras: [
+      `Your intake is a conversation with a clinician about what brought you in: your symptoms, how long they have been going on, what you have tried before, any medications, and what you want to change. It helps us understand the whole picture, including any substance use, safety concerns or other conditions, so we can recommend a plan that fits.`,
+      `At the end, you’ll know which level of care we recommend and why, who your clinician will be, and when you can start. If medication may help, we can schedule an evaluation with one of our board-certified psychiatric nurse practitioners or physician assistants. If testing would bring clarity, we may suggest <a class="inl" href="/treatment-methods/neuropsychological-testing/">neuropsychological</a> or <a class="inl" href="/treatment-methods/adhd-testing/">ADHD testing</a>.`,
+      `For your first group day, our guide to <a class="inl" href="/post/what-to-expect-on-your-first-day-of-intensive-outpatient-program-iop/">what to expect on your first day of IOP</a> explains how the day flows, from check-in to skills group.`,
+    ],
+    aside: { type: "img", src: "/Assets/hhs-2026/south-glastonbury-waiting-room-bright.webp", alt: "A bright waiting room with blue chairs and coastal artwork at Hopewell's South Glastonbury office", cap: "Waiting room, South Glastonbury" } },
+  { id: "teens", h2: "Admissions for children, teens and tweens",
+    paras: [
+      `Parents and guardians can call on behalf of a child. We see children from age 4 for counseling and medication management, and our <a class="inl" href="/programs/teen-iop/">Teen &amp; Tween IOP</a> serves tweens (8–12) and teens (13–17) in after-school groups at our South Glastonbury office, with family sessions and school coordination built in.`,
+      `If you’re not sure whether your child needs more than weekly therapy, read <a class="inl" href="/post/signs-you-or-your-teen-need-more-than-weekly-therapy-when-iop-is-the-right-step/">signs your teen needs more than weekly therapy</a>, or download our free <a class="inl" href="/handouts/">handouts for parents</a> on anxiety, self-harm and school refusal.`,
+    ] },
+  { id: "addiction-admissions", h2: "Starting addiction treatment or stepping down from rehab",
+    paras: [
+      `Our <a class="inl" href="/programs/addiction-iop/">Addiction and Substance Use IOP</a> treats addiction and mental health together at our 300 Hebron Ave office in Glastonbury and in Westbrook. It is designed for working adults facing problem drinking or drug use, and as a step-down for people leaving detox or residential rehab who want structured support close to home.`,
+      `If you’re being discharged from a hospital or residential program, call us before discharge if you can; we can often coordinate the transition so there is no gap in care. <a class="inl" href="/treatment-methods/medication-assisted-treatment/">Medication-assisted treatment (MAT)</a> is available at both addiction-treatment offices when it fits your plan.`,
+    ],
+    aside: { type: "points", title: "Addiction care offices", items: [["pin", "300 Hebron Ave, Suite 203, Glastonbury"], ["pin", "70 Essex Road, Westbrook"], ["link", "Mental health care alongside addiction care"]] } },
+  { id: "work-school", h2: "Keeping up with work and school during treatment",
+    paras: [
+      `Most people in our programs keep working or going to school. Evening IOP tracks and after-school groups exist for exactly that reason. If you need time away, some programs may be eligible for CT Paid Leave or FMLA; read <a class="inl" href="/post/what-programs-at-hopewell-are-eligible-for-ct-paid-leave-or-fmla/">which programs are eligible</a>, and ask our team about paperwork.`,
+      `Our offices are open Monday through Thursday, 9:00 AM–8:00 PM, and Friday, 9:00 AM–5:00 PM. See <a class="inl" href="/rates-and-insurance-coverage/">rates and insurance coverage</a> for payment details.`,
+    ] },
+];
+// Earlier FAQ (8, kept) + hub brief + Verify Insurance brief. Brief answers with [confirm] are left out or trimmed.
+const faqs = [
+  ["How do I start treatment at Hopewell Health Solutions?", `Call <a class="inl" href="tel:8607351448">(860) 735-1448</a> or request a confidential callback. We verify your insurance for free, complete a clinical assessment, and match you to the right level of care, from <a class="inl" href="/programs/counseling/">counseling</a> to an <a class="inl" href="/programs/intensive-outpatient-program/">intensive outpatient program</a>.`],
+  ["What should I have ready when I call?", `Your insurance card, a list of current medications, and a short description of what’s going on.`],
+  ["How quickly can I start IOP?", "Timing depends on your assessment, insurance and the program’s schedule. Call us and our admissions team will tell you the soonest start date for the program that fits."],
+  ["Do I need a referral or a diagnosis to reach out?", `No. You don’t need a diagnosis or all the answers to reach out. Call us, and we’ll help you understand the options and figure out the right next step.`],
+  ["When are you open?", `Our offices are open Monday through Thursday, 9:00 AM–8:00 PM, and Friday, 9:00 AM–5:00 PM. Forms sent after hours are answered the next business day.`],
+  ["What should I bring to my first appointment?", `Bring your insurance card if you have one and a list of any medications you take. If you have records from other providers, bring those too. Read <a class="inl" href="/admissions/what-to-expect/">what to expect when you start</a>.`],
+  ["Can a parent or family member call for a loved one?", `Yes. Families can call on behalf of a child, partner, or parent. Our <a class="inl" href="/programs/teen-iop/">Teen &amp; Tween IOP</a> weaves families directly into the work, and our team is glad to talk through how to support a loved one. Family members often call first; see our guide for <a class="inl" href="/admissions/for-families/">families helping someone they love</a>.`],
+  ["Is checking my insurance free?", "Yes. There’s no cost and no obligation."],
+  ["What information do I need to check my insurance?", "Your name, phone number and insurance carrier. Your member ID speeds things up."],
+  ["Is my information secure?", `Yes. The form is encrypted and your information is only used to check your coverage. See our <a class="inl" href="/privacy/">privacy policy</a>.`],
+  ["Which insurance plans do you accept?", `We accept all major insurance providers, including Anthem, Blue Cross/Blue Shield, Optum, United, Meritain, Aetna, Cigna, Evernorth, TRICARE, Magellan, Harvard Pilgrim, ConnectiCare, UMR, and VA Community Care. We check your benefits for free before you start, and we don’t accept Medicare or Medicaid (HUSKY). See <a class="inl" href="/rates-and-insurance-coverage/">rates and insurance coverage</a>.`],
+  ["Do you take Medicare or Medicaid?", "No, Hopewell doesn’t accept Medicare or Medicaid (HUSKY) at this time."],
+  ["Does a verified benefit mean treatment is approved?", "Not always. Some plans need prior authorization; we handle that with your insurer and keep you updated."],
+  ["What if my plan isn’t listed?", "Choose “Other / Not sure” on the form and we’ll check."],
+  ["Can I check insurance for a family member?", "Yes, with their permission and their insurance details."],
+  ["Do you offer telehealth?", `Yes. Therapy and medication management are available in person or by telehealth, and our team will help you choose what fits your plan.`],
+  ["Where are your offices?", `We have six Connecticut offices: three in Glastonbury, plus West Hartford, East Hampton and Westbrook. See <a class="inl" href="/locations/">all locations</a>.`],
+  ["What if Hopewell isn’t the right fit?", "We’ll help you find a better-matched provider or level of care."],
+  ["What if it’s an emergency?", `Call or text <a class="inl" href="tel:988">988</a>, call 911, or go to the nearest emergency room.`],
 ];
 ---
 
-<Base title="Admissions — Get Started | Hopewell Health Solutions" description="Getting started at Hopewell Health Solutions in Connecticut is simple. Verify your insurance, learn what to expect, and reach our team — confidentially, with no pressure. In person & telehealth." canonical={canonical}>
+<Base title="Mental Health Intake & Admissions in CT | Hopewell" description="Starting care at Hopewell is four steps: call or send the form, free insurance check, assessment, and your start date. Here's what to expect." canonical={canonical} image={P + "iop-team-hallway.webp"}>
   <Header />
+  <main id="main" tabindex="-1" class="hw">
+    <AdHero
+      crumbs={[{ label: "Admissions" }]}
+      title="Mental Health Intake &amp; Admissions at Hopewell"
+      lede="Reaching out is the hardest part, we handle the rest. From your first call to your first session, the Hopewell Health Solutions team makes admissions simple, confidential, and pressure-free."
+      facts={[{ icon: "shield", text: "Free, confidential insurance check" }, { icon: "phone", text: "A real person, not a portal" }, { icon: "users", text: "In person or by telehealth" }, { icon: "pin", text: "Six Connecticut offices: Glastonbury · West Hartford · East Hampton · Westbrook" }]}
+      note="Forms sent after hours are answered the next business day."
+    />
+    <Creds />
 
-  <!-- HERO -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-4xl px-5 py-16 text-center">
-      <nav class="text-xs text-muted mb-5"><a href="/" class="hover:text-azul">Home</a> / <span class="text-ink">Admissions</span></nav>
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">Getting started</p>
-      <h1 class="mt-3 font-display text-4xl sm:text-5xl text-ink leading-[1.08]">Admissions Made Simple</h1>
-      <div class="mx-auto mt-5 h-px w-16 bg-gold"></div>
-      <p class="mt-5 text-lg text-muted">Reaching out is the hardest part — we handle the rest. From your first call to your first session, the Hopewell Health Solutions team makes admissions simple, confidential, and pressure-free.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="#verify" class="inline-flex items-center justify-center rounded-lg bg-azul px-7 h-[45px] font-semibold text-white hover:bg-azul-dark transition">Verify Your Insurance →</a>
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg border border-azul px-7 h-[45px] font-semibold text-azul hover:bg-azul-light transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
+    <!-- Brief 2: the four steps as a numbered row -->
+    <section class="section is-white" id="how-it-works">
+      <div class="container">
+        <div class="sec-head"><h2>How to start therapy or IOP: admissions in four steps</h2><p class="lede">Four simple steps, and a real person with you the whole way.</p></div>
+        <ol class="ax-steps">
+          {steps.map((s, i) => <li><span class="ax-n">{i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></li>)}
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- STEPS -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <h2 class="font-display text-3xl sm:text-4xl text-ink text-center">How admissions works</h2>
-      <p class="mt-3 text-center text-muted">Four simple steps — and a real person with you the whole way.</p>
-      <div class="mt-12 grid md:grid-cols-4 gap-y-10 md:gap-0 relative">
-        <div class="hidden md:block absolute top-7 left-[12.5%] right-[12.5%] h-0.5 bg-line"></div>
-        {steps.map((s, i) => (
-          <div class="relative text-center px-4">
-            <span class="relative z-10 grid h-14 w-14 mx-auto place-items-center rounded-full bg-azul text-white ring-8 ring-white"><Icon name={s.icon} class="h-7 w-7" /></span>
-            <div class="mt-1 text-xs font-bold uppercase tracking-wide text-azul">Step {i + 1}</div>
-            <h3 class="mt-1 font-display text-lg text-ink">{s.t}</h3>
-            <p class="mt-1 text-sm text-muted">{s.d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- WHAT TO EXPECT -->
-  <section id="what-to-expect" class="bg-crema scroll-mt-24">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <div class="text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">No surprises</p>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">What to expect</h2>
-        <p class="mt-3 text-muted max-w-2xl mx-auto">From the first call to your first session, here’s what working with us looks like.</p>
-      </div>
-      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {expect.map((e) => (
-          <div class="rounded-2xl border border-line bg-white p-6">
-            <span class="grid h-12 w-12 place-items-center rounded-xl bg-azul-light text-azul"><Icon name={e.icon} class="h-6 w-6" /></span>
-            <h3 class="mt-4 font-display text-lg text-ink leading-snug">{e.t}</h3>
-            <p class="mt-2 text-sm text-muted leading-relaxed">{e.d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- VERIFY INSURANCE -->
-  <section class="bg-white">
-    <div id="verify" class="mx-auto max-w-6xl px-5 py-16 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-start scroll-mt-28">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">Insurance & rates</p>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Verify your insurance — free</h2>
-        <p class="mt-3 text-muted max-w-xl">We’re in-network with most major PPO plans (we don’t accept Medicaid / HUSKY). Our team verifies your benefits at no cost and walks you through your options before you commit to anything.</p>
-        <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
-          {insurers.map(([name, img]) => (
-            <div class="rounded-xl bg-crema border border-line p-4 flex items-center justify-center h-20"><img src={img} alt={name} loading="lazy" class="max-h-12 max-w-[85%] object-contain" /></div>
+    <!-- Brief 3: cards to the four sub-pages -->
+    <section class="section is-stone" id="start-here">
+      <div class="container">
+        <div class="sec-head"><h2>Find the answers you need</h2><p class="lede">Check your coverage, see what it costs, know what your first days look like, or get help for someone you love.</p></div>
+        <div class="ax-paths">
+          {subpages.map((s) => (
+            <a class="ax-path" href={s.href}>
+              <span class="ax-path-art" style={`--c:${s.c}`} set:html={s.art} />
+              <span class="ax-path-body"><h3>{s.t}<Icon name="arrow" class="h-5 w-5" /></h3><p>{s.d}</p></span>
+            </a>
           ))}
         </div>
-        <p class="mt-4 text-sm text-muted">+ most major PPOs · <a href="/rates-and-insurance-coverage/" class="text-azul font-semibold">See full rates &amp; insurance details</a></p>
       </div>
-      <div class="lg:sticky lg:top-28"><LeadForm heading="Request a confidential callback" sub="Free insurance check. No pressure. We’ll call you back with a full benefits breakdown." /></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- FOR FAMILIES -->
-  <section id="for-families" class="bg-crema scroll-mt-24">
-    <div class="mx-auto max-w-6xl px-5 py-16 grid lg:grid-cols-2 gap-10 lg:gap-14 items-center">
-      <img src="/Assets/full%20team%20happy.webp" alt="Support for families at Hopewell Health Solutions, Connecticut" loading="lazy" class="rounded-2xl w-full h-72 lg:h-80 object-cover" />
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">For families & loved ones</p>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Helping someone you love</h2>
-        <p class="mt-4 text-ink leading-relaxed text-[17px]">Watching a child, partner, or parent struggle is one of the hardest things there is. You don’t need a diagnosis or all the answers to reach out — call us, and we’ll help you understand the options and figure out the right next step.</p>
-        <p class="mt-3 text-ink leading-relaxed text-[17px]">Our teen and tween programs weave families directly into the work, and our team is always glad to talk through how to support a loved one with compassion and patience.</p>
-        <div class="mt-6 flex flex-wrap gap-3">
-          <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg bg-azul-bright px-6 h-[45px] text-sm font-semibold text-white hover:bg-azul transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
-          <a href="#verify" class="inline-flex justify-center items-center gap-2 rounded-lg border border-azul px-6 h-[45px] text-sm font-semibold text-azul hover:bg-azul-light transition">Get guidance</a>
+    <!-- Verify Insurance brief: what happens next, plans, not accepted, privacy. The form is the hero form (#verify). -->
+    <section class="section is-navy" id="verify-insurance" style="scroll-margin-top:110px">
+      <div class="container ax-navy">
+        <div>
+          <h2>Verify your insurance, free</h2>
+          <p class="lede" style="margin-top:16px">We accept all major insurance providers (we don’t accept Medicare or Medicaid / HUSKY). Our team verifies your benefits at no cost and walks you through your options before you commit to anything. See <a class="inl" href="/rates-and-insurance-coverage/">full rates &amp; insurance details</a>.</p>
+          <h3 class="ax-h3">What happens next</h3>
+          <ol class="ax-olist">{next.map(([t, d]) => <li><div><strong>{t}</strong><span>{d}</span></div></li>)}</ol>
+          <p class="ax-fine"><Icon name="shield" class="h-4 w-4" /><span>Your information is encrypted and only used to check your coverage. See our <a class="inl" href="/privacy/">privacy policy</a>.</span></p>
+          <div class="ax-ctas"><a href="#verify" class="btn btn-blue only-m">Check my coverage</a><a href="tel:8607351448" class="btn btn-ghost-l"><Icon name="phone" />(860) 735-1448</a></div>
+          <p class="ax-no"><Icon name="alert" class="h-5 w-5" /><span><strong>Not accepted: Medicare and Medicaid (HUSKY).</strong> If that’s your coverage, our admissions team can suggest other options.</span></p>
+          <p class="ax-fine"><Icon name="clipboard" class="h-4 w-4" /><span>Plan not listed? Choose “Other / Not sure” on the form and we’ll check. A benefits check isn’t a guarantee of coverage; some plans need prior authorization, which we handle with your insurer.</span></p>
+        </div>
+        <!-- Eli 2026-11-19: the form goes here (desktop; phones use the hero form, one form per page) -->
+        <div class="ax-ins-form only-d" id="verify-ins"><LeadForm variant="card" formId="hhs-adm-ins" /></div>
+      </div>
+      <!-- Plans we work with: logo carousel, no white tiles (Eli 2026-11-19) -->
+      <div class="container payers ax-payers">
+        <h3 class="ax-h3">Plans we work with</h3>
+        <div class="marquee" aria-label="Insurance plans we work with">
+          <div class="marquee-track">
+            {[0, 1].map((k) => plans.map((p) => <span class="payer" aria-hidden={k === 1 ? "true" : undefined}>{PLAN_LOGOS[p] ? <img src={PLAN_LOGOS[p]} alt={k === 0 ? p : ""} width="160" height="40" loading="lazy" /> : <span class="payer-txt">{p}</span>}</span>))}
+          </div>
         </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CONTACT -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-4xl px-5 py-16 text-center">
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Reach out</p>
-      <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Contact our team</h2>
-      <p class="mt-3 text-muted">We’re here to answer questions, verify benefits, or just talk through your options — confidentially, with no pressure.</p>
-      <div class="mt-8 flex flex-wrap justify-center gap-4">
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-xl bg-crema border border-line px-6 h-[45px] font-semibold text-ink hover:border-azul transition"><Icon name="phone" class="h-5 w-5 text-azul" />(860) 735-1448</a>
-        <a href="mailto:hhs4help@gmail.com" class="inline-flex justify-center items-center gap-2 rounded-xl bg-crema border border-line px-6 h-[45px] font-semibold text-ink hover:border-azul transition"><Icon name="clipboard" class="h-5 w-5 text-azul" />hhs4help@gmail.com</a>
-        <a href="/locations/" class="inline-flex justify-center items-center gap-2 rounded-xl bg-crema border border-line px-6 h-[45px] font-semibold text-ink hover:border-azul transition"><Icon name="pin" class="h-5 w-5 text-azul" />Our 6 CT locations</a>
+    <!-- What to expect (earlier section, kept; redesigned 2026-11-17: photo + intro, then a 4-step journey row) -->
+    <section id="what-to-expect" class="section is-stone" style="scroll-margin-top:110px">
+      <div class="container">
+        <div class="wx-top">
+          <div>
+            <h2>What to expect</h2>
+            <p class="lede" style="margin-top:14px">From the first call to your first session, here’s what working with us looks like. For the full picture, read <a class="inl" href="/admissions/what-to-expect/">what to expect when you start at Hopewell</a>.</p>
+            <p class="wx-promise"><span><Icon name="heart" class="h-5 w-5" /></span><span><strong>No surprises.</strong> You’ll know your coverage, your clinician and your plan before you commit to anything.</span></p>
+          </div>
+          <figure class="wx-photo"><img src={P + "iop-team-hallway.webp"} alt="Members of the Hopewell Health Solutions team" width="1680" height="1260" loading="lazy" /></figure>
+        </div>
+        <ol class="wx-steps">
+          {expect.map((e, i) => (
+            <li style={`--c:${["#2f76c4", "#b6863c", "#5c7c6b", "#0b2f55"][i]}`}>
+              <span class="wx-dot">{i + 1}</span>
+              <span class="wx-ico"><Icon name={e.icon} class="h-6 w-6" /></span>
+              <h3>{e.t}</h3>
+              <p>{e.d}</p>
+            </li>
+          ))}
+        </ol>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA -->
-  <section class="bg-azul text-white">
-    <div class="mx-auto max-w-3xl px-5 py-16 text-center">
-      <h2 class="font-display text-3xl sm:text-4xl text-white">Ready when you are</h2>
-      <p class="mt-4 text-white/85 text-lg">Whether it’s for you or someone you love, reaching out is the first step. We’ll take it from there.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="#verify" class="inline-flex items-center justify-center rounded-lg bg-white px-7 h-[45px] font-semibold text-azul hover:bg-crema transition">Verify Your Insurance</a>
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg border border-white/60 px-7 h-[45px] font-semibold text-white hover:bg-white/10 transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
+    <!-- For families (earlier section, kept) + a parent's words about the first intake (verbatim, Teen IOP page) -->
+    <section id="for-families" class="section is-mist" style="scroll-margin-top:110px">
+      <div class="container ad-split ax-top">
+        <div>
+          <h2>Helping someone you love</h2>
+          <p class="lede" style="margin-top:16px">Watching a child, partner, or parent struggle is one of the hardest things there is. You don’t need a diagnosis or all the answers to reach out, call us, and we’ll help you understand the options and figure out the right next step.</p>
+          <p class="lede" style="margin-top:14px">Our <a class="inl" href="/programs/teen-iop/">teen and tween programs</a> weave families directly into the work, and our team is always glad to talk through how to support a loved one with compassion and patience. Our guide for <a class="inl" href="/admissions/for-families/">families helping a loved one get care</a> covers what to say, privacy and next steps.</p>
+          <figure class="ax-quote" style="padding:22px 0 0;margin-top:22px;border-top:1px solid #cfdae6">
+            <blockquote>“I was so worried about my child and what they were doing, but from the first intake meeting with Dr. K, I knew we were in good hands and that this program was the right fit for our family.”</blockquote>
+            <figcaption><strong>A.Y.</strong> · Teen IOP parent</figcaption>
+          </figure>
+          <div class="sv-ctas">
+            <a href="tel:8607351448" class="btn btn-blue"><Icon name="phone" />(860) 735-1448</a>
+            <a href="#verify" class="btn btn-outline">Get guidance</a>
+          </div>
+        </div>
+        <div class="ad-photo">
+          <img src="/Assets/hhs-2026/sg-family-room.webp" alt="The family therapy room at Hopewell's South Glastonbury office" width="1400" height="1050" loading="lazy" />
+          <p class="ad-photo-badge"><span><Icon name="users" class="h-5 w-5" /></span>For families &amp; loved ones</p>
+        </div>
       </div>
-      <p class="mt-6 text-xs text-white/80">Not a substitute for emergency care. If you’re in crisis, call or text 988, or call 911.</p>
-    </div>
-  </section>
+    </section>
 
+    <!-- Contact our team (earlier section, kept): photo + divided contact rows -->
+    <section class="section is-white" id="contact">
+      <div class="container ax-two is-flip">
+        <div>
+          <h2>Contact our team</h2>
+          <p class="lede">We’re here to answer questions, verify benefits, or just talk through your options, confidentially, with no pressure.</p>
+          <ul class="ax-contact">
+            <li><a href="tel:8607351448"><span class="ax-ci"><Icon name="phone" class="h-5 w-5" /></span><span><strong>(860) 735-1448</strong><small>Call or request a callback</small></span></a></li>
+            <li><a href="mailto:hhs4help@gmail.com"><span class="ax-ci"><Icon name="clipboard" class="h-5 w-5" /></span><span><strong>hhs4help@gmail.com</strong><small>Please don’t include health details</small></span></a></li>
+            <li><a href="/locations/"><span class="ax-ci"><Icon name="pin" class="h-5 w-5" /></span><span><strong>Our 6 CT locations</strong><small>Glastonbury to Westbrook</small></span></a></li>
+          </ul>
+        </div>
+        <div class="ax-media"><img src={P + "team-300-hebron.webp"} alt="Members of the Hopewell Health Solutions team at the 300 Hebron Ave office in Glastonbury" width="1200" height="900" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <Prose blocks={blocks} startTone={1} />
+    <VideoCarousel videos={STORIES} heading="Taking the First Step, in Their Own Words" lede="Hopewell clients share what reaching out and starting treatment was like. Watch the <a class='inl' href='/podcast/'>Hope, Health &amp; Healing podcast</a> for the full conversations." />
+    <Team tone="white" />
+    <Locations tone="stone" heading="Find an Office Near You" lede="Six Connecticut offices, with care in person or by telehealth." />
+    <Reviews tone="white" first={["Outpatient care", "Medication management"]} />
+    <Faq faqs={faqs} heading="Admissions Questions" tone="white" />
+    <ClosingCta heading="Ready when you are" lede="Whether it’s for you or someone you love, reaching out is the first step. We’ll take it from there. Not a substitute for emergency care." />
+  </main>
+<style>
+  .wx-top { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+  .wx-photo { margin: 0; }
+  .wx-photo img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: contain; border-radius: 26px; border-top-left-radius: 96px; box-shadow: 0 26px 60px rgba(0,29,55,.16); }
+  .wx-promise { display: flex; gap: 14px; align-items: flex-start; margin-top: 24px; padding: 18px 20px; border-radius: 18px; background: #fff; font-size: 16px; line-height: 1.55; color: var(--hw-body); }
+  .wx-promise > span:first-child { flex: none; width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; background: var(--hw-bright); color: #fff; }
+  .wx-promise strong { font-family: var(--hw-head); color: var(--hw-navy); }
+  .wx-steps { list-style: none; margin: clamp(36px, 5vw, 56px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 18px; position: relative; }
+  .wx-steps::before { content: ""; position: absolute; left: 12.5%; right: 12.5%; top: 17px; height: 2px; background: repeating-linear-gradient(90deg, #c9b99c 0 8px, transparent 8px 14px); }
+  .wx-steps li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .wx-dot { position: relative; z-index: 1; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-family: var(--hw-head); font-weight: 800; box-shadow: 0 0 0 6px var(--hw-stone, #f3efe7); }
+  .wx-ico { margin-top: 18px; width: 64px; height: 64px; border-radius: 20px; display: grid; place-items: center; background: #fff; color: var(--c); box-shadow: 0 12px 28px rgba(0,29,55,.1); border-bottom: 3px solid var(--c); }
+  .wx-steps h3 { margin-top: 16px; font-size: 18px; color: var(--hw-navy); }
+  .wx-steps p { margin-top: 6px; font-size: 15px; line-height: 1.55; color: var(--hw-slate); }
+  @media (max-width: 999px) { .wx-top { grid-template-columns: minmax(0, 1fr); } .wx-steps { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 32px; } .wx-steps::before { display: none; } }
+  @media (max-width: 560px) { .wx-steps { grid-template-columns: minmax(0, 1fr); } .wx-steps li { flex-direction: row; flex-wrap: wrap; text-align: left; align-items: center; gap: 0 14px; } .wx-steps li .wx-ico { display: none; } .wx-steps h3 { margin: 0; flex: 1; } .wx-steps p { flex-basis: 100%; padding-left: 50px; } }
+</style>
   <Footer />
 </Base>

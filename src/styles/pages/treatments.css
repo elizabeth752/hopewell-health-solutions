@@ -1,0 +1,362 @@
+/* Treatment-methods pages (2026 redesign). Scoped under .hw; builds on site.css tokens and sections. */
+
+/* Split: copy + photo, with an accent frame. Reverse with .is-flip */
+.hw .tx-split { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(28px, 5vw, 64px); align-items: center; }
+.hw .tx-split.is-flip .tx-photo { order: 2; }
+.hw .tx-split .lede + .lede, .hw .tx-split .copy + .copy { margin-top: 14px; }
+.hw .tx-copy { font-size: 17.5px; line-height: 1.75; color: var(--hw-body); }
+.hw .tx-copy p + p { margin-top: 14px; }
+.hw .tx-copy h2 + p, .hw .tx-copy h2 + .lede { margin-top: 16px; }
+.hw .tx-photo { position: relative; margin: 0; }
+.hw .tx-photo img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 24px; border-top-left-radius: 90px; box-shadow: 0 26px 60px rgba(0,29,55,.16); }
+.hw .tx-split.is-flip .tx-photo img { border-top-left-radius: 24px; border-bottom-right-radius: 90px; }
+.hw .tx-photo figcaption { position: absolute; left: 18px; bottom: 18px; max-width: 78%; padding: 12px 16px; border-radius: 14px; background: rgba(255,255,255,.95); font-family: var(--hw-head); font-weight: 700; font-size: 14.5px; line-height: 1.35; color: var(--hw-navy); box-shadow: 0 10px 24px rgba(0,29,55,.18); }
+.hw .tx-photo figcaption span { display: block; font-size: 12.5px; font-weight: 600; color: var(--hw-slate); }
+@media (max-width: 999px) { .hw .tx-split { grid-template-columns: minmax(0, 1fr); } .hw .tx-split .tx-photo, .hw .tx-split.is-flip .tx-photo { order: 2; } }
+
+/* Check list on light backgrounds */
+.hw .tx-checks { list-style: none; margin: 20px 0 0; padding: 0; display: grid; gap: 12px; }
+.hw .tx-checks.cols-2 { grid-template-columns: 1fr 1fr; }
+.hw .tx-checks li { display: flex; gap: 12px; align-items: flex-start; font-size: 16.5px; line-height: 1.5; }
+.hw .tx-checks .sv-tick { margin-top: 1px; }
+@media (max-width: 640px) { .hw .tx-checks.cols-2 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Icon cards with a straight colour band on top */
+.hw .tx-cards { display: grid; gap: 16px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.hw .tx-card { --bar: var(--hw-bright); display: flex; flex-direction: column; gap: 10px; padding: 26px 24px 24px; border-radius: 22px; background: #fff; border: 1px solid var(--hw-line); background-image: linear-gradient(var(--bar), var(--bar)); background-size: 100% 6px; background-repeat: no-repeat; }
+.hw .is-stone .tx-card, .hw .is-mist .tx-card { border-color: transparent; }
+.hw .tx-card h3 { font-size: 19px; }
+.hw .tx-card p { font-size: 16px; line-height: 1.55; color: var(--hw-body); }
+.hw .tx-card .icon-badge { background: color-mix(in srgb, var(--bar) 14%, white); color: var(--bar); }
+.hw .tx-card.is-navy { background-color: var(--hw-navy); border-color: var(--hw-navy); color: #dce6f1; }
+.hw .tx-card.is-navy h3 { color: #fff; } .hw .tx-card.is-navy p { color: #dce6f1; }
+.hw .tx-card.is-navy .icon-badge { background: rgba(255,255,255,.12); color: var(--hw-sky); }
+.hw .tx-card .tx-n { font-family: var(--hw-head); font-weight: 800; font-size: 34px; line-height: 1; color: var(--bar); }
+@media (max-width: 999px) { .hw .tx-cards { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 560px) { .hw .tx-cards { grid-template-columns: minmax(0, 1fr); gap: 12px; } .hw .tx-card { flex-direction: row; flex-wrap: wrap; align-items: center; padding: 20px 18px 18px; } .hw .tx-card h3 { flex: 1; } .hw .tx-card p { flex-basis: 100%; } }
+
+/* Numbered process rows with round arrow chips between (no connector lines) */
+.hw .tx-steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); }
+.hw .tx-step { position: relative; display: flex; flex-direction: column; gap: 8px; padding: 26px 24px; border-radius: 22px; background: #fff; border: 1px solid var(--hw-line); }
+.hw .tx-step-n { width: 52px; height: 52px; border-radius: 50%; display: grid; place-items: center; background: var(--hw-navy); color: #fff; font-family: var(--hw-head); font-weight: 800; font-size: 20px; margin-bottom: 6px; }
+.hw .tx-step h3 { font-size: 19px; }
+.hw .tx-step p { font-size: 16px; line-height: 1.55; }
+.hw .tx-step .step-arrow { right: -29px; top: 32px; }
+@media (max-width: 999px) { .hw .tx-steps { grid-template-columns: 1fr 1fr; } .hw .tx-step .step-arrow { display: none; } }
+@media (max-width: 560px) { .hw .tx-steps { grid-template-columns: minmax(0, 1fr); gap: 10px; } .hw .tx-step { display: grid; grid-template-columns: 48px 1fr; column-gap: 14px; padding: 16px; } .hw .tx-step-n { grid-row: span 2; width: 46px; height: 46px; font-size: 17px; margin: 0; } }
+
+/* Stat band on navy */
+.hw .tx-stats { display: grid; grid-template-columns: repeat(var(--cols, 3), minmax(0, 1fr)); gap: 16px; }
+.hw .tx-stat { padding: 28px 26px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+.hw .tx-stat strong { display: block; font-family: var(--hw-head); font-weight: 800; font-size: clamp(40px, 4.6vw, 60px); line-height: 1; color: #fff; }
+.hw .tx-stat strong em { font-style: normal; color: var(--hw-gold); }
+.hw .tx-stat span { display: block; margin-top: 10px; font-size: 16px; line-height: 1.5; color: #dce6f1; }
+.hw .tx-source { margin-top: 18px; font-size: 13.5px; color: #9fb4cc; }
+.hw .is-white .tx-stat, .hw .is-stone .tx-stat, .hw .is-mist .tx-stat { background: #fff; border-color: var(--hw-line); }
+.hw .is-white .tx-stat strong, .hw .is-stone .tx-stat strong, .hw .is-mist .tx-stat strong { color: var(--hw-blue); }
+.hw .is-white .tx-stat span, .hw .is-stone .tx-stat span, .hw .is-mist .tx-stat span { color: var(--hw-slate); }
+@media (max-width: 760px) { .hw .tx-stats { grid-template-columns: minmax(0, 1fr); } }
+
+/* TMS course: a week-by-week session grid (5 sessions × 6–9 weeks) */
+.hw .tx-course { padding: 26px; border-radius: 26px; background: #fff; border: 1px solid var(--hw-line); }
+.hw .tx-course-grid { display: grid; grid-template-columns: 70px repeat(5, minmax(0, 1fr)); gap: 6px 8px; align-items: center; }
+.hw .tx-course-grid .wk { font-family: var(--hw-head); font-weight: 700; font-size: 12.5px; color: var(--hw-slate); }
+.hw .tx-course-grid .day { text-align: center; font-family: var(--hw-head); font-weight: 700; font-size: 12px; color: var(--hw-slate); }
+.hw .tx-course-grid i { display: block; height: 18px; border-radius: 6px; background: var(--hw-bright); }
+.hw .tx-course-grid i.opt { background: var(--hw-sky-soft); }
+.hw .tx-course-key { display: flex; flex-wrap: wrap; gap: 8px 20px; margin-top: 16px; font-size: 13.5px; font-weight: 600; color: var(--hw-slate); }
+.hw .tx-course-key span { display: inline-flex; align-items: center; gap: 8px; }
+.hw .tx-course-key b { width: 18px; height: 12px; border-radius: 4px; display: inline-block; background: var(--hw-bright); }
+.hw .tx-course-key b.opt { background: var(--hw-sky-soft); }
+.hw .tx-facts3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-top: 16px; }
+.hw .tx-fact { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; background: var(--hw-stone); }
+.hw .tx-fact strong { display: block; font-family: var(--hw-head); font-size: 15px; color: var(--hw-navy); }
+.hw .tx-fact span { display: block; font-size: 14px; color: var(--hw-slate); }
+@media (max-width: 760px) { .hw .tx-facts3 { grid-template-columns: minmax(0, 1fr); } }
+
+/* Phase wheel / numbered phase grid (EMDR, DBT) */
+.hw .tx-phases { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+.hw .tx-phase { display: flex; gap: 14px; align-items: flex-start; padding: 18px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.14); }
+.hw .tx-phase b { flex: none; width: 38px; height: 38px; border-radius: 50%; display: grid; place-items: center; background: var(--hw-gold); color: #fff; font-family: var(--hw-head); font-weight: 800; }
+.hw .tx-phase strong { display: block; font-family: var(--hw-head); font-size: 16.5px; color: #fff; }
+.hw .tx-phase span { display: block; margin-top: 3px; font-size: 14.5px; line-height: 1.45; color: #c3d2e2; }
+.hw .tx-phase.is-hl { background: rgba(156,195,234,.16); border-color: rgba(156,195,234,.45); }
+@media (max-width: 1080px) { .hw .tx-phases { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .hw .tx-phases { grid-template-columns: minmax(0, 1fr); } }
+
+/* DBT skills wheel: four quadrants around a centre */
+.hw .tx-wheel { position: relative; display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.hw .tx-q { padding: 26px 24px; border-radius: 22px; color: #fff; min-height: 190px; display: flex; flex-direction: column; gap: 8px; }
+.hw .tx-q h3 { color: #fff; font-size: 20px; }
+.hw .tx-q p { font-size: 15.5px; line-height: 1.5; color: rgba(255,255,255,.9); }
+.hw .tx-q:nth-child(1) { background: var(--hw-navy); border-top-left-radius: 80px; }
+.hw .tx-q:nth-child(2) { background: var(--hw-blue); border-top-right-radius: 80px; text-align: right; align-items: flex-end; }
+.hw .tx-q:nth-child(3) { background: var(--hw-bright); border-bottom-left-radius: 80px; }
+.hw .tx-q:nth-child(4) { background: var(--hw-sage); border-bottom-right-radius: 80px; text-align: right; align-items: flex-end; }
+.hw .tx-q .icon-badge { background: rgba(255,255,255,.16); color: #fff; }
+.hw .tx-wheel-core { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); width: 128px; height: 128px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 10px var(--hw-stone), 0 18px 40px rgba(0,29,55,.2); display: grid; place-items: center; text-align: center; font-family: var(--hw-head); font-weight: 800; font-size: 14px; line-height: 1.25; color: var(--hw-navy); padding: 12px; }
+.hw .tx-wheel-core small { display: block; font-size: 11.5px; font-weight: 700; color: var(--hw-gold); }
+@media (max-width: 640px) { .hw .tx-wheel { grid-template-columns: minmax(0, 1fr); } .hw .tx-q { min-height: 0; text-align: left !important; align-items: flex-start !important; border-radius: 20px !important; } .hw .tx-wheel-core { display: none; } }
+
+/* GeneSight report graphic: three columns of medication bins */
+.hw .tx-report { padding: 22px; border-radius: 24px; background: #fff; border: 1px solid var(--hw-line); box-shadow: 0 22px 50px rgba(0,29,55,.1); }
+.hw .tx-report-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; padding-bottom: 14px; border-bottom: 1px solid var(--hw-line); font-family: var(--hw-head); font-weight: 800; color: var(--hw-navy); }
+.hw .tx-report-head small { font-weight: 600; font-size: 12.5px; color: var(--hw-slate); }
+.hw .tx-bins { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+.hw .tx-bin { border-radius: 16px; padding: 14px; background: var(--c-soft); }
+.hw .tx-bin strong { display: block; font-family: var(--hw-head); font-size: 14px; color: var(--c); }
+.hw .tx-bin span { display: block; margin-top: 4px; font-size: 13px; line-height: 1.4; color: var(--hw-body); }
+.hw .tx-bin i { display: block; height: 10px; border-radius: 5px; background: var(--c); opacity: .55; margin-top: 8px; }
+.hw .tx-bin i + i { width: 70%; } .hw .tx-bin i + i + i { width: 85%; }
+@media (max-width: 640px) { .hw .tx-bins { grid-template-columns: minmax(0, 1fr); } }
+
+/* "Whole-patient" overlap graphic (MAT) */
+.hw .tx-venn { position: relative; display: grid; grid-template-columns: 1fr 1fr; align-items: center; padding: 20px 10px; }
+.hw .tx-venn > div { aspect-ratio: 1; border-radius: 50%; display: grid; place-items: center; text-align: center; padding: 18%; font-family: var(--hw-head); font-weight: 800; font-size: 19px; color: #fff; }
+.hw .tx-venn > div span { display: block; margin-top: 6px; font-weight: 600; font-size: 13.5px; line-height: 1.4; color: rgba(255,255,255,.9); }
+.hw .tx-venn > div:first-child { background: rgba(38,84,137,.92); margin-right: -18%; }
+.hw .tx-venn > div:nth-child(2) { background: rgba(182,134,60,.9); margin-left: -18%; }
+.hw .tx-venn b { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; padding: 10px 14px; border-radius: 14px; background: #fff; font-family: var(--hw-head); font-size: 13.5px; color: var(--hw-navy); box-shadow: 0 12px 26px rgba(0,29,55,.2); text-align: center; white-space: nowrap; }
+
+/* Medication table */
+.hw .tx-table { border-radius: 18px; overflow: hidden; border: 1px solid var(--hw-line); background: #fff; }
+.hw .tx-row { display: grid; grid-template-columns: 0.8fr 1.2fr; gap: 16px; padding: 16px 20px; align-items: start; font-size: 16px; }
+.hw .tx-row + .tx-row { border-top: 1px solid var(--hw-line); }
+.hw .tx-row strong { font-family: var(--hw-head); color: var(--hw-navy); }
+.hw .tx-row.is-head { background: var(--hw-navy); color: #fff; font-family: var(--hw-head); font-weight: 800; font-size: 14px; }
+
+/* Quote band on a photo */
+.hw .tx-band { position: relative; isolation: isolate; overflow: hidden; padding: clamp(60px, 8vw, 110px) 0; color: #fff; text-align: center; }
+.hw .tx-band img { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
+.hw .tx-band::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(180deg, rgba(0,29,55,.82), rgba(0,29,55,.9)); }
+.hw .tx-band h2 { color: #fff; max-width: 820px; margin: 0 auto; }
+.hw .tx-band .lede { color: #dce6f1; margin: 16px auto 0; }
+.hw .tx-band .hero-ctas, .hw .tx-band .sv-ctas { justify-content: center; }
+.hw .tx-quote { font-family: var(--hw-head); font-weight: 800; font-size: clamp(24px, 2.8vw, 36px); line-height: 1.25; max-width: 880px; margin: 0 auto; }
+
+/* Mini modality tiles (therapeutic treatments) */
+.hw .tx-mods { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+.hw .tx-mod { padding: 22px; border-radius: 20px; color: #fff; display: flex; flex-direction: column; gap: 8px; }
+.hw .tx-mod h3 { color: #fff; font-size: 18px; }
+.hw .tx-mod p { font-size: 15px; line-height: 1.5; color: rgba(255,255,255,.9); }
+.hw .tx-mod:nth-child(4n+1) { background: var(--hw-navy); } .hw .tx-mod:nth-child(4n+2) { background: var(--hw-sage); }
+.hw .tx-mod:nth-child(4n+3) { background: var(--hw-blue); } .hw .tx-mod:nth-child(4n+4) { background: var(--hw-gold); }
+@media (max-width: 1080px) { .hw .tx-mods { grid-template-columns: 1fr 1fr; } }
+@media (max-width: 560px) { .hw .tx-mods { grid-template-columns: minmax(0, 1fr); } }
+
+/* Photo feature card (photo + copy in one rounded card) */
+.hw .tx-feature { display: grid; grid-template-columns: 0.9fr 1.1fr; overflow: hidden; border-radius: 26px; background: #fff; border: 1px solid var(--hw-line); }
+.hw .tx-feature img { width: 100%; height: 100%; min-height: 280px; object-fit: cover; }
+.hw .tx-feature > div { padding: clamp(24px, 4vw, 40px); display: flex; flex-direction: column; gap: 12px; justify-content: center; }
+.hw .tx-feature.is-flip img { order: 2; }
+@media (max-width: 860px) { .hw .tx-feature { grid-template-columns: minmax(0, 1fr); } .hw .tx-feature img { min-height: 0; aspect-ratio: 16 / 10; } .hw .tx-feature.is-flip img { order: 0; } }
+
+/* App tiles (mindfulness) */
+.hw .tx-apps { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; margin-top: 18px; }
+.hw .tx-app { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border-radius: 16px; background: #fff; border: 1px solid var(--hw-line); font-family: var(--hw-head); font-weight: 700; font-size: 15px; color: var(--hw-navy); }
+.hw .tx-app img { width: 44px; height: 44px; border-radius: 12px; object-fit: cover; }
+@media (max-width: 760px) { .hw .tx-apps { grid-template-columns: 1fr 1fr; } }
+
+/* Who it's for: three portrait columns */
+.hw .tx-who { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hw .tx-who-card { overflow: hidden; border-radius: 22px; background: #fff; border: 1px solid var(--hw-line); display: flex; flex-direction: column; }
+.hw .tx-who-card img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
+.hw .tx-who-card > div { padding: 20px 22px 22px; display: grid; gap: 6px; }
+@media (max-width: 860px) { .hw .tx-who { grid-template-columns: minmax(0, 1fr); } .hw .tx-who-card { flex-direction: row; } .hw .tx-who-card img { width: 120px; aspect-ratio: auto; flex: none; } }
+
+/* Treatments hub: grouped list */
+.hw .tx-group-h { display: flex; align-items: center; gap: 12px; margin: 0 0 18px; }
+.hw .tx-group-h h3 { font-size: 22px; }
+.hw .tx-group-h .icon-badge { background: var(--hw-navy); color: #fff; }
+.hw .tx-group + .tx-group { margin-top: 40px; }
+
+/* Long-form reading column with side photo */
+.hw .tx-read { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.75fr); gap: clamp(28px, 5vw, 64px); align-items: start; }
+.hw .tx-read aside { display: grid; gap: 14px; }
+.hw .tx-read aside img { width: 100%; aspect-ratio: 4 / 3.2; object-fit: cover; border-radius: 22px; }
+@media (max-width: 999px) { .hw .tx-read { grid-template-columns: minmax(0, 1fr); } }
+
+/* Pull quote */
+.hw .tx-pull { margin: 0; padding: 26px 28px; border-radius: 22px; background: var(--hw-navy); color: #fff; font-family: var(--hw-head); font-weight: 700; font-size: 20px; line-height: 1.4; }
+.hw .tx-pull small { display: block; margin-top: 10px; font-size: 13.5px; font-weight: 600; color: var(--hw-sky); }
+
+/* Team strip without a feature card spans the full width */
+.hw .tm-grid:not(:has(.tm-feature)) { grid-template-columns: minmax(0, 1fr); }
+.hw .tx-venn > div:first-child { padding: 18% 30% 18% 12%; }
+.hw .tx-venn > div:nth-child(2) { padding: 18% 12% 18% 30%; }
+.hw .tx-venn b { top: 22%; }
+
+/* TMS results: rings + device photo (2026-11-16) */
+.hw .tms-res { display: grid; grid-template-columns: 1.35fr 0.65fr; gap: clamp(28px, 4vw, 56px); align-items: center; }
+.hw .tms-perks { list-style: none; margin: 0 0 26px; padding: 0; display: flex; flex-wrap: wrap; gap: 10px 26px; }
+.hw .tms-perks li { display: inline-flex; align-items: center; gap: 8px; font-family: var(--hw-head); font-weight: 700; color: #fff; }
+.hw .tms-perks svg { color: var(--hw-sky); }
+.hw .tms-rings { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.hw .tms-ring { position: relative; margin: 0; display: grid; grid-template-columns: 120px 1fr; align-items: center; gap: 18px; padding: 20px; border-radius: 22px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); }
+.hw .tms-ring svg { width: 120px; height: 120px; }
+.hw .tms-ring strong { position: absolute; left: 20px; top: 50%; width: 120px; transform: translateY(-50%); text-align: center; font-family: var(--hw-head); font-size: 32px; font-weight: 800; color: #fff; }
+.hw .tms-ring strong em { font-style: normal; font-size: 18px; color: var(--hw-sky); }
+.hw .tms-ring figcaption { font-size: 15.5px; line-height: 1.5; color: #dce6f1; }
+.hw .tms-res-photo { margin: 0; position: relative; border-radius: 26px; overflow: hidden; box-shadow: 0 30px 70px rgba(0,0,0,.35); }
+.hw .tms-res-photo img { width: 100%; aspect-ratio: 3 / 3.6; object-fit: cover; display: block; }
+.hw .tms-res-photo figcaption { position: absolute; left: 14px; bottom: 14px; padding: 6px 12px; border-radius: 999px; background: #fff; font-family: var(--hw-head); font-size: 13px; font-weight: 700; color: var(--hw-navy); }
+@media (max-width: 999px) { .hw .tms-res { grid-template-columns: minmax(0, 1fr); } .hw .tms-res-photo img { aspect-ratio: 16 / 10; } }
+@media (max-width: 640px) { .hw .tms-rings { grid-template-columns: minmax(0, 1fr); } .hw .tms-ring { grid-template-columns: 96px 1fr; } .hw .tms-ring svg { width: 96px; height: 96px; } .hw .tms-ring strong { width: 96px; font-size: 26px; } }
+
+/* TMS schedule: stat tiles across, course chart full width */
+.hw .tms-sched { display: grid; gap: 28px; }
+.hw .tms-sched > div:first-child { display: grid; gap: 14px; }
+.hw .tms-facts { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin-top: 8px; }
+.hw .tms-facts .tx-fact { display: flex; align-items: center; gap: 14px; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--hw-line); }
+.hw .tms-facts .tx-fact > span:last-child { display: grid; gap: 2px; }
+.hw .tms-facts strong { font-family: var(--hw-head); font-size: 15px; color: var(--hw-slate); font-weight: 700; }
+.hw .tms-facts .tx-fact > span:last-child > span { font-family: var(--hw-head); font-size: 20px; font-weight: 800; color: var(--hw-navy); line-height: 1.2; }
+.hw .tms-sched .tx-course { max-width: none; width: 100%; }
+@media (max-width: 760px) { .hw .tms-facts { grid-template-columns: minmax(0, 1fr); } }
+
+/* Photo beside a long text column (EMDR "How EMDR works", user 2026-11-18): the photo sits level with the text, in a
+   portrait frame, instead of hanging under one column. */
+.hw .tx-split-photo { align-items: center; }
+.hw .tx-photo-tall img { width: 100%; aspect-ratio: 4 / 5; object-fit: cover; }
+@media (max-width: 999px) { .hw .tx-photo-tall img { aspect-ratio: 16 / 10; } .hw .tx-split-photo .tx-photo { order: -1; } }
+
+/* Feature with the photo on top (Walk-Talk, user 2026-11-18: "too long, photo at the top"): a wide, short banner photo
+   above the text instead of a tall photo beside it. */
+.hw .tx-feature.is-top { display: block; }
+.hw .tx-feature.is-top > img { width: 100%; aspect-ratio: 4 / 3; height: auto; min-height: 0; object-fit: cover; display: block; }
+.hw .tx-feature.is-top > div { padding: clamp(22px, 3vw, 34px); }
+
+/* Calm, clarity & care from home (therapeutic treatments, 2026-11-18). */
+        .hw .mc-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+        .hw .mc-card { display: flex; flex-direction: column; overflow: hidden; border-radius: 22px; background: #fff; border: 1px solid var(--hw-line); box-shadow: 0 14px 34px rgba(0,29,55,.06); }
+        .hw .mc-card > img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; display: block; }
+        .hw .mc-body { position: relative; padding: 34px 22px 24px; display: grid; gap: 8px; align-content: start; }
+        .hw .mc-ico { position: absolute; top: -24px; left: 22px; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--c); color: #fff; box-shadow: 0 8px 20px rgba(0,29,55,.2); }
+        .hw .mc-body h3 { margin: 0; font-size: 20px; }
+        .hw .mc-body p { margin: 0; font-size: 15.5px; line-height: 1.6; color: var(--hw-body); }
+        .hw .mc-apps { margin-top: 18px; display: flex; align-items: center; gap: 18px 28px; flex-wrap: wrap; padding: 18px 24px; border-radius: 20px; background: var(--hw-navy); color: #fff; }
+        .hw .mc-apps-h { margin: 0; font-family: var(--hw-head); font-weight: 800; font-size: 17px; }
+        .hw .mc-apps ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; flex: 1; }
+        .hw .mc-apps li { display: flex; align-items: center; gap: 10px; padding: 8px 16px 8px 10px; border-radius: 14px; background: #fff; color: var(--hw-navy); font-weight: 700; font-size: 15px; }
+        .hw .mc-apps li img { height: 26px; width: auto; max-width: 64px; object-fit: contain; }
+        @media (max-width: 999px) { .hw .mc-grid { grid-template-columns: minmax(0, 1fr); } .hw .mc-card { display: grid; grid-template-columns: 40% 1fr; } .hw .mc-card > img { height: 100%; aspect-ratio: auto; } .hw .mc-body { padding: 20px; } .hw .mc-ico { position: static; width: 40px; height: 40px; } }
+        @media (max-width: 560px) { .hw .mc-card { display: flex; } .hw .mc-card > img { aspect-ratio: 16 / 10; height: auto; } .hw .mc-apps ul { display: grid; grid-template-columns: 1fr 1fr; } }
+
+/* Pet-Assisted + Walk-Talk side by side as two equal cards, photo on top (user 2026-11-18: "this is horrible"). */
+.hw .tx-pair { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.hw .tx-pair .tx-feature { height: 100%; }
+@media (max-width: 860px) { .hw .tx-pair { grid-template-columns: minmax(0, 1fr); } }
+
+/* DBT skills graphic (therapeutic treatments, 2026-11-18). */
+.hw .dbg { margin: 0; padding: clamp(22px, 3vw, 30px); border-radius: 28px; background: linear-gradient(160deg, #0b2f55, #12406f); color: #fff; box-shadow: 0 26px 60px rgba(0,29,55,.18); }
+.hw .dbg-h { margin: 0 0 14px; text-align: center; font-family: var(--hw-head); font-weight: 800; font-size: 18px; color: #9cc3ea; }
+.hw .dbg-grid { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
+.hw .dbg-sk { display: grid; gap: 6px; justify-items: start; padding: 18px 16px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+.hw .dbg-sk span { width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--c); color: #fff; }
+.hw .dbg-sk b { font-family: var(--hw-head); font-size: 16px; line-height: 1.25; }
+.hw .dbg-sk small { font-size: 13.5px; line-height: 1.4; color: #c9d6e4; }
+.hw .dbg-mid { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); z-index: 1; width: 112px; height: 112px; border-radius: 50%; display: grid; place-content: center; text-align: center; background: #fff; color: var(--hw-navy); box-shadow: 0 10px 26px rgba(0,0,0,.3); }
+.hw .dbg-mid b { font-family: var(--hw-head); font-size: 14px; line-height: 1.1; }
+.hw .dbg-mid i { font-style: normal; font-weight: 800; color: #b6863c; font-size: 18px; line-height: 1; }
+.hw .dbg-grid > .dbg-sk:nth-child(1) { padding-right: 60px; } .hw .dbg-grid > .dbg-sk:nth-child(2) { padding-left: 60px; }
+.hw .dbg-grid > .dbg-sk:nth-child(4) { padding-right: 60px; } .hw .dbg-grid > .dbg-sk:nth-child(5) { padding-left: 60px; }
+.hw .dbg figcaption { margin-top: 14px; text-align: center; font-size: 14px; color: #dce6f1; }
+.hw .dbg figcaption a { color: #9cc3ea; font-weight: 700; text-decoration: none; }
+@media (max-width: 520px) { .hw .dbg-grid { grid-template-columns: minmax(0, 1fr); } .hw .dbg-mid { position: static; transform: none; width: auto; height: auto; border-radius: 14px; padding: 10px; display: flex; gap: 8px; justify-content: center; order: -1; } .hw .dbg-grid > .dbg-sk { padding: 16px !important; } }
+
+/* EMDR intro on phones (2026-11-18): summary bullets, then the full text folded behind "Read more". */
+.hw .em-glance { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.hw .em-glance li { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--hw-stone); font-weight: 600; color: var(--hw-navy); font-size: 16px; line-height: 1.45; }
+.hw .em-glance svg { flex: none; margin-top: 2px; color: var(--hw-blue); }
+.hw .em-more { margin-top: 16px; display: grid; gap: 14px; }
+.hw .em-toggle { display: none; }
+/* EMDR folds (user 2026-11-18: "do the same here"): first paragraph shows on every screen, the rest opens on "Read more". */
+.hw .em-more > p:not(:first-child) { display: none; }
+.hw .em-more.is-open > p { display: block; }
+.hw .em-toggle { display: inline-flex; align-items: center; margin-top: 12px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--hw-navy); background: transparent; color: var(--hw-navy); font-weight: 700; font-size: 15px; cursor: pointer; }
+.hw .em-toggle:hover { background: var(--hw-navy); color: #fff; }
+
+/* EMDR "Who it may help" graphic + research rings on phones (2026-11-18). */
+.hw .ew { display: grid; grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr); gap: 16px; }
+.hw .ew-core { position: relative; overflow: hidden; padding: 28px; border-radius: 24px; background: linear-gradient(160deg, #0b2f55, #12406f); color: #fff; }
+.hw .ew-core::after { content: ""; position: absolute; right: -60px; bottom: -60px; width: 220px; height: 220px; border-radius: 50%; border: 22px solid rgba(156,195,234,.12); box-shadow: 0 0 0 30px rgba(156,195,234,.06); }
+.hw .ew-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: #e0b56a; color: #0b2f55; }
+.hw .ew-k { margin: 14px 0 4px; font-family: var(--hw-head); font-weight: 700; font-size: 14px; color: #9cc3ea; }
+.hw .ew-big { display: inline-block; font-family: var(--hw-head); font-weight: 800; font-size: clamp(26px, 3vw, 34px); color: #fff; text-decoration: none; }
+.hw .ew-big:hover { text-decoration: underline; }
+.hw .ew-sub { margin: 8px 0 0; max-width: 34ch; font-size: 15.5px; line-height: 1.5; color: #dce6f1; position: relative; z-index: 1; }
+.hw .ew-also { padding: 24px; border-radius: 24px; background: #fff; border: 1px solid var(--hw-line); display: grid; gap: 10px; align-content: start; }
+.hw .ew-also .ew-k { margin: 0 0 4px; color: var(--hw-slate); }
+.hw .ew-chip { display: flex; align-items: center; gap: 12px; padding: 14px 16px; border-radius: 14px; background: var(--hw-stone); color: var(--hw-navy); font-weight: 700; font-size: 17px; text-decoration: none; }
+.hw .ew-chip svg { color: var(--hw-blue); }
+.hw .ew-chip:hover { background: var(--hw-mist); }
+@media (max-width: 760px) { .hw .ew { grid-template-columns: minmax(0, 1fr); } .hw .ew-core { padding: 22px; } }
+
+.hw .em-steps { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 10px; }
+.hw .em-steps li { display: flex; gap: 12px; align-items: center; padding: 12px 14px; border-radius: 14px; background: #fff; border: 1px solid var(--hw-line); font-weight: 600; color: var(--hw-navy); font-size: 16px; line-height: 1.4; }
+.hw .em-steps span { flex: none; width: 30px; height: 30px; border-radius: 50%; display: grid; place-items: center; background: #e0b56a; color: #0b2f55; font-weight: 800; font-size: 14px; }
+@media (max-width: 760px) { .is-stone .em-more::after { background: linear-gradient(rgba(243,241,236,0), var(--hw-stone)); } }
+
+/* ADHD testing: quiz section + "What you walk away with" graphic (2026-11-18). */
+.hw .ad-quiz { display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(28px, 4vw, 56px); align-items: start; }
+.hw .ad-qtabs { display: grid; gap: 10px; margin-top: 22px; }
+.hw .ad-qtab { display: flex; gap: 12px; align-items: center; padding: 14px 16px; border-radius: 16px; border: 1.5px solid var(--hw-line); background: #fff; color: var(--hw-navy); text-align: left; font: inherit; cursor: pointer; }
+.hw .ad-qtab b { display: block; font-family: var(--hw-head); font-size: 16px; } .hw .ad-qtab small { display: block; font-size: 13px; color: var(--hw-slate); }
+.hw .ad-qtab.is-on { background: var(--hw-navy); border-color: var(--hw-navy); color: #fff; } .hw .ad-qtab.is-on small { color: #c9d6e4; }
+.hw .ad-howto { margin-top: 20px; border-top: 1px solid var(--hw-line); padding-top: 14px; }
+.hw .ad-howto summary { cursor: pointer; font-weight: 700; color: var(--hw-blue); }
+.hw .ad-howto .ad-paths { margin-top: 14px; grid-template-columns: minmax(0, 1fr); }
+.hw .ad-qp[hidden] { display: none; }
+.hw .ad-walk { display: grid; grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+.hw .ad-doc { margin: 0; padding: 22px; border-radius: 28px; background: linear-gradient(160deg, #e7eef5, #dbe8f6); }
+.hw .ad-doc svg { display: block; width: 100%; height: auto; filter: drop-shadow(0 18px 30px rgba(0,29,55,.15)); }
+.hw .ad-walk .ad-get { margin-top: 18px; }
+@media (max-width: 999px) { .hw .ad-quiz, .hw .ad-walk { grid-template-columns: minmax(0, 1fr); } .hw .ad-doc { max-width: 360px; } }
+
+/* DBT section redo (2026-11-18): skill list, inline SPACE note, light wheel graphic, cleaner approach cards. */
+.hw .db-list { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px 16px; }
+.hw .db-list li { display: flex; align-items: center; gap: 10px; font-weight: 700; color: var(--hw-navy); font-size: 16px; }
+.hw .db-list svg { color: var(--hw-blue); flex: none; }
+.hw .db-space { display: flex; align-items: center; gap: 10px; margin-top: 18px; padding-top: 16px; border-top: 1px solid var(--hw-line); font-size: 16px; color: var(--hw-body); }
+.hw .db-space svg { color: #b6863c; flex: none; }
+.hw .db-wheel { margin: 0; padding: clamp(20px, 3vw, 32px); border-radius: 28px; background: var(--hw-mist, #eef4fa); text-align: center; }
+.hw .db-wheel svg { width: min(100%, 360px); height: auto; display: block; margin: 0 auto; }
+.hw .db-wheel figcaption { margin-top: 12px; font-size: 14.5px; color: var(--hw-body); }
+.hw .tt-cards { list-style: none; margin: 40px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+.hw .tt-cards li { display: flex; flex-direction: column; gap: 14px; padding: 0 0 22px; border-radius: 22px; background: #fff; border: 1px solid var(--hw-line); overflow: hidden; box-shadow: 0 12px 30px rgba(0,29,55,.05); }
+.hw .tt-top { display: flex; gap: 14px; align-items: center; padding: 20px 22px; background: color-mix(in srgb, var(--c) 12%, #fff); border-bottom: 3px solid var(--c); }
+.hw .tt-ico { flex: none; width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; background: var(--c); color: #fff; }
+.hw .tt-top h3 { margin: 0; font-size: 18px; line-height: 1.25; }
+.hw .tt-short { margin: 2px 0 0; font-size: 14px; font-weight: 600; color: var(--c); }
+.hw .tt-d { margin: 0; padding: 0 22px; font-size: 15.5px; line-height: 1.6; color: var(--hw-body); }
+@media (max-width: 999px) { .hw .tt-cards { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 460px) { .hw .db-list { grid-template-columns: minmax(0, 1fr); } }
+
+.hw .db-list li span { flex: none; width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-size: 13px; font-weight: 800; }
+
+/* Experiential & mind-body therapies as white icon cards (2026-11-18). */
+.hw .mb-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+.hw .mb-grid li { position: relative; display: flex; flex-direction: column; gap: 10px; padding: 24px 22px 22px; border-radius: 20px; background: #fff; border: 1px solid var(--hw-line); box-shadow: 0 10px 26px rgba(0,29,55,.05); }
+.hw .mb-grid li::before { content: ""; position: absolute; left: 22px; right: 22px; top: 0; height: 4px; border-radius: 0 0 4px 4px; background: var(--c); }
+.hw .mb-ico { width: 44px; height: 44px; border-radius: 13px; display: grid; place-items: center; background: var(--c); color: #fff; }
+.hw .mb-grid h3 { margin: 0; font-size: 18px; color: var(--hw-navy); }
+.hw .mb-grid p { margin: 0; font-size: 15px; line-height: 1.55; color: var(--hw-body); }
+@media (max-width: 999px) { .hw .mb-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 600px) {
+  .hw .mb-grid { grid-template-columns: minmax(0, 1fr); gap: 10px; }
+  .hw .mb-grid li { display: grid; grid-template-columns: 40px minmax(0, 1fr); gap: 4px 14px; padding: 16px; }
+  .hw .mb-grid li::before { display: none; }
+  .hw .mb-ico { width: 40px; height: 40px; grid-row: span 2; }
+  .hw .mb-grid h3 { font-size: 16.5px; }
+  .hw .mb-grid p { font-size: 14.5px; }
+}
+
+/* DBT page four skills: wheel + numbered rows (2026-11-18). */
+.hw .dk { display: grid; grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
+.hw .dk-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hw .dk-list li { display: flex; gap: 16px; align-items: flex-start; padding: 18px 20px; border-radius: 18px; background: #fff; border: 1px solid var(--hw-line); border-left: 5px solid var(--c); }
+.hw .dk-n { flex: none; width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; background: var(--c); color: #fff; font-weight: 800; }
+.hw .dk-list h3 { margin: 0; display: flex; align-items: center; gap: 8px; font-size: 18px; color: var(--hw-navy); }
+.hw .dk-list h3 svg { color: var(--c); }
+.hw .dk-list p { margin: 4px 0 0; font-size: 15.5px; line-height: 1.55; color: var(--hw-body); }
+@media (max-width: 899px) { .hw .dk { grid-template-columns: minmax(0, 1fr); } .hw .dk .db-wheel { max-width: 360px; margin: 0 auto; } }

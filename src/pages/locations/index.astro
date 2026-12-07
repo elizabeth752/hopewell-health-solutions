@@ -1,49 +1,95 @@
 ---
-import ConsentMap from "../../components/ConsentMap.astro";
+import HeroCreds from "../../components/hw/HeroCreds.astro";
+import Team from "../../components/hw/Team.astro";
 import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
-import LeadForm from "../../components/LeadForm.astro";
-import MediaStrip from "../../components/MediaStrip.astro";
-import ServicesGrid from "../../components/ServicesGrid.astro";
-import { locations } from "../../data/locations.js";
+import "../../styles/pages/about.css";
+import "../../styles/pages/hubs.css";
+import ServiceHero from "../../components/hw/ServiceHero.astro";
+import Creds from "../../components/hw/Creds.astro";
+import Reviews from "../../components/hw/Reviews.astro";
+import Insurance from "../../components/hw/Insurance.astro";
+import PhotoSlider from "../../components/hw/PhotoSlider.astro";
+import PhoneVideo from "../../components/hw/PhoneVideo.astro";
+import VideoDialog from "../../components/hw/VideoDialog.astro";
+import Faq from "../../components/hw/Faq.astro";
+import ClosingCta from "../../components/hw/ClosingCta.astro";
+import { locations, OFFERS, OFFER_ORDER } from "../../data/locations.js";
+import OfficeFinder from "../../components/hw/OfficeFinder.astro";
+import VideoCarousel from "../../components/hw/VideoCarousel.astro";
+import { STORIES, VIDEOS, videoSchema } from "../../data/videos.js";
 
 const canonical = "https://www.hopewellhealthsolutions.com/locations/";
+const tour = VIDEOS.find((v) => v.yt === "I8nk1SYhFig"); // homepage welcome video + branded Westbrook poster (user 2026-11-19)
+const L = "/Assets/locations/";
+const heroHouses = [
+  { src: L + "glastonbury/exterior.webp", alt: "The Hopewell house at 33 Pratt Street, Glastonbury", cap: "Glastonbury · Pratt St", href: "/location/glastonbury-ct/", w: 1254, h: 1254 },
+  { src: L + "downtown-glastonbury/building.webp", alt: "The Medical Arts Center at 300 Hebron Avenue, Glastonbury", cap: "Downtown Glastonbury · 300 Hebron Ave", href: "/location/glastonbury-ct-2/", w: 1100, h: 886 },
+  { src: "/Assets/hhs-2026/south-glastonbury-office.webp", alt: "The South Glastonbury office at 1420 Main Street", cap: "South Glastonbury · 1420 Main St", href: "/location/glastonbury-ct-3/" },
+  { src: "/Assets/hhs-2026/west-hartford-office.webp", alt: "The West Hartford office on Farmington Avenue", cap: "West Hartford", href: "/location/west-hartford-ct/" },
+  { src: L + "east-hampton/exterior.webp", alt: "The East Hampton office at 151 East High Street", cap: "East Hampton", href: "/location/east-hampton-ct/", w: 1448, h: 1086 },
+  { src: L + "westbrook/exterior.webp", alt: "The Westbrook office at 70 Essex Road", cap: "Westbrook · the shoreline", href: "/location/westbrook-ct/", w: 1536, h: 866 },
+];
+const officeGallery = [
+  ...heroHouses.map(({ src, alt, cap, w, h }) => ({ src, alt, cap, w, h })),
+  { src: L + "glastonbury/therapy-space.webp", alt: "A living-room-style therapy space at 33 Pratt St, Glastonbury", cap: "Glastonbury · therapy room" },
+  { src: L + "downtown-glastonbury/entrance.webp", alt: "The entrance hall at 300 Hebron Ave, Glastonbury", cap: "Downtown Glastonbury · entrance" },
+  { src: L + "1420-main/1420-2.webp", alt: "Inside the South Glastonbury office at 1420 Main St", cap: "South Glastonbury" },
+  { src: L + "west-hartford/therapy-office.webp", alt: "A therapy office at the West Hartford office", cap: "West Hartford · therapy office" },
+  { src: "/Assets/hhs-2026/east-hampton-counseling-room.webp", alt: "A counseling room at the East Hampton office", cap: "East Hampton · counseling room", w: 1200, h: 1200 },
+  { src: L + "westbrook/waiting-room.webp", alt: "The waiting room at the Westbrook office", cap: "Westbrook · waiting room" },
+];
+// Region cards: real photos of each region (user 2026-11-18, Wikimedia Commons, credited), drawn scenes as fallback (no photos repeated from the hero), towns served, office links.
+const regions = [
+  { photo: "/Assets/regions/greater-hartford.webp", photoAlt: "Downtown Hartford, Connecticut", credit: "Photo: Wobbanight, CC0, via Wikimedia Commons", t: "Greater Hartford", c: "#2f76c4", d: "Close to Hartford, Manchester, Wethersfield, Rocky Hill, South Windsor and Newington.",
+    offices: [["Glastonbury · 33 Pratt St", "/location/glastonbury-ct/"], ["Downtown Glastonbury · 300 Hebron Ave", "/location/glastonbury-ct-2/"], ["South Glastonbury · 1420 Main St", "/location/glastonbury-ct-3/"], ["West Hartford · 1216 Farmington Ave", "/location/west-hartford-ct/"]],
+    art: '<svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#dbe8f6"/><circle cx="262" cy="34" r="16" fill="#f4e6d0"/><path d="M0 104h320v26H0z" fill="#9cc3ea"/><g fill="#265489"><rect x="40" y="58" width="26" height="46"/><rect x="70" y="40" width="22" height="64"/><rect x="96" y="66" width="30" height="38"/><rect x="130" y="28" width="20" height="76"/><path d="M130 28l10-14 10 14z"/><rect x="154" y="52" width="28" height="52"/><rect x="186" y="70" width="34" height="34"/></g><g fill="#dbe8f6"><rect x="75" y="48" width="4" height="6"/><rect x="83" y="48" width="4" height="6"/><rect x="75" y="62" width="4" height="6"/><rect x="83" y="62" width="4" height="6"/><rect x="135" y="40" width="4" height="6"/><rect x="141" y="40" width="4" height="6"/><rect x="135" y="56" width="4" height="6"/><rect x="141" y="56" width="4" height="6"/></g><path d="M224 104v-26l18-14 18 14v26z" fill="#fff"/><rect x="236" y="88" width="10" height="16" fill="#b6863c"/><path d="M220 80l22-18 22 18" fill="none" stroke="#0b2f55" stroke-width="4" stroke-linejoin="round"/></svg>' },
+  { photo: "/Assets/regions/river-valley-middletown.webp", photoAlt: "Middletown on the Connecticut River", credit: "Photo: Bflood, CC BY 3.0, via Wikimedia Commons", t: "The Connecticut River Valley", c: "#5c7c6b", d: "Serving Middletown, Portland, Colchester, Marlborough and the rest of Middlesex County.",
+    offices: [["East Hampton · 151 E. High St", "/location/east-hampton-ct/"]],
+    art: '<svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#e4eee6"/><circle cx="60" cy="32" r="14" fill="#f4e6d0"/><path d="M0 84c40-34 80-40 120-22s70 10 110-14 70-14 90-6v88H0z" fill="#8fb19a"/><path d="M0 100c50-20 100-22 150-8s110 6 170-14v52H0z" fill="#5c7c6b"/><path d="M150 130c10-18 40-26 70-30s60-10 100-22" fill="none" stroke="#9cc3ea" stroke-width="12" stroke-linecap="round"/><g fill="#3f5c4b"><path d="M40 96l8-20 8 20z"/><path d="M58 98l7-16 7 16z"/><path d="M250 74l8-20 8 20z"/><path d="M268 72l7-16 7 16z"/></g><path d="M118 96v-18l14-10 14 10v18z" fill="#fff"/><rect x="128" y="84" width="8" height="12" fill="#b6863c"/></svg>' },
+  { photo: "/Assets/regions/shoreline-saybrook-light.webp", photoAlt: "Saybrook Breakwater Lighthouse in Old Saybrook", credit: "Photo: Juliejules, CC BY 3.0, via Wikimedia Commons", t: "The shoreline", c: "#b6863c", d: "Serving Old Saybrook, Clinton, Madison, Guilford, Branford, Essex and Niantic.",
+    offices: [["Westbrook · 70 Essex Rd", "/location/westbrook-ct/"]],
+    art: '<svg viewBox="0 0 320 130" aria-hidden="true"><rect width="320" height="130" fill="#f6ecdc"/><circle cx="240" cy="44" r="18" fill="#e0b56a"/><path d="M0 92h320v38H0z" fill="#2f76c4"/><path d="M0 98c20-6 40 6 60 0s40-6 60 0 40 6 60 0 40-6 60 0 40 6 80 0" fill="none" stroke="#9cc3ea" stroke-width="3"/><path d="M0 112c20-6 40 6 60 0s40-6 60 0 40 6 60 0 40-6 60 0 40 6 80 0" fill="none" stroke="#9cc3ea" stroke-width="3"/><path d="M0 92c30-10 60-12 90-4v4H0z" fill="#e8d3ad"/><g transform="translate(60 30)"><path d="M6 62l4-48h12l4 48z" fill="#fff"/><path d="M8 40h16M7 52h18" stroke="#c0392b" stroke-width="5"/><rect x="9" y="6" width="14" height="10" fill="#0b2f55"/><path d="M6 6l10-8 10 8z" fill="#c0392b"/></g><path d="M170 86l20-24v24z" fill="#fff"/><path d="M164 88h34l-6 6h-22z" fill="#0b2f55"/></svg>' },
+];
+const teleWhy = [
+  ["users", "The same clinicians who see clients in our offices"],
+  ["shield", "Secure, private video on your phone, tablet or computer"],
+  ["refresh", "Switch between in-person and video visits any time"],
+  ["calendar", "Daytime and evening appointments"],
+];
+const teleSteps = [
+  ["Call or send a form", "We check your insurance for free and match you with a clinician."],
+  ["Get your link", "You receive a secure video link before your appointment."],
+  ["Meet from home", "Join from a quiet, private space anywhere in Connecticut."],
+];
 const allAreas = Array.from(new Set(locations.flatMap((l) => l.areas))).sort();
-const googleG = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>';
 const heroUsps = [
-  { icon: "pin", t: "Six Connecticut offices — Hartford County & the shoreline" },
+  { icon: "pin", t: "Six Connecticut offices, Hartford County & the shoreline" },
   { icon: "compass", t: "In person locally or by secure telehealth statewide" },
   { icon: "calendar", t: "Daytime & evening appointments" },
-  { icon: "shield", t: "Joint Commission accredited · 4.8★ · most major PPOs" },
+  { icon: "shield", t: "Joint Commission accredited · 4.8★ · all major insurance" },
 ];
 const why = [
-  { icon: "users", t: "One team, every office", d: "The same psychiatrists, nurse practitioners, psychologists, and therapists support you across all six locations — your care travels with you." },
-  { icon: "refresh", t: "A full continuum of care", d: "Therapy, medication management, IOP, PHP, TMS, and testing — step up or down without leaving the practice." },
+  { icon: "users", t: "One team, every office", d: "The same psychiatric nurse practitioners, physician assistants, psychologists, and therapists support you across all six locations, your care travels with you." },
+  { icon: "refresh", t: "A full continuum of care", d: "Therapy, medication management, IOP, PHP, TMS, and testing, step up or down without leaving the practice." },
   { icon: "compass", t: "In person or virtual", d: "Choose the office closest to home, or meet by secure video anywhere in Connecticut." },
   { icon: "heart", t: "Compassionate, judgment-free", d: "A warm, welcoming environment for individuals and families of every background and identity." },
 ];
-const insurers = [
-  ["Aetna","/Assets/Insurance/AETNA.webp"],["Anthem","/Assets/Insurance/Anthem.webp"],
-  ["Blue Cross Blue Shield","/Assets/Insurance/BCBS.webp"],["Cigna","/Assets/Insurance/CIGNA.webp"],
-  ["Magellan","/Assets/Insurance/Magellan%20Health.webp"],["Optum","/Assets/Insurance/Optum.webp"],
-  ["TRICARE","/Assets/Insurance/TRICARE.webp"],["UMR","/Assets/Insurance/URM.webp"],
-  ["UnitedHealthcare","/Assets/Insurance/UnitedHealthcare.webp"],["VA Community Care","/Assets/Insurance/VA%20Community%20Care.webp"],
-  ["ConnectiCare","/Assets/ConnnectiCare.webp"],["Harvard Pilgrim","/Assets/Harvard%20Pilgrim.webp"],
-];
-const reviews = [
-  { n: "Emily Ross", t: "8 months ago", q: "This is the best therapy place I have ever been to. All the clinicians are amazing and actually care about you. Now I’m doing individual therapy and med management — I highly recommend this place." },
-  { n: "Jake Sted", t: "2 months ago", q: "The therapists genuinely took the time to understand each person’s needs. It helped me develop real tools I use every day. Hopewell made a huge difference in my life." },
-  { n: "Joana Yoo", t: "10 months ago", q: "Christopher P. was extremely accommodating and took the time to meet with us without making us feel rushed. His calm and respectful demeanor made it easy to open up, and we felt heard and understood. Highly recommended." },
-];
 const faqs = [
+  ["Where are your offices?", "Six offices: Pratt St and Downtown (Hebron Ave) in Glastonbury, South Glastonbury (Main St), West Hartford, East Hampton and Westbrook."],
+  ["Which office has the program I need?", "Intensive programs meet in Downtown Glastonbury, South Glastonbury and Westbrook. Use the program filter above to see exactly where."],
+  ["Do all offices offer therapy and medication management?", "Yes, all six do."],
+  ["Which office is closest to the shoreline?", "Westbrook, which serves Niantic, Branford, Madison, Guilford and nearby towns."],
+  ["Where is the teen and tween program?", "South Glastonbury, 1420 Main St."],
   ["How many locations does Hopewell Health Solutions have?", "We have six offices across Connecticut: three in Glastonbury (Pratt Street, Downtown / Hebron Avenue, and South Glastonbury / Main Street), plus West Hartford, East Hampton, and Westbrook. We also offer secure telehealth statewide."],
-  ["Do you offer telehealth, or do I have to come in person?", "Both. You can be seen in person at any of our offices or by secure video telehealth anywhere in Connecticut. Many clients combine the two — in-person visits when it helps, virtual sessions when life is busy."],
+  ["Do you offer telehealth, or do I have to come in person?", "Both. You can be seen in person at any of our offices or by secure video telehealth anywhere in Connecticut. Many clients combine the two, in-person visits when it helps, virtual sessions when life is busy."],
   ["Can I see the same provider at more than one office?", "Our clinical team works as one practice across all locations. We’ll match you to the provider who best fits your needs and help you find the most convenient office or a telehealth option."],
-  ["Which services are available at each location?", "Outpatient therapy and medication management are available across our offices, and our intensive programs (IOP/PHP) and specialized treatments (TMS and testing) are offered at select locations. Call us and we’ll direct you to the right office for the care you need."],
+  ["Which services are available at each location?", "Every office offers 1:1 therapy and medication management. Downtown Glastonbury (300 Hebron Avenue) also offers PHP, adult IOP, the Women’s Wellness IOP (morning and evening) and addiction treatment. South Glastonbury (1420 Main Street) offers the Tween & Teen IOP. Westbrook offers an adult evening IOP that includes addiction treatment, and the Women’s Wellness IOP (mornings). TMS and testing are available across the practice, call us and we’ll direct you to the right office for the care you need."],
   ["What are your hours?", "All of our offices are open Monday to Thursday, 9:00 AM to 8:00 PM, and Friday, 9:00 AM to 5:00 PM. We are closed on weekends. Call (860) 735-1448 to book at the office nearest you."],
-  ["Do you take my insurance?", "We’re in-network with most major PPO plans (we don’t accept Medicaid / HUSKY). We’ll verify your benefits for free before your first visit."],
+  ["Do you take my insurance?", "We accept all major insurance providers, and we’ll check your benefits for free before your first visit. We don’t accept Medicare or Medicaid (HUSKY)."],
+  ["What if I’m in crisis?", "Call or text 988, call 911, or go to the nearest emergency room."],
 ];
 const schema = {
   "@context": "https://schema.org",
@@ -52,214 +98,307 @@ const schema = {
   url: canonical,
   location: locations.map((l) => ({
     "@type": "MedicalClinic",
-    name: `Hopewell Health Solutions — ${l.name}`,
+    name: `Hopewell Health Solutions, ${l.name}`,
     url: `https://www.hopewellhealthsolutions.com/location/${l.slug}`,
     ...(l.phone ? { telephone: l.phone } : {}),
     address: { "@type": "PostalAddress", streetAddress: l.street, addressLocality: l.city, addressRegion: "CT", postalCode: l.zip, addressCountry: "US" },
     geo: { "@type": "GeoCoordinates", latitude: l.lat, longitude: l.lng },
   })),
 };
+const P = "/Assets/hhs-2026/";
+const officePhoto = {
+  "glastonbury-ct": "/Assets/locations/glastonbury/exterior.webp",
+  "glastonbury-ct-2": P + "downtown-glastonbury-sign.webp",
+  "glastonbury-ct-3": P + "south-glastonbury-office.webp",
+  "west-hartford-ct": P + "west-hartford-office.webp",
+  "east-hampton-ct": "/Assets/locations/east-hampton/exterior.webp",
+  "westbrook-ct": "/Assets/locations/westbrook/exterior.webp",
+};
+// Office guide by need (client-confirmed services, Google Doc 2026-11-16) — Corner Canyon hub pattern, more SEO copy.
+const guide = [
+  { icon: "link", t: "Addiction treatment", bar: "#b6863c", d: `The <a class="inl" href="/programs/addiction-iop/">Addiction and Substance Use IOP</a> and MAT are offered at <a class="inl" href="/location/glastonbury-ct-2/">Downtown Glastonbury (300 Hebron Ave)</a> and <a class="inl" href="/location/westbrook-ct/">Westbrook (70 Essex Rd)</a>.` },
+  { icon: "sun", t: "Full-day care (PHP)", bar: "#0b2f55", d: `Our <a class="inl" href="/programs/partial-hospitalization-program/">partial hospitalization program</a> meets about six hours a day, Monday through Friday, at 300 Hebron Ave in Glastonbury.` },
+  { icon: "users", t: "Tweens & teens", bar: "#5c7c6b", d: `The <a class="inl" href="/programs/teen-iop/">Teen &amp; Tween IOP</a> meets after school at our <a class="inl" href="/location/glastonbury-ct-3/">South Glastonbury office (1420 Main St)</a>.` },
+  { icon: "heart", t: "Women’s programs", bar: "#b6863c", d: `The <a class="inl" href="/programs/womens-wellness-iop/">Women’s Wellness IOP</a> runs morning and evening groups at 300 Hebron Ave and in Westbrook.` },
+  { icon: "compass", t: "The shoreline", bar: "#2f76c4", d: `Our <a class="inl" href="/location/westbrook-ct/">Westbrook office</a> serves Old Saybrook, Clinton, Madison, Guilford, Branford and nearby shoreline towns with adult IOP (including an evening group), Women’s Wellness IOP, therapy and medication management. Evening IOP is also offered at 300 Hebron Ave in Glastonbury.` },
+  { icon: "pin", t: "Greater Hartford & Middlesex", bar: "#265489", d: `Weekly therapy and medication management close to home at <a class="inl" href="/location/west-hartford-ct/">West Hartford</a>, <a class="inl" href="/location/east-hampton-ct/">East Hampton</a> and our <a class="inl" href="/location/glastonbury-ct/">Pratt Street office in Glastonbury</a>.` },
+];
+const visit = [
+  ["phone", "Before you come", "We confirm your appointment, check your insurance for free and tell you which office and suite to come to."],
+  ["pin", "Arriving", "We’ll tell you where to park when we confirm your appointment. Arrive a few minutes early for your first visit."],
+  ["clipboard", "Checking in", "Our front desk team welcomes you and walks you through any paperwork."],
+  ["users", "Your first session", "Your clinician meets you, shows you the room or group space, and talks through what comes next."],
+];
+const bars = ["#2f76c4", "#b6863c", "#5c7c6b", "#265489", "#2f76c4", "#b6863c"];
+const allServices = [
+  { t: "Intensive Outpatient Program", href: "/programs/intensive-outpatient-program/", icon: "users" },
+  { t: "Medication Management", href: "/programs/medication-management/", icon: "pill" },
+  { t: "Counseling", href: "/programs/counseling/", icon: "heart" },
+  { t: "HHS Therapeutic Treatments", href: "/treatment-methods/therapeutic-treatments/", icon: "refresh" },
+  { t: "Neuropsychological Testing", href: "/treatment-methods/neuropsychological-testing/", icon: "clipboard" },
+  { t: "Addiction Treatment (S.U.D.)", href: "/what-we-treat/substance-use-disorder/", icon: "swap", addiction: true },
+  { t: "ADHD Testing", href: "/treatment-methods/adhd-testing/", icon: "bolt" },
+  { t: "TMS", href: "/treatment-methods/tms/", icon: "brain" },
+  { t: "Alcohol Addiction Treatment", href: "/what-we-treat/alcohol/", icon: "shield", addiction: true },
+  { t: "Drug Addiction Treatment", href: "/what-we-treat/drug/", icon: "compass", addiction: true },
+  { t: "Prescription Drug Addiction Treatment", href: "/what-we-treat/prescription-drugs/", icon: "alert", addiction: true },
+];
+// FAQ answers with inline links (FAQPage schema strips the tags).
+const faqsHtml = faqs.map(([q, a]) => [q, a
+  .replace("(860) 735-1448", '<a class="inl" href="tel:8607351448">(860) 735-1448</a>')
+  .replace("intensive programs (IOP/PHP)", 'intensive programs (<a class="inl" href="/programs/intensive-outpatient-program/">IOP</a>/<a class="inl" href="/programs/partial-hospitalization-program/">PHP</a>)')
+  .replace("verify your benefits for free", 'verify your benefits for free (see <a class="inl" href="/rates-and-insurance-coverage/">rates &amp; insurance</a>)')
+  .replace("Westbrook, which serves", '<a class="inl" href="/location/westbrook-ct/">Westbrook</a>, which serves')
+  .replace("Our clinical team works as one practice", 'Our <a class="inl" href="/about-us/team/">clinical team</a> works as one practice')
+  .replace("offers the Tween & Teen IOP", 'offers the <a class="inl" href="/programs/teen-iop/">Tween &amp; Teen IOP</a>')
+  .replace("(morning and evening) and addiction treatment", '(morning and evening) and <a class="inl" href="/programs/addiction-iop/">addiction treatment</a>')]);
+
 ---
 
-<Base title="Our Connecticut Locations | Hopewell Health Solutions" description="Hopewell Health Solutions has six mental health & psychiatry offices across Connecticut — three in Glastonbury, plus West Hartford, East Hampton & Westbrook — with telehealth statewide. Most PPOs accepted." canonical={canonical}>
+<Base title="Mental Health Clinics in Connecticut | 6 Hopewell Offices" description="Six Hopewell offices in Glastonbury, South Glastonbury, West Hartford, East Hampton and Westbrook, CT. See which programs each offers. Check coverage." canonical={canonical} image={P + "downtown-glastonbury-sign.webp"}>
   <Header />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
-
-  <!-- HERO -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-6xl px-5 pt-8 pb-16">
-      <nav class="text-xs text-muted mb-6"><a href="/" class="hover:text-azul">Home</a> / <span class="text-ink">Locations</span></nav>
-      <div class="grid lg:grid-cols-[1fr_390px] gap-12 items-start">
+  <script type="application/ld+json" set:html={JSON.stringify({ "@context": "https://schema.org", "@type": "ItemList", name: "Hopewell Health Solutions locations", itemListElement: locations.map((l, i) => ({ "@type": "ListItem", position: i + 1, name: `Hopewell Health Solutions ${l.name}`, url: `https://www.hopewellhealthsolutions.com/location/${l.slug}/` })) })} />
+  <main id="main" tabindex="-1" class="hw">
+    <!-- Hero: the office buildings rotate as the banner background (user 2026-11-17), then a self-moving whole-photo gallery under it -->
+    <section class="wq-hero lh-hero">
+      <div class="hero-media" aria-hidden="true">
+        {heroHouses.map((h, i) => <img class:list={["hero-slide", i === 0 && "is-active"]} src={h.src} alt="" width={h.w ?? 1200} height={h.h ?? 900} style={`object-position:${h.pos ?? "center"}`} fetchpriority={i === 0 ? "high" : "low"} loading={i === 0 ? "eager" : "lazy"} decoding="async" />)}
+      </div>
+      <div class="hero-scrim" aria-hidden="true"></div>
+      <div class="container wq-hero-grid">
         <div>
-          <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Care across Connecticut · In person &amp; telehealth</p>
-          <h1 class="mt-4 font-display text-4xl sm:text-5xl text-ink leading-[1.08]">Our Connecticut Locations</h1>
-          <p class="mt-3 font-display text-xl text-azul italic">Six offices, one trusted team — and telehealth wherever you are.</p>
-          <div class="mt-5 h-px w-16 bg-gold"></div>
-          <div class="mt-5 flex items-center gap-2.5 text-sm">
-            <span class="text-star text-base leading-none">★★★★★</span>
-            <span class="font-semibold text-ink">4.8</span>
-            <span class="text-muted">· 368 Google reviews</span>
-          </div>
-          <ul class="mt-6 space-y-3">
-            {heroUsps.map((u) => (
-              <li class="flex gap-3 text-ink"><span class="grid h-7 w-7 shrink-0 place-items-center rounded-lg bg-azul-light text-azul"><Icon name={u.icon} class="h-4 w-4" /></span><span class="leading-snug pt-0.5">{u.t}</span></li>
-            ))}
+          <nav class="wq-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Locations</span></nav>
+          <h1>Mental Health Clinics in Connecticut: Our Offices</h1>
+          <p class="lede">Six offices, one trusted team, and telehealth wherever you are.</p>
+          <ul class="wq-facts">
+            {heroUsps.slice(0, 3).map((u) => <li><Icon name={u.icon} class="h-[18px] w-[18px]" />{u.t}</li>)}
           </ul>
-          <div class="mt-8">
-            <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2.5 rounded-lg border border-azul px-8 h-[45px] text-lg font-semibold text-azul hover:bg-azul-light transition"><Icon name="phone" class="h-5 w-5" />(860) 735-1448</a>
-          </div>
+          <div class="wq-ctas"><a href="tel:8607351448" class="btn btn-blue only-d"><Icon name="phone" />Call (860) 735-1448</a><a href="#by-location" class="btn wq-ghost">Find a program near you</a></div>
+          <HeroCreds />
         </div>
-        <div id="verify" class="lg:sticky lg:top-28 scroll-mt-28"><LeadForm heading="Find your nearest office" sub="Free, confidential. We’ll help you choose a location or a telehealth visit." /></div>
+        <p class="lh-hero-now" aria-live="off"><Icon name="pin" class="h-4 w-4" /><span>{heroHouses[0].cap}</span></p>
       </div>
-    </div>
-  </section>
+    </section>
+    <Creds />
+    <!-- Office gallery under the accreditations (user 2026-11-17): self-moving, whole photos -->
+    <section class="section is-white lh-gal" aria-label="Photos of our offices">
+      <PhotoSlider mode="marquee" photos={officeGallery} label="Photos of Hopewell's six Connecticut offices" />
+    </section>
 
-  <MediaStrip bg="white" heading="Our clinicians, featured across Connecticut" />
+    <OfficeFinder tone="stone" />
 
-  <!-- OVERVIEW -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-3xl px-5 py-16">
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Mental health &amp; psychiatry, close to home</p>
-      <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Connecticut’s premier therapy &amp; psychiatry practice</h2>
-      <div class="mt-4 h-px w-16 bg-azul/40"></div>
-      <div class="mt-6 space-y-4 text-ink leading-relaxed text-[17px]">
-        <p>Hopewell Health Solutions has grown into one of Connecticut’s most accessible outpatient mental health and psychiatry practices, with <strong>six offices</strong> spanning Hartford County and the shoreline — three in Glastonbury, plus West Hartford, East Hampton, and Westbrook. Wherever you are in the state, compassionate, evidence-based care is close to home — and when getting to an office isn’t practical, secure telehealth brings the same trusted team to you.</p>
-        <p>Since 2013, we’ve built our reputation on a simple idea: change is a practice, not a concept. Our clinicians fuse psychology, psychiatry, and whole-person wellness into care that’s active, collaborative, and tailored to each person. Across every location you’ll find the same standard of care — a Joint Commission–accredited practice with a 4.8-star reputation and a team of psychiatrists, board-certified nurse practitioners, psychologists, and licensed therapists who genuinely listen.</p>
-        <p>Each office offers the support most people need most often — <a href="/programs/counseling/" class="text-azul font-semibold">individual, couples, and family therapy</a> and <a href="/programs/medication-management/" class="text-azul font-semibold">medication management</a>. Across the practice we also provide our <a href="/programs/intensive-outpatient-program/" class="text-azul font-semibold">Intensive Outpatient Program (IOP)</a> and <a href="/programs/partial-hospitalization-program/" class="text-azul font-semibold">Partial Hospitalization Program (PHP)</a>, plus specialized treatments such as <a href="/treatment-methods/tms/" class="text-azul font-semibold">TMS</a> and <a href="/treatment-methods/neuropsychological-testing/" class="text-azul font-semibold">neuropsychological and ADHD testing</a>. Because all of it lives under one roof, you can step up or down between levels of care — or add a service — without ever having to start over with a new practice.</p>
-        <p>We treat the full range of mental health and behavioral concerns: depression, anxiety, trauma and PTSD, ADHD, OCD, and bipolar disorder, with substance use and co-occurring care at our Downtown Glastonbury and Westbrook offices. We welcome individuals of every age, background, and identity, and we work hard to make starting easy — most major PPO insurance plans are accepted (we don’t accept Medicaid / HUSKY), and our team verifies your benefits for free before your first visit. Choose the office nearest you below, or call <a href="tel:8607351448" class="text-azul font-semibold">(860) 735-1448</a> and we’ll help you find the right location, provider, and level of care.</p>
+    <!-- Overview -->
+    <section class="section is-white" id="overview">
+      <div class="container ab-story">
+        <aside class="lh-glance" aria-label="Hopewell at a glance">
+          <p class="lh-glance-tag">Hopewell at a glance</p>
+          <ul>
+            <li><span class="lh-glance-ico"><Icon name="pin" class="h-6 w-6" /></span><strong>6</strong><span>offices in Hartford County, Middlesex County and the shoreline</span></li>
+            <li><span class="lh-glance-ico"><Icon name="calendar" class="h-6 w-6" /></span><strong>2013</strong><span>founded in Glastonbury, Connecticut</span></li>
+            <li><span class="lh-glance-ico"><Icon name="star" class="h-6 w-6" /></span><strong>4.8<em>★</em></strong><span>on Google, from 368 reviews</span></li>
+            <li><span class="lh-glance-ico"><Icon name="users" class="h-6 w-6" /></span><strong>4<em>+</em></strong><span>ages served, children through adults</span></li>
+          </ul>
+          <p class="lh-glance-foot"><Icon name="shield" class="h-5 w-5" />Joint Commission accredited</p>
+        </aside>
+        <div class="ab-copy">
+          <h2>Mental health &amp; psychiatry, close to home across Connecticut</h2>
+          {/* Long intro (user 2026-11-18: "a lot of text"): 4 key points, the full text folds behind "Read more". */}
+          <ul class="lh-keys">
+            <li><Icon name="pin" class="h-5 w-5" /><span><strong>Six offices</strong> across Hartford County and the shoreline, plus <a class="inl" href="#telehealth">telehealth</a></span></li>
+            <li><Icon name="shield" class="h-5 w-5" /><span><strong>Since 2013</strong>, a <a class="inl" href="/about-us/">Joint Commission–accredited</a> practice rated 4.8 on Google</span></li>
+            <li><Icon name="users" class="h-5 w-5" /><span><a class="inl" href="/programs/counseling/">Therapy</a>, <a class="inl" href="/programs/medication-management/">medication management</a>, <a class="inl" href="/programs/intensive-outpatient-program/">IOP</a> and <a class="inl" href="/programs/partial-hospitalization-program/">PHP</a> under one roof</span></li>
+            <li><Icon name="refresh" class="h-5 w-5" /><span>Step up or down in care without starting over with a new practice</span></li>
+          </ul>
+          <div class="sp-fold lh-fold" id="lh-more">
+            <p>Hopewell Health Solutions has grown into an accessible outpatient mental health and psychiatry practice, with <strong>six offices</strong> spanning Hartford County and the shoreline, three in Glastonbury, plus West Hartford, East Hampton, and Westbrook. Wherever you are in the state, compassionate, evidence-based care is close to home, and when getting to an office isn’t practical, secure telehealth brings the same trusted team to you.</p>
+            <p>Since 2013, we’ve built our reputation on a simple idea: change is a practice, not a concept. Our clinicians fuse psychology, psychiatry, and whole-person wellness into care that’s active, collaborative, and tailored to each person. Across every location you’ll find the same standard of care, a <a href="/about-us/" class="inl">Joint Commission–accredited practice</a> with a 4.8-star reputation and a team of <a href="/about-us/team/" class="inl">psychiatrists, board-certified nurse practitioners, psychologists, and licensed therapists</a> who genuinely listen.</p>
+            <p>Each office offers the support most people need most often: <a href="/programs/counseling/" class="inl">individual, couples, and family therapy</a> and <a href="/programs/medication-management/" class="inl">medication management</a>. Across the practice we also provide our <a href="/programs/intensive-outpatient-program/" class="inl">Intensive Outpatient Program (IOP)</a> and <a href="/programs/partial-hospitalization-program/" class="inl">Partial Hospitalization Program (PHP)</a>, plus specialized treatments such as <a href="/treatment-methods/tms/" class="inl">TMS</a> and <a href="/treatment-methods/neuropsychological-testing/" class="inl">neuropsychological and ADHD testing</a>. Because all of it lives under one roof, you can step up or down between levels of care, or add a service, without ever having to start over with a new practice.</p>
+            <p>We treat the <a href="/what-we-treat/" class="inl">full range of mental health and behavioral concerns</a>: depression, anxiety, trauma and PTSD, ADHD, OCD, and bipolar disorder, with <a href="/what-we-treat/substance-use-disorder/" class="inl">addiction</a> and co-occurring care at our Downtown Glastonbury and Westbrook offices. We welcome individuals of every age, background, and identity, and we work hard to make starting easy, we accept all major insurance providers, and our team <a href="/rates-and-insurance-coverage/" class="inl">verifies your benefits for free</a> before your first visit. Choose the office nearest you below, or call <a href="tel:8607351448" class="inl">(860) 735-1448</a> and we’ll help you find the right location, provider, and level of care.</p>
+          </div>
+          <button type="button" class="sp-more" aria-expanded="false" aria-controls="lh-more">Read more</button>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- LOCATIONS GRID -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <div class="text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Find your office</p>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">All six Connecticut locations</h2>
-      </div>
-      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
-        {locations.map((l) => (
-          <div class="flex flex-col overflow-hidden rounded-2xl bg-white border border-line shadow-sm">
-            {l.photos
-              ? <img src={`${l.photoDir}/exterior.webp`} alt={`Hopewell Health Solutions — ${l.name}`} loading="lazy" class="h-48 w-full object-cover" />
-              : <ConsentMap src={l.map} title={`Map — Hopewell Health Solutions, ${l.name}`} address={`${l.street}, ${l.city}, CT ${l.zip}`} class="h-48 w-full border-0 grayscale-[0.15]" />}
-            <div class="flex flex-1 flex-col p-6">
-              <h3 class="font-display text-xl text-ink leading-tight">{l.name}</h3>
-              <p class="mt-1.5 flex items-start gap-2 text-sm text-muted"><Icon name="pin" class="h-4 w-4 mt-0.5 shrink-0 text-azul" />{l.street}, {l.city}, CT {l.zip}</p>
-              <p class="mt-3 text-sm text-ink leading-relaxed flex-1" set:html={l.blurb} />
-              <div class="mt-5 flex flex-wrap gap-3">
-                <a href={`/location/${l.slug}/`} class="inline-flex justify-center items-center gap-1.5 rounded-lg bg-azul px-5 h-[45px] text-sm font-semibold text-white hover:bg-azul-dark transition">View office <Icon name="arrow" class="h-4 w-4" /></a>
-                <a href="tel:8607351448" class="inline-flex justify-center items-center gap-1.5 rounded-lg border border-azul px-5 h-[45px] text-sm font-semibold text-azul hover:bg-azul-light transition"><Icon name="phone" class="h-4 w-4" />Call</a>
+    <!-- Connecticut (redesigned 2026-11-17): intro, three illustrated region cards, crisis line -->
+    <section class="section is-mist" id="connecticut">
+      <div class="container">
+        <div class="sec-head lh-ct-head">
+          <h2>Mental health care rooted in Connecticut</h2>
+          <p class="lede">Hopewell started in Glastonbury in 2013 and has grown one Connecticut town at a time. Our clinicians live and work here, so they know the commutes, the school calendars, the local support groups and the hospitals and doctors you may already see. Our offices follow the Connecticut River from the Hartford suburbs down to the shoreline, and anyone else in the state can see the same team by secure telehealth.</p>
+        </div>
+        <div class="lh-regions">
+          {regions.map((r) => (
+            <article class="lh-region" style={`--c:${r.c}`}>
+              {r.photo ? <figure class="lh-region-art lh-region-photo"><img src={r.photo} alt={r.photoAlt} width="1200" height="675" loading="lazy" /><figcaption>{r.credit}</figcaption></figure> : <div class="lh-region-art" set:html={r.art} />}
+              <div class="lh-region-body">
+                <h3>{r.t}</h3>
+                <p>{r.d}</p>
+                <ul>{r.offices.map(([name, href]) => <li><Icon name="pin" class="h-4 w-4" /><a href={href}>{name}</a></li>)}</ul>
               </div>
-            </div>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- AREAS SERVED -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-5xl px-5 py-16 text-center">
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Communities we serve</p>
-      <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Serving towns across Connecticut</h2>
-      <p class="mt-3 text-muted max-w-2xl mx-auto">From Hartford County to the shoreline, clients travel to our offices from dozens of nearby communities — and telehealth reaches every corner of the state.</p>
-      <div class="mt-8 flex flex-wrap justify-center gap-2">
-        {allAreas.map((a) => <span class="rounded-full bg-crema border border-line px-4 py-2 text-sm font-semibold text-ink">{a}</span>)}
-      </div>
-    </div>
-  </section>
-
-  <!-- TELEHEALTH -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-5xl px-5 py-16 grid md:grid-cols-[auto_1fr] gap-8 items-center">
-      <span class="grid h-20 w-20 place-items-center rounded-2xl bg-azul-light text-azul mx-auto md:mx-0"><Icon name="compass" class="h-10 w-10" /></span>
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Care wherever you are</p>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Telehealth across Connecticut</h2>
-        <p class="mt-4 text-ink leading-relaxed text-[17px]">Can’t make it to an office, or prefer to meet from home? Our secure video telehealth brings the same clinicians and the same quality of care to anywhere in Connecticut. It’s ideal for busy schedules, transportation challenges, or simply the comfort of your own space — and you can move between in-person and virtual visits whenever it suits your life. Call <a href="tel:8607351448" class="text-azul font-semibold">(860) 735-1448</a> to set up your first appointment.</p>
-      </div>
-    </div>
-  </section>
-
-  <!-- WHY CHOOSE -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <div class="text-center">
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Why families choose Hopewell</p>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">The same trusted care at every location</h2>
-      </div>
-      <div class="mt-10 grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
-        {why.map((w) => (
-          <div class="rounded-2xl border border-line bg-crema p-6">
-            <span class="grid h-12 w-12 place-items-center rounded-xl bg-azul-light text-azul"><Icon name={w.icon} class="h-6 w-6" /></span>
-            <h3 class="mt-4 font-display text-lg text-ink leading-snug">{w.t}</h3>
-            <p class="mt-2 text-sm text-muted leading-relaxed">{w.d}</p>
-          </div>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <div class="text-center">
-        <div class="inline-flex items-center gap-3 rounded-full bg-white border border-line px-5 py-2.5 shadow-sm">
-          <span class="h-6 w-6 inline-block" set:html={googleG} />
-          <span class="font-display text-2xl text-ink leading-none">4.8</span>
-          <span class="text-star text-lg leading-none">★★★★★</span>
-          <span class="text-sm text-muted">368 Google reviews</span>
-        </div>
-        <p class="mt-3 text-muted">Clients describe feeling genuinely heard · As featured on Eyewitness News 3</p>
-      </div>
-      <div class="mt-10 grid md:grid-cols-3 gap-6">
-        {reviews.map((r) => (
-          <figure class="rounded-2xl bg-white border border-line p-7 shadow-sm flex flex-col">
-            <div class="flex items-center justify-between">
-              <span class="text-star text-lg">★★★★★</span>
-              <span class="h-5 w-5 inline-block opacity-90" set:html={googleG} />
-            </div>
-            <blockquote class="mt-4 text-ink leading-relaxed text-[15px] flex-1">“{r.q}”</blockquote>
-            <figcaption class="mt-5 flex items-center gap-3 border-t border-line pt-4">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-azul-light text-azul font-semibold">{r.n.charAt(0).toUpperCase()}</span>
-              <span><span class="block text-sm font-semibold text-ink">{r.n.split(/[\s,.]+/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join(".").toUpperCase() + "."}</span><span class="block text-xs text-muted">{r.t}</span></span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- INSURANCE -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-6xl px-5 py-16 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-start">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">Insurance accepted</p>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Most major PPO plans accepted</h2>
-        <p class="mt-3 text-muted max-w-xl">We’re in-network with most major PPO plans (we don’t accept Medicaid / HUSKY). Our team verifies your benefits at no cost — at every one of our locations — before you commit to anything.</p>
-        <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
-          {insurers.map(([name, img]) => (
-            <div class="rounded-xl bg-white border border-line p-4 flex items-center justify-center h-20"><img src={img} alt={name} loading="lazy" class="max-h-12 max-w-[85%] object-contain" /></div>
+            </article>
           ))}
         </div>
-        <p class="mt-4 text-sm text-muted text-center sm:text-left">+ most major PPOs</p>
+        <p class="lh-ct-help"><span><Icon name="phone" class="h-5 w-5" /></span><span>In crisis anywhere in Connecticut? Call or text <a href="tel:988">988</a>. For local community services, dial <a href="tel:211">2-1-1</a> (United Way of Connecticut).</span></p>
       </div>
-      <div class="lg:sticky lg:top-28"><LeadForm heading="Check your coverage" sub="Free, confidential. Takes 2 minutes — we’ll call you back with a full benefits breakdown." /></div>
-    </div>
-  </section>
+    </section>
 
-  <ServicesGrid bg="crema" eyebrow="What we offer" heading="Services & programs across our offices" />
-
-  <!-- FAQ -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-3xl px-5 py-16">
-      <h2 class="font-display text-3xl text-ink text-center">Locations — common questions</h2>
-      <div class="mt-8 space-y-3">
-        {faqs.map(([q, a]) => (
-          <details class="group rounded-xl bg-white border border-azul/30 p-5 open:border-azul open:bg-azul-light/30 hover:border-azul transition">
-            <summary class="flex justify-between items-center cursor-pointer font-display text-lg text-ink list-none">{q}<span class="text-azul text-xl group-open:rotate-45 transition">+</span></summary>
-            <p class="mt-3 text-ink leading-relaxed">{a}</p>
-          </details>
-        ))}
+    <!-- All six offices -->
+    <section class="section is-stone" id="offices">
+      <div class="container">
+        <div class="sec-head"><h2>All six Connecticut locations</h2><p class="lede">Find your office: each one is open Monday to Thursday 9 AM–8 PM and Friday 9 AM–5 PM.</p></div>
+        <div class="ab-offices">
+          {locations.map((l, i) => (
+            <article class="ab-office" style={`--bar:${bars[i]}`}>
+              <a class="ab-office-media" href={`/location/${l.slug}/`}><img src={officePhoto[l.slug]} alt={`Hopewell Health Solutions, ${l.name}`} width="1200" height="900" loading="lazy" /><span>{l.name}</span></a>
+              <div class="ab-office-body">
+                <span class:list={["ab-office-care", l.addiction && "is-add"]}>{l.addiction ? "Mental health & addiction care" : "Mental health & psychiatry"}</span>
+                <h3 class="sr-only">{l.name}</h3>
+                <p class="ab-office-addr"><Icon name="pin" class="h-4 w-4" />{l.street}, {l.city}, CT {l.zip}</p>
+                <p>{l.blurb.replace(/<[^>]+>/g, "")}</p>
+                <ul class="ab-office-offers" aria-label={`Services at ${l.name}`}>
+                  {OFFER_ORDER.filter((k) => l.offers?.includes(k)).map((k) => <li><Icon name={OFFERS[k].icon} class="h-4 w-4" /><a href={OFFERS[k].href}>{OFFERS[k].t}</a></li>)}
+                </ul>
+                <div class="ab-office-ctas">
+                  <a href={`/location/${l.slug}/`} class="btn btn-navy">View office <Icon name="arrow" /></a>
+                  <a href="tel:8607351448" class="btn btn-outline"><Icon name="phone" />Call</a>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA -->
-  <section class="bg-azul text-white">
-    <div class="mx-auto max-w-3xl px-5 py-16 text-center">
-      <h2 class="font-display text-3xl sm:text-4xl text-white">Find the right office for you</h2>
-      <p class="mt-4 text-white/85 text-lg">Reach out to Hopewell Health Solutions today — confidentially, with no pressure — and we’ll help you choose the location nearest you, or set up a telehealth visit.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="#verify" class="inline-flex items-center justify-center rounded-lg bg-white px-7 h-[45px] font-semibold text-azul hover:bg-crema transition">Verify Your Insurance</a>
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg border border-white/60 px-7 h-[45px] font-semibold text-white hover:bg-white/10 transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
-        <a href="mailto:hhs4help@gmail.com" class="inline-flex justify-center items-center gap-2 rounded-lg border border-white/60 px-7 h-[45px] font-semibold text-white hover:bg-white/10 transition">Email Us</a>
+    <!-- Areas served -->
+    <section class="section is-white" id="choose">
+      <div class="container">
+        <div class="sec-head"><h2>Which office is right for you?</h2><p class="lede">Every office offers 1:1 therapy and medication management, in person and by telehealth. Some programs meet only at certain offices, so here’s where to go for what you need.</p></div>
+        <div class="hb-tiles">
+          {guide.map((g) => <div class="hb-tile" style={`--bar:${g.bar}`}><span class="hb-tile-icon"><Icon name={g.icon} /></span><h3>{g.t}</h3><p set:html={g.d} /></div>)}
+        </div>
       </div>
-      <p class="mt-6 text-xs text-white/80">Not a substitute for emergency care. If you’re in crisis, call or text 988, or call 911.</p>
-    </div>
-  </section>
+    </section>
 
+    <section class="section is-stone" id="visit">
+      <div class="container">
+        <div class="lh-visit-top">
+          <div class="sec-head" style="margin:0"><h2>What to expect when you visit</h2><p class="lede">Comfortable, private offices that feel more like a living room than a clinic, and a team that walks you through every step. Read more about <a class="inl" href="/admissions/#what-to-expect">what to expect at your first visit</a>.</p>
+            <p class="lh-visit-note"><Icon name="play" class="h-5 w-5" />Watch our welcome video.</p></div>
+          {tour && (
+            <button type="button" class="vc-card ip-video lh-video" data-yt={tour.yt} data-title={tour.title} aria-label={`Play: ${tour.title}`}>
+              <span class="vc-poster"><img src={`/Assets/videos/${tour.img}.webp`} alt="" width="1280" height="720" loading="lazy" /><span class="vc-play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></span>
+              <span class="vc-body"><span class="vc-name">Welcome to Hopewell</span><span class="vc-desc">{tour.desc}</span></span>
+            </button>
+          )}
+          <VideoDialog />
+        </div>
+        <ol class="step-grid">
+          {visit.map(([icon, t, d], i) => <li class="step"><span class="step-dot"><Icon name={icon} /></span><span class="step-num">Step {i + 1}</span><h3>{t}</h3><p>{d}</p>{i < visit.length - 1 && <span class="step-arrow" aria-hidden="true"><Icon name="arrow" class="h-4 w-4" /></span>}</li>)}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section is-mist" id="areas">
+      <div class="container ab-areas">
+        <div>
+          <h2>Serving towns across Connecticut</h2>
+          <p class="lede" style="margin-top:14px">From Hartford County to the shoreline, clients travel to our offices from dozens of nearby communities, and telehealth reaches every corner of the state.</p>
+        </div>
+        <ul class="ab-towns is-wide">{allAreas.map((a) => <li><Icon name="pin" class="h-4 w-4" />{a}</li>)}</ul>
+      </div>
+    </section>
+
+    <!-- Telehealth (user 2026-11-17: "put more love on design"): navy card, benefits, steps and a video-call illustration -->
+    <section class="section is-white" id="telehealth">
+      <div class="container">
+        <div class="lh-tele">
+          <div class="lh-tele-copy">
+            {/* "Telehealth across Connecticut" pill kicker merged into the H2 (no eyebrows, 2026-11-18). */}
+            <h2>Telehealth across Connecticut: the same team, wherever you are</h2>
+            <p class="lede">Can’t make it to an office, or prefer to meet from home? Our secure video telehealth brings the same clinicians and the same quality of care to anywhere in Connecticut. It’s ideal for busy schedules, transportation challenges, or simply the comfort of your own space, and you can move between in-person and virtual visits whenever it suits your life.</p>
+            <ul class="lh-tele-list">
+              {teleWhy.map(([icon, t]) => <li><span><Icon name={icon} class="h-5 w-5" /></span>{t}</li>)}
+            </ul>
+            <div class="lh-tele-ctas">
+              <a href="tel:8607351448" class="btn btn-blue"><Icon name="phone" />Call (860) 735-1448</a>
+              <a href="/programs/counseling/" class="btn lh-tele-ghost">Telehealth counseling <Icon name="arrow" /></a>
+            </div>
+          </div>
+          <figure class="lh-tele-art" aria-hidden="true">
+            <svg viewBox="0 0 420 330">
+              <defs><linearGradient id="lhtScreen" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#eaf2fb"/><stop offset="1" stop-color="#d6e5f5"/></linearGradient></defs>
+              <rect x="40" y="30" width="340" height="215" rx="16" fill="#fff" />
+              <rect x="54" y="44" width="312" height="187" rx="10" fill="url(#lhtScreen)" />
+              <rect x="66" y="56" width="186" height="163" rx="10" fill="#265489" />
+              <circle cx="159" cy="118" r="26" fill="#f2d3b8" /><path d="M133 112c2-20 48-22 52 0-8-8-40-9-52 0z" fill="#6b4a33" />
+              <path d="M111 219c4-34 26-48 48-48s44 14 48 48z" fill="#9cc3ea" />
+              <rect x="264" y="56" width="90" height="76" rx="10" fill="#b6863c" />
+              <circle cx="309" cy="88" r="15" fill="#e8c4a2" /><path d="M287 132c3-18 13-26 22-26s19 8 22 26z" fill="#f4e6d0" />
+              <rect x="264" y="142" width="90" height="77" rx="10" fill="#fff" />
+              <rect x="276" y="156" width="54" height="7" rx="3.5" fill="#9cc3ea" /><rect x="276" y="170" width="66" height="7" rx="3.5" fill="#d6e5f5" /><rect x="276" y="184" width="44" height="7" rx="3.5" fill="#d6e5f5" />
+              <circle cx="288" cy="205" r="7" fill="#2f76c4" /><circle cx="309" cy="205" r="7" fill="#e05a4f" /><circle cx="330" cy="205" r="7" fill="#5c7c6b" />
+              <path d="M20 252h380l-22 22H42z" fill="#d6e5f5" /><rect x="176" y="252" width="68" height="6" rx="3" fill="#9cc3ea" />
+              <g transform="translate(312 8)"><rect width="96" height="34" rx="17" fill="#fff" /><path d="M20 10l9 4v6c0 5-4 8-9 10-5-2-9-5-9-10v-6z" fill="#5c7c6b" /><text x="36" y="22" font-family="Urbanist, sans-serif" font-weight="800" font-size="12" fill="#0b2f55">Secure</text></g>
+              <g transform="translate(0 286)"><rect width="150" height="36" rx="18" fill="#fff" /><circle cx="18" cy="18" r="7" fill="#2f76c4" /><text x="32" y="23" font-family="Urbanist, sans-serif" font-weight="800" font-size="12.5" fill="#0b2f55">Anywhere in CT</text></g>
+            </svg>
+          </figure>
+          <ol class="lh-tele-steps">
+            {teleSteps.map(([t, d], i) => <li><span class="lh-tele-n">{i + 1}</span><span><strong>{t}</strong>{d}</span></li>)}
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <!-- Why -->
+    <section class="section is-stone" id="why">
+      <div class="container">
+        <div class="sec-head"><h2>The same trusted care at every location</h2></div>
+        <div class="ab-why">
+          {why.map((w) => (
+            <div><span class="usp-icon"><Icon name={w.icon} class="h-6 w-6" /></span><h3>{w.t}</h3><p>{w.d}</p></div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <VideoCarousel videos={STORIES} heading="Stories From Our Offices" lede="Clients and families from across Connecticut share <a class='inl' href='/testimonials/'>what treatment at Hopewell was like</a>." />
+    <Team tone="stone" />
+    <Insurance heading="Most major PPO plans accepted" lede="We’re in-network with most major PPO plans. Our team verifies your benefits at no cost, at every one of our locations, before you commit to anything." />
+
+    <!-- Services -->
+    <section class="section is-white" id="services">
+      <div class="container">
+        <div class="sec-head"><h2>Services &amp; programs across our offices</h2><p class="lede">Outpatient therapy and medication management are available across our offices, and our intensive programs (IOP/PHP) and specialized treatments (TMS and testing) are offered at select locations. Addiction services are offered at our Downtown Glastonbury and Westbrook offices.</p></div>
+        <div class="ab-svc">
+          {allServices.map((s) => <a href={s.href} class:list={[s.addiction && "is-add"]}><span class="icon-badge"><Icon name={s.icon} /></span>{s.t}<Icon name="arrow" class="h-5 w-5" /></a>)}
+        </div>
+      </div>
+    </section>
+
+    <Reviews tone="white" />
+    <Faq faqs={faqsHtml} heading="Locations, common questions" />
+    <ClosingCta heading="Find the right office for you" lede="Reach out to Hopewell Health Solutions today, confidentially, with no pressure, and we’ll help you choose the location nearest you, or set up a telehealth visit." image={P + "full-team-lawn.webp"} />
+  </main>
+<script>
+  // Hero banner: crossfade the office photos and update the caption.
+  const slides = [...document.querySelectorAll<HTMLElement>(".lh-hero .hero-slide")];
+  const now = document.querySelector<HTMLElement>(".lh-hero-now span");
+  const caps = slides.map((_, i) => (document.querySelectorAll(".lh-gal .ps-cap")[i] as HTMLElement | undefined)?.textContent ?? "");
+  if (slides.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    let i = 0;
+    setInterval(() => {
+      slides[i].classList.remove("is-active"); i = (i + 1) % slides.length; slides[i].classList.add("is-active");
+      if (now && caps[i]) now.textContent = caps[i];
+    }, 6000);
+  }
+</script>
   <Footer />
+<script>
+  document.querySelectorAll<HTMLButtonElement>("#lh-more + .sp-more, .sp-more[aria-controls='lh-more']").forEach((b) => b.addEventListener("click", () => {
+    const box = document.getElementById("lh-more")!; const open = box.classList.toggle("is-open");
+    b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "Show less" : "Read more";
+  }));
+</script>
 </Base>

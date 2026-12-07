@@ -1,120 +1,280 @@
 ---
+// EMDR, 2026 redesign. Body copy kept verbatim from the live page; the eight phases graphic is new (standard EMDR protocol).
 import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
-import MediaStrip from "../../components/MediaStrip.astro";
-import ServicesGrid from "../../components/ServicesGrid.astro";
+import ServiceHero from "../../components/hw/ServiceHero.astro";
+import Creds from "../../components/hw/Creds.astro";
+import Team from "../../components/hw/Team.astro";
+import Reviews from "../../components/hw/Reviews.astro";
+import Insurance from "../../components/hw/Insurance.astro";
+import Faq from "../../components/hw/Faq.astro";
+import ClosingCta from "../../components/hw/ClosingCta.astro";
+import RelatedTreatments from "../../components/tx/RelatedTreatments.astro";
+import "../../styles/pages/treatments.css";
 
 const canonical = "https://www.hopewellhealthsolutions.com/treatment-methods/emdr/";
-
+const P = "/Assets/hhs-2026/";
 const heroUsps = [
-  { icon: "brain", t: "Eye Movement Desensitization & Reprocessing" },
-  { icon: "shield", t: "Recognized by the APA, WHO & Department of Defense" },
-  { icon: "refresh", t: "An eight-phase, evidence-based trauma therapy" },
-  { icon: "sparkles", t: "Healing that once took years — often in far less time" },
+  "Eye Movement Desensitization &amp; Reprocessing",
+  "Recognized by APA, WHO &amp; DoD",
+  "Often heals in less time",
 ];
 const stats = [
-  ["84–90%", "of single-trauma victims no longer had PTSD after three 90-minute sessions"],
-  ["100%", "of single-trauma victims PTSD-free after six 50-minute sessions (Kaiser Permanente study)"],
-  ["77%", "of combat veterans free of PTSD in 12 sessions"],
+  ["84–90", "%", "of single-trauma victims no longer had PTSD", 87, "3 sessions · 90 min"],
+  ["100", "%", "of single-trauma victims PTSD-free (Kaiser Permanente study)", 100, "6 sessions · 50 min"],
+  ["77", "%", "of combat veterans free of PTSD", 77, "12 sessions"],
 ];
-const insurers = [
-  ["Aetna","/Assets/Insurance/AETNA.webp"],["Anthem","/Assets/Insurance/Anthem.webp"],
-  ["Blue Cross Blue Shield","/Assets/Insurance/BCBS.webp"],["Cigna","/Assets/Insurance/CIGNA.webp"],
-  ["Magellan","/Assets/Insurance/Magellan%20Health.webp"],["Optum","/Assets/Insurance/Optum.webp"],
-  ["TRICARE","/Assets/Insurance/TRICARE.webp"],["UMR","/Assets/Insurance/URM.webp"],
-  ["UnitedHealthcare","/Assets/Insurance/UnitedHealthcare.webp"],["VA Community Care","/Assets/Insurance/VA%20Community%20Care.webp"],
-  ["ConnectiCare","/Assets/ConnnectiCare.webp"],["Harvard Pilgrim","/Assets/Harvard%20Pilgrim.webp"],
+// The standard eight phases of the EMDR protocol (EMDR International Association).
+const phases = [
+  ["History & planning", "Your clinician learns your history and chooses which memories to target first."],
+  ["Preparation", "You learn grounding and calming skills so you feel steady before any memory work."],
+  ["Assessment", "Together you identify the image, belief, feelings and body sensations tied to the memory."],
+  ["Desensitization", "Eye movements or other bilateral stimulation while you hold the memory in mind."],
+  ["Installation", "A positive belief, such as “I survived it and I am strong,” is strengthened."],
+  ["Body scan", "You notice and clear any tension that remains in your body."],
+  ["Closure", "Each session ends with you feeling settled, using the skills from preparation."],
+  ["Reevaluation", "The next session checks progress and decides what to work on next."],
 ];
-
+const faqs = [
+  ["What is EMDR therapy?", `A structured therapy that helps you process distressing memories using guided eye movements or tapping, so they feel less intense. EMDR (Eye Movement Desensitization and Reprocessing) is a <a class="inl" href="/programs/counseling/">psychotherapy</a> that enables people to heal from the symptoms and emotional distress that are the result of disturbing life experiences, including <a class="inl" href="/what-we-treat/anxiety/">anxiety</a> and <a class="inl" href="/what-we-treat/depression/">depression</a> tied to them. It is often used in our <a class="inl" href="/what-we-treat/trauma-ptsd/">trauma and PTSD treatment</a>.`],
+  ["What does EMDR help with?", `It's best known for <a class="inl" href="/what-we-treat/trauma-ptsd/">trauma and PTSD</a>. Clinicians sometimes use it for <a class="inl" href="/what-we-treat/anxiety/">anxiety</a> and other concerns.`],
+  ["What happens in a session?", `You recall a memory briefly while following your therapist's hand movements or tapping. Your therapist guides the pace and checks in throughout. EMDR therapy is an eight-phase treatment. Eye movements (or other bilateral stimulation) are used during one part of the session, while you hold a disturbing memory in mind and your brain begins to process it.`],
+  ["Do I have to talk about my trauma in detail?", `Not in detail. EMDR focuses on processing the memory, and you stay in control of what you share. No. As a natural outcome of the EMDR therapeutic process, clients reach emotional resolution without speaking in detail or doing homework used in other therapies.`],
+  ["How many sessions will I need?", "It varies. Some people need a few sessions, others more, depending on what's being treated."],
+  ["What are the side effects of EMDR?", `Some people have vivid dreams or feel emotional between sessions. Your therapist will help you prepare and cope. Read more in our guide to <a class="inl" href="/post/emdr-therapy-what-it-is-side-effects-and-what-to-expect/">EMDR therapy side effects and what to expect</a>.`],
+  ["Does insurance cover EMDR?", `Many commercial plans cover it as therapy. We check your benefits; we don't accept Medicare or Medicaid. EMDR is often covered by insurance. We’re in-network with most major plans and will verify your benefits before you start. See <a class="inl" href="/rates-and-insurance-coverage/">rates &amp; insurance</a>.`],
+  ["Is there a shorter trauma therapy?", `Accelerated Resolution Therapy (ART), a briefer version of EMDR, is one of our <a class="inl" href="/treatment-methods/therapeutic-treatments/">HHS therapeutic treatments</a>.`],
+];
 const schema = {
   "@context": "https://schema.org",
   "@type": "MedicalWebPage",
-  name: "What is EMDR Therapy",
+  name: "EMDR Therapy in Connecticut",
   url: canonical,
   about: { "@type": "MedicalTherapy", name: "Eye Movement Desensitization and Reprocessing (EMDR)" },
   publisher: { "@type": "MedicalOrganization", name: "Hopewell Health Solutions" },
 };
+import VideoCarousel from "../../components/hw/VideoCarousel.astro";
+import { STORIES } from "../../data/videos.js";
+const clientStories = ["eX6WO-MRdPs", "S_CyYMDqEio", "uIlSCS7clwE"].map((id) => STORIES.find((v) => v.yt === id)).filter(Boolean); // client stories only, no podcast (user 2026-11-18)
 ---
 
-<Base title="What is EMDR Therapy | Hopewell Health Solutions" description="EMDR (Eye Movement Desensitization and Reprocessing) is an evidence-based, eight-phase therapy that helps people heal from trauma and distressing life experiences — offered at Hopewell Health Solutions in Connecticut." canonical={canonical}>
+<Base title="What Is EMDR Therapy? EMDR in Connecticut | Hopewell" description="What is EMDR therapy? A trauma therapy that helps people process trauma and PTSD, with a trained Hopewell clinician in Connecticut. See what sessions are like." canonical={canonical} image="/Assets/Blogs/recovering-from-narcissistic-abuse-when-therapy-alone-isnt-enough-hero.webp">
   <Header />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
+  <main id="main" tabindex="-1" class="hw">
+    <ServiceHero
+      crumbs={[{ label: "Treatments", href: "/treatment-methods/" }, { label: "EMDR" }]}
+      title="What Is EMDR Therapy? EMDR in Connecticut"
+      lede="An evidence-based, eight-phase trauma therapy that helps people heal from disturbing life experiences, offered by our clinicians across Connecticut."
+      bullets={heroUsps}
+      facts={[{ icon: "heart", text: "Trauma therapy" }, { icon: "users", text: "In person across Connecticut" }]}
+      image="/Assets/Blogs/recovering-from-narcissistic-abuse-when-therapy-alone-isnt-enough-hero.webp"
+    />
+    <Creds />
 
-  <!-- HERO -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-5xl px-5 pt-8 pb-14">
-      <nav class="text-xs text-muted mb-6"><a href="/" class="hover:text-azul">Home</a> / <a href="/treatment-methods/" class="hover:text-azul">Treatments</a> / <span class="text-ink">EMDR</span></nav>
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">Trauma therapy</p>
-      <h1 class="mt-3 font-display text-4xl sm:text-5xl text-ink leading-[1.08]">What is EMDR Therapy?</h1>
-      <div class="mt-5 h-px w-16 bg-gold"></div>
-      <div class="mt-7 grid gap-3 sm:grid-cols-2">
-        {heroUsps.map((u) => (
-          <div class="flex items-start gap-3 rounded-xl bg-white border border-line p-4">
-            <span class="text-azul mt-0.5 shrink-0"><Icon name={u.icon} class="h-5 w-5" /></span>
-            <span class="text-ink font-semibold text-sm leading-snug">{u.t}</span>
+    <section class="section is-white">
+      <div class="container tx-read">
+        <div class="tx-copy">
+          <h2>What is EMDR therapy?</h2>
+          {/* Phones (user 2026-11-18: "a lot of text"): a 3-point summary first, the full text folds behind "Read more". */}
+          <ul class="em-glance">
+            <li><Icon name="refresh" class="h-5 w-5" />Eye movements or tapping help the brain reprocess painful memories</li>
+            <li><Icon name="clock" class="h-5 w-5" />Often works faster than traditional talk therapy</li>
+            <li><Icon name="shield" class="h-5 w-5" />You don’t have to describe the trauma in detail</li>
+          </ul>
+          <div class="em-more" id="em-more">
+          <p>EMDR (Eye Movement Desensitization and Reprocessing) is a psychotherapy that enables people to heal from the symptoms and emotional distress that are the result of disturbing life experiences. Repeated studies show that by using EMDR therapy people can experience the benefits of psychotherapy that once took years to make a difference. It is widely assumed that severe emotional pain requires a long time to heal. EMDR therapy shows that the mind can in fact heal from <a class="inl" href="/what-we-treat/trauma-ptsd/">psychological trauma</a> much as the body recovers from physical trauma.</p>
+          <p>When you cut your hand, your body works to close the wound. If a foreign object or repeated injury irritates the wound, it festers and causes pain. Once the block is removed, healing resumes. EMDR therapy demonstrates that a similar sequence of events occurs with mental processes. The brain’s information processing system naturally moves toward mental health. If the system is blocked or imbalanced by the impact of a disturbing event, the emotional wound festers and can cause intense suffering. Once the block is removed, healing resumes. Using the detailed protocols and procedures learned in EMDR therapy training sessions, clinicians help clients activate their natural healing processes. Read <a class="inl" href="/post/emdr-therapy-what-it-is-side-effects-and-what-to-expect/">what to expect from EMDR, including side effects</a>.</p>
           </div>
-        ))}
+          <button type="button" class="em-toggle" aria-expanded="false" aria-controls="em-more">Read more</button>
+        </div>
+        <aside>
+          {/* EMDR graphic (user 2026-11-18: no "two fingers" photo): eyes follow a moving point while a memory is held in mind. */}
+          <figure class="emg" aria-label="How EMDR works: a distressing memory is reprocessed with bilateral stimulation">
+            <div class="emg-track" aria-hidden="true"><span class="emg-dot"></span></div>
+            <p class="emg-cap">Eye movements or tapping, left and right</p>
+            <ol class="emg-flow">
+              <li><span><Icon name="cloud" class="h-5 w-5" /></span><b>Distressing memory</b></li>
+              <li><span><Icon name="refresh" class="h-5 w-5" /></span><b>Reprocessed</b></li>
+              <li><span><Icon name="heart" class="h-5 w-5" /></span><b>Less charged</b></li>
+            </ol>
+          </figure>
+          <blockquote class="tx-pull">“I survived it and I am strong.”<small>The kind of belief EMDR helps a person reach</small></blockquote>
+        </aside>
       </div>
-      <div class="mt-7 flex flex-wrap gap-3">
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg bg-azul-bright px-6 h-[45px] text-sm font-semibold text-white shadow-sm hover:bg-azul transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
-        <a href="/admissions/" class="inline-flex justify-center items-center gap-2 rounded-lg border border-azul px-6 h-[45px] text-sm font-semibold text-azul hover:bg-azul-light transition">Request an appointment</a>
+    </section>
+
+    <!-- Who EMDR may help (brief): two-column list divided by a thin rule -->
+    <section class="section is-stone">
+      <div class="container">
+        <div class="sec-head"><h2>Who EMDR may help</h2><p class="lede">EMDR, eye movement desensitization and reprocessing, uses guided eye movements or tapping while you recall a memory, so it feels less overwhelming.</p></div>
+        {/* Who EMDR may help (user 2026-11-18: "create a graphic"): a target graphic, core use in the centre. */}
+        <div class="ew">
+          <div class="ew-core">
+            <span class="ew-ico"><Icon name="shield" class="h-6 w-6" /></span>
+            <p class="ew-k">Best known for</p>
+            <a class="ew-big" href="/what-we-treat/trauma-ptsd/">Trauma &amp; PTSD</a>
+            <p class="ew-sub">The main use of EMDR, plus distressing memories that still feel overwhelming</p>
+          </div>
+          <div class="ew-also">
+            <p class="ew-k">Sometimes used for</p>
+            <a class="ew-chip" href="/what-we-treat/anxiety/"><Icon name="cloud" class="h-5 w-5" />Anxiety</a>
+            <a class="ew-chip" href="/post/fear-of-flying-or-fear-of-leaving-home/"><Icon name="alert" class="h-5 w-5" />Phobias</a>
+          </div>
+        </div>
+        <p style="margin-top:22px;font-size:15.5px;color:var(--hw-slate)">EMDR is one of several approaches our clinicians use, alongside <a class="inl" href="/programs/counseling/">counseling</a> and <a class="inl" href="/treatment-methods/dbt/">DBT</a>. For more structured trauma support, see our <a class="inl" href="/programs/womens-trauma-iop/">Women’s Trauma IOP</a> and <a class="inl" href="/programs/first-responder-iop/">First Responder IOP</a>.</p>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <MediaStrip showLink={false} />
-
-  <!-- BODY (verbatim from the live page) -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-3xl px-5 py-16 space-y-6 text-ink leading-relaxed text-[17px]">
-      <p>EMDR (Eye Movement Desensitization and Reprocessing) is a psychotherapy that enables people to heal from the symptoms and emotional distress that are the result of disturbing life experiences. Repeated studies show that by using EMDR therapy people can experience the benefits of psychotherapy that once took years to make a difference. It is widely assumed that severe emotional pain requires a long time to heal. EMDR therapy shows that the mind can in fact heal from psychological trauma much as the body recovers from physical trauma. When you cut your hand, your body works to close the wound. If a foreign object or repeated injury irritates the wound, it festers and causes pain. Once the block is removed, healing resumes. EMDR therapy demonstrates that a similar sequence of events occurs with mental processes. The brain’s information processing system naturally moves toward mental health. If the system is blocked or imbalanced by the impact of a disturbing event, the emotional wound festers and can cause intense suffering. Once the block is removed, healing resumes. Using the detailed protocols and procedures learned in EMDR therapy training sessions, clinicians help clients activate their natural healing processes.</p>
-
-      <div class="not-prose rounded-2xl bg-crema border border-line p-6">
-        <p class="text-xs font-semibold uppercase tracking-[0.14em] text-azul">The research</p>
-        <div class="mt-4 grid gap-5 sm:grid-cols-3">
-          {stats.map(([n, d]) => (
-            <div>
-              <p class="font-display text-3xl text-azul">{n}</p>
-              <p class="mt-1 text-sm text-muted leading-snug">{d}</p>
-            </div>
+    <section class="section is-navy">
+      <div class="container">
+        <div class="sec-head"><h2>The research</h2></div>
+        {/* Research graphic (user 2026-11-18): ring charts instead of plain stat cards. Ring fill = the study figure
+            (84–90% drawn at the midpoint, 87%). */}
+        <ul class="er-rings" aria-label="EMDR outcome studies">
+          {stats.map(([n, u, d, pct, sess]) => (
+            <li class="er-ring">
+              <div class="er-dial">
+                <svg viewBox="0 0 120 120" aria-hidden="true"><circle class="er-track" cx="60" cy="60" r="50" /><circle class="er-fill" cx="60" cy="60" r="50" pathLength="100" style={`stroke-dasharray:${pct} 100`} /></svg>
+                <strong>{n}<em>{u}</em></strong>
+              </div>
+              <span class="er-sess">{sess}</span>
+              <span class="er-d">{d}</span>
+            </li>
           ))}
+        </ul>
+        {/* Research facts (user 2026-11-18: "graphics, bullet points and interlinking"). Every fact from the live
+            paragraph is kept: the three ring figures above, these four tiles, and the two bullets below. */}
+        <ul class="er-facts" aria-label="EMDR research at a glance">
+          <li><span class="er-fi"><Icon name="clipboard" class="h-6 w-6" /></span><strong>30+</strong><span>positive controlled outcome studies have been done on EMDR therapy</span></li>
+          <li><span class="er-fi"><Icon name="shield" class="h-6 w-6" /></span><strong>APA · WHO · DoD</strong><span>recognize it as an effective treatment for <a class="inl" href="/what-we-treat/trauma-ptsd/">trauma</a> and other disturbing experiences: the American Psychiatric Association, the World Health Organization and the Department of Defense</span></li>
+          <li><span class="er-fi"><Icon name="users" class="h-6 w-6" /></span><strong>100,000+</strong><span>clinicians throughout the world use the therapy</span></li>
+          <li><span class="er-fi"><Icon name="heart" class="h-6 w-6" /></span><strong>Millions</strong><span>of people treated successfully over the past 25 years</span></li>
+        </ul>
+        <ul class="er-notes">
+          <li><span class="er-ck"><Icon name="check" class="h-4 w-4" /></span><span>The same Kaiser Permanente (HMO) study also found that <b>77% of multiple-trauma victims</b> were no longer diagnosed with <a class="inl" href="/what-we-treat/trauma-ptsd/">PTSD</a> after only six 50-minute sessions.</span></li>
+          <li><span class="er-ck"><Icon name="check" class="h-4 w-4" /></span><span>Given that worldwide recognition, EMDR can also help with the “everyday” memories behind <a class="inl" href="/what-we-treat/depression/">low self-esteem and feelings of powerlessness</a>, and the many other problems that bring people in for <a class="inl" href="/programs/counseling/">therapy</a>. For focused trauma care, see our <a class="inl" href="/programs/womens-trauma-iop/">Women’s Trauma IOP</a>.</span></li>
+        </ul>
+        <p class="tx-source">Figures as reported in published EMDR outcome studies, including the Kaiser Permanente study cited above.</p>
+      </div>
+    </section>
+
+    <style>
+      .hw .emg { margin: 0 0 14px; padding: 26px 22px 22px; border-radius: 26px; background: linear-gradient(160deg, #0b2f55, #12406f); color: #fff; box-shadow: 0 26px 60px rgba(0,29,55,.18); }
+      .hw .emg-track { position: relative; height: 46px; margin: 0 10px; border-radius: 999px; background: rgba(255,255,255,.08); border: 1px dashed rgba(156,195,234,.45); }
+      .hw .emg-dot { position: absolute; top: 50%; left: 6px; width: 34px; height: 34px; margin-top: -17px; border-radius: 50%; background: #e0b56a; box-shadow: 0 0 0 8px rgba(224,181,106,.2); animation: emg-move 2.4s ease-in-out infinite alternate; }
+      @keyframes emg-move { to { left: calc(100% - 40px); } }
+      @media (prefers-reduced-motion: reduce) { .hw .emg-dot { animation: none; left: calc(50% - 17px); } }
+      .hw .emg-cap { margin: 10px 0 0; text-align: center; font-size: 13.5px; color: #9cc3ea; }
+      .hw .emg-flow { list-style: none; margin: 18px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .hw .emg-flow li { display: grid; justify-items: center; gap: 6px; text-align: center; padding: 12px 6px; border-radius: 14px; background: rgba(255,255,255,.07); }
+      .hw .emg-flow span { width: 36px; height: 36px; border-radius: 11px; display: grid; place-items: center; background: #2f76c4; }
+      .hw .emg-flow li:nth-child(2) span { background: #5c7c6b; } .hw .emg-flow li:nth-child(3) span { background: #b6863c; }
+      .hw .emg-flow b { font-family: var(--hw-head); font-size: 14px; line-height: 1.25; }
+      .hw .er-rings { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(16px, 3vw, 36px); }
+      .hw .er-ring { display: grid; justify-items: center; align-content: start; text-align: center; gap: 6px; }
+      .hw .er-dial { position: relative; width: min(190px, 100%); aspect-ratio: 1; }
+      .hw .er-dial svg { position: absolute; inset: 0; }
+      .hw .er-ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+      .hw .er-track { fill: none; stroke: rgba(255,255,255,.12); stroke-width: 10; }
+      .hw .er-fill { fill: none; stroke: #e0b56a; stroke-width: 10; stroke-linecap: round; }
+      .hw .er-ring strong { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 2px; font-family: var(--hw-head); font-weight: 800; font-size: clamp(26px, 2.6vw, 36px); color: #fff; line-height: 1; white-space: nowrap; }
+      .hw .er-ring strong em { font-style: normal; color: #e0b56a; font-size: .6em; }
+      .hw .er-sess { margin-top: 6px; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.1); color: #9cc3ea; font-size: 13px; font-weight: 700; }
+      .hw .er-d { color: #dce6f1; font-size: 14.5px; line-height: 1.45; max-width: 26ch; }
+      @media (max-width: 640px) { .hw .er-rings { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; } .hw .er-ring { padding: 10px 6px 12px; border-radius: 16px; background: rgba(255,255,255,.06); gap: 6px; } .hw .er-dial { width: min(84px, 100%); } .hw .er-ring strong { font-size: 15px; } .hw .er-sess { margin-top: 2px; padding: 3px 7px; font-size: 10.5px; line-height: 1.25; } .hw .er-d { font-size: 11.5px; line-height: 1.35; } }
+      .hw .er-facts { list-style: none; margin: clamp(32px, 4vw, 48px) 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; }
+      .hw .er-facts li { display: flex; flex-direction: column; gap: 8px; padding: 22px 20px 24px; border-radius: 18px; background: rgba(255,255,255,.06); border: 1px solid rgba(255,255,255,.12); border-top: 3px solid #e0b56a; }
+      .hw .er-fi { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: rgba(224,181,106,.14); color: #e0b56a; }
+      .hw .er-facts strong { font-family: var(--hw-head); font-weight: 800; font-size: clamp(22px, 2vw, 28px); line-height: 1.1; color: #fff; margin-top: 4px; }
+      .hw .er-facts li > span:last-child { color: #dce6f1; font-size: 15px; line-height: 1.5; }
+      .hw .er-notes { list-style: none; margin: 26px 0 0; padding: 0; display: grid; gap: 14px; max-width: 920px; }
+      .hw .er-notes li { display: flex; gap: 12px; align-items: flex-start; color: #dce6f1; font-size: 16.5px; line-height: 1.6; }
+      .hw .er-notes b { color: #fff; }
+      .hw .er-facts .inl, .hw .er-notes .inl { color: var(--hw-sky); text-decoration: underline; text-decoration-color: rgba(156,195,234,.45); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+      .hw .er-facts .inl:hover, .hw .er-notes .inl:hover { color: #fff; text-decoration-color: #fff; }
+      .hw .er-ck { flex: none; display: inline-grid; place-items: center; width: 24px; height: 24px; margin-top: 2px; border-radius: 50%; background: #e0b56a; color: var(--hw-navy); }
+      @media (max-width: 1023px) { .hw .er-facts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+      @media (max-width: 560px) { .hw .er-facts { grid-template-columns: 1fr; } }
+    </style>
+    <section class="section is-stone">
+      <div class="container">
+        <div class="tx-split tx-split-photo">
+          <figure class="tx-photo tx-photo-tall"><img src="/Assets/Blogs/how-to-recognize-when-its-time-to-see-a-therapist.webp" alt="A client talking one-on-one with her therapist" width="1200" height="1200" loading="lazy" /><figcaption>One-on-one sessions<span>EMDR is done individually with your clinician</span></figcaption></figure>
+          <div class="tx-copy">
+            <h2>How EMDR works</h2>
+            <ol class="em-steps">
+              <li><span>1</span>Your clinician picks a memory to work on</li>
+              <li><span>2</span>You hold it in mind while following eye movements or tapping</li>
+              <li><span>3</span>The memory loses its charge and new beliefs take hold</li>
+            </ol>
+            <div class="em-more" id="em-more-2">
+            <p>EMDR therapy is an eight-phase treatment. Eye movements (or other bilateral stimulation) are used during one part of the session. After the clinician has determined which memory to target first, he asks the client to hold different aspects of that event or thought in mind and to use his eyes to track the therapist’s hand as it moves back and forth across the client’s field of vision. As this happens, for reasons believed by a Harvard researcher to be connected with the biological mechanisms involved in Rapid Eye Movement (REM) sleep, internal associations arise and the clients begin to process the memory and disturbing feelings.</p>
+            <p>In successful EMDR therapy, the meaning of painful events is transformed on an emotional level. For instance, a rape victim shifts from feeling horror and self-disgust to holding the firm belief that, “I survived it and I am strong.” Unlike <a class="inl" href="/programs/counseling/">talk therapy</a>, the insights clients gain in EMDR therapy result not so much from clinician interpretation, but from the client’s own accelerated intellectual and emotional processes.</p>
+            <p>The net effect is that clients conclude EMDR therapy feeling empowered by the very experiences that once debased them. Their wounds have not just closed, they have transformed. As a natural outcome of the EMDR therapeutic process, the clients’ thoughts, feelings and behavior are all robust indicators of emotional health and resolution, all without speaking in detail or doing homework used in other therapies.</p>
+            </div>
+            <button type="button" class="em-toggle" aria-expanded="false" aria-controls="em-more-2">Read more</button>
+          </div>
         </div>
       </div>
+    </section>
 
-      <p>More than 30 positive controlled outcome studies have been done on EMDR therapy. Some of the studies show that 84%–90% of single-trauma victims no longer have post-traumatic stress disorder after only three 90-minute sessions. Another study, funded by the HMO Kaiser Permanente, found that 100% of the single-trauma victims and 77% of multiple trauma victims no longer were diagnosed with PTSD after only six 50-minute sessions. In another study, 77% of combat veterans were free of PTSD in 12 sessions. There has been so much research on EMDR therapy that it is now recognized as an effective form of treatment for trauma and other disturbing experiences by organizations such as the American Psychiatric Association, the World Health Organization and the Department of Defense. Given the worldwide recognition as an effective treatment of trauma, you can easily see how EMDR therapy would be effective in treating the “everyday” memories that are the reason people have low self-esteem, feelings of powerlessness, and all the myriad problems that bring them in for therapy. Over 100,000 clinicians throughout the world use the therapy. Millions of people have been treated successfully over the past 25 years.</p>
-
-      <h2 class="font-display text-2xl sm:text-3xl text-azul pt-2">How EMDR works</h2>
-      <p>EMDR therapy is an eight-phase treatment. Eye movements (or other bilateral stimulation) are used during one part of the session. After the clinician has determined which memory to target first, he asks the client to hold different aspects of that event or thought in mind and to use his eyes to track the therapist’s hand as it moves back and forth across the client’s field of vision. As this happens, for reasons believed by a Harvard researcher to be connected with the biological mechanisms involved in Rapid Eye Movement (REM) sleep, internal associations arise and the clients begin to process the memory and disturbing feelings. In successful EMDR therapy, the meaning of painful events is transformed on an emotional level. For instance, a rape victim shifts from feeling horror and self-disgust to holding the firm belief that, “I survived it and I am strong.” Unlike talk therapy, the insights clients gain in EMDR therapy result not so much from clinician interpretation, but from the client’s own accelerated intellectual and emotional processes. The net effect is that clients conclude EMDR therapy feeling empowered by the very experiences that once debased them. Their wounds have not just closed, they have transformed. As a natural outcome of the EMDR therapeutic process, the clients’ thoughts, feelings and behavior are all robust indicators of emotional health and resolution—all without speaking in detail or doing homework used in other therapies.</p>
-    </div>
-  </section>
-
-  <!-- INSURANCE -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-5xl px-5 py-14 text-center">
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">In-network with most major plans</p>
-      <h2 class="mt-2 font-display text-3xl text-ink">EMDR is often covered by insurance</h2>
-      <div class="mt-8 grid grid-cols-3 sm:grid-cols-4 lg:grid-cols-6 gap-4 items-center">
-        {insurers.map(([name, src]) => <img src={src} alt={name} loading="lazy" class="h-9 w-full object-contain" />)}
+    <section class="section is-navy">
+      <div class="container">
+        <div class="sec-head"><h2>The eight phases of EMDR</h2><p class="lede">Every course follows the same eight phases. Your first sessions focus on history and preparation, then processing sessions follow. Eye movements happen in phase 4; the phases around it keep you prepared and steady.</p></div>
+        <ol class="tx-phases">
+          {phases.map(([t, d], i) => <li class:list={["tx-phase", i === 3 && "is-hl"]}><b>{i + 1}</b><span><strong>{t}</strong><span>{d}</span></span></li>)}
+        </ol>
       </div>
-      <a href="/rates-and-insurance-coverage/" class="mt-7 inline-block text-sm font-semibold text-azul hover:underline">See rates &amp; insurance →</a>
-    </div>
-  </section>
+    </section>
 
-  <ServicesGrid bg="white" />
-
-  <!-- CTA -->
-  <section class="bg-azul text-white">
-    <div class="mx-auto max-w-3xl px-5 py-16 text-center">
-      <h2 class="font-display text-3xl sm:text-4xl text-white">Ready to start healing?</h2>
-      <p class="mt-4 text-white/85 text-lg">Talk with our Connecticut team about whether EMDR is right for you — confidentially, with no pressure.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg bg-white px-7 h-[45px] font-semibold text-azul hover:bg-crema transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
-        <a href="/admissions/" class="inline-flex justify-center items-center gap-2 rounded-lg border border-white/60 px-7 h-[45px] font-semibold text-white hover:bg-white/10 transition">Request an appointment</a>
+    <!-- Side effects (brief): one panel split by thin rules -->
+    <section class="section is-stone">
+      <div class="container">
+        <div class="sec-head"><h2>Side effects and staying steady</h2><p class="lede">EMDR can stir things up between sessions. Your clinician plans for this with you from the start.</p></div>
+        <div class="emdr-rule-panel">
+          <div><h3>What you might notice</h3><p>Some people have vivid dreams or feel emotional or upset for a while after a session.</p><p class="tx-source" style="margin-top:12px">Source: <a class="inl" href="https://my.clevelandclinic.org/health/treatments/22641-emdr-therapy" target="_blank" rel="noopener">Cleveland Clinic, EMDR therapy</a>.</p></div>
+          <div><h3>How your clinician helps</h3><p>Your therapist will help you prepare and cope, guides the pace and checks in throughout. You stay in control of what you share.</p></div>
+          <div><h3>Learn more first</h3><p>Curious before you book? Our guide to <a class="inl" href="/post/emdr-therapy-what-it-is-side-effects-and-what-to-expect/">EMDR therapy side effects and what a session feels like</a> covers it in more detail.</p></div>
+        </div>
       </div>
-    </div>
-  </section>
+    </section>
 
+    <Team heading="EMDR-Trained Clinicians" lede="Clinicians on our team who list EMDR and trauma among their focus areas. <a class='inl' href='/about-us/team/'>Meet the full team</a>." slugs={["teesha-huertas-lcsw", "meagan-carr-ph-d", "joanne-malinka-lcsw"]} feature={null} tone="white" />
+    <Insurance heading="EMDR is often covered by insurance" lede="In-network with most major plans. We'll verify your benefits before you start, free, in minutes." />
+    <VideoCarousel videos={clientStories} mode="grid" tone="navy" heading="Client Stories, in Their Own Words" lede="Clients share what treatment at Hopewell was like, in their own words." link={{ href: "/testimonials/", label: "Read more patient stories" }} />
+    <Reviews tone="stone" />
+    <Faq faqs={faqs} heading="EMDR: common questions" tone="white" />
+    <RelatedTreatments current="/treatment-methods/emdr/" />
+    <ClosingCta heading="Ready to start healing?" lede="Talk with our Connecticut team about whether EMDR is right for you, confidentially, with no pressure." verifyHref="#verify" />
+  </main>
   <Footer />
+<script>
+  document.querySelectorAll<HTMLButtonElement>(".em-toggle").forEach((b) => b.addEventListener("click", () => {
+    const box = document.getElementById(b.getAttribute("aria-controls")!);
+    const open = box!.classList.toggle("is-open");
+    b.setAttribute("aria-expanded", String(open)); b.textContent = open ? "Show less" : "Read more";
+  }));
+</script>
 </Base>
+
+<style>
+  .hw .emdr-cols { display: grid; grid-template-columns: 1fr 1fr; background: #fff; border: 1px solid var(--hw-line); border-radius: 22px; align-items: start; }
+  .hw .emdr-cols > div { padding: 26px 30px 28px; }
+  .hw .emdr-cols > div + div { border-left: 1px solid var(--hw-line); }
+  .hw .emdr-cols h3 { font-size: 20px; color: var(--hw-navy); }
+  .hw .emdr-cols ul { list-style: none; margin: 10px 0 0; padding: 0; }
+  .hw .emdr-cols li { padding: 12px 0; font-size: 16.5px; line-height: 1.5; }
+  .hw .emdr-cols li + li { border-top: 1px solid var(--hw-line); }
+  .hw .emdr-rule-panel { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: #fff; border: 1px solid var(--hw-line); border-radius: 22px; align-items: start; }
+  .hw .emdr-rule-panel > div { padding: 28px 28px 30px; }
+  .hw .emdr-rule-panel > div + div { border-left: 1px solid var(--hw-line); }
+  .hw .emdr-rule-panel h3 { font-size: 20px; color: var(--hw-navy); }
+  .hw .emdr-rule-panel p { margin-top: 8px; font-size: 16px; line-height: 1.55; }
+  @media (max-width: 860px) {
+    .hw .emdr-cols, .hw .emdr-rule-panel { grid-template-columns: minmax(0, 1fr); }
+    .hw .emdr-cols > div + div, .hw .emdr-rule-panel > div + div { border-left: 0; border-top: 1px solid var(--hw-line); }
+  }
+</style>

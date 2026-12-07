@@ -33,8 +33,8 @@ export default {
   category: "Addiction & Recovery",
   excerpt:
     "Holding a job doesn't rule out alcohol use disorder. Learn the signs of a high functioning alcoholic, how much drinking is too much, and how evening IOP fits around a workday.",
-  heroImage: "/Assets/Blogs/are-you-a-high-functioning-alcoholic.webp",
-  heroAlt: "A man sitting on his couch with his head in his hands next to a bottle of alcohol, illustrating the hidden signs of high-functioning alcoholism",
+  heroImage: "/Assets/hhs-2026/iop-group-session.webp",
+  heroAlt: "An adult outpatient therapy group talking together at Hopewell Health Solutions",
   authorSlug: "kristine-a-schlichting-ph-d",
   reviewerSlug: "teesha-huertas-lcsw",
   datePublished: "2025-07-28",
@@ -182,7 +182,7 @@ export default {
       h2: "Evening IOP for Working Adults in Westbrook and Downtown Glastonbury",
       blocks: [
         {
-          p: "Hopewell Health Solutions offers the <a href=\"/programs/substance-use-iop/\">Addiction and Substance Use IOP</a> at two Connecticut offices: <a href=\"/location/glastonbury-ct-2/\">Downtown Glastonbury at 300 Hebron Avenue, Suite 203</a>, and <a href=\"/location/westbrook-ct/\">Westbrook at 70 Essex Road</a>. Evening scheduling lets you attend treatment after your workday, so you can keep working and live at home while receiving care.",
+          p: "Hopewell Health Solutions offers the <a href=\"/programs/addiction-iop/\">Addiction and Substance Use IOP</a> at two Connecticut offices: <a href=\"/location/glastonbury-ct-2/\">Downtown Glastonbury at 300 Hebron Avenue, Suite 203</a>, and <a href=\"/location/westbrook-ct/\">Westbrook at 70 Essex Road</a>. Evening scheduling lets you attend treatment after your workday, so you can keep working and live at home while receiving care.",
         },
         {
           p: "Most people in the program attend three to five sessions a week, for a few hours per session, usually over six to eight weeks. Each week combines individual therapy, group therapy, cognitive behavioral therapy (CBT) and <a href=\"/treatment-methods/dbt/\">dialectical behavior therapy (DBT)</a> skills, relapse-prevention planning, and life skills such as stress management and communication.",

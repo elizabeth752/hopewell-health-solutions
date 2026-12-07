@@ -1,0 +1,271 @@
+---
+// Addiction and Substance Use IOP — 2026 redesign (Corner Canyon layout). All live copy kept.
+// Client direction (Google Doc "Hopewell Website Updates", 2026-11-16): lead with addiction treatment, use "addiction"
+// alongside "substance use", highlight step-down care after rehab and the SUD groups patients value, and speak to
+// working adults, functioning alcoholism, problem drinking, adult substance use and co-occurring disorders. Addiction
+// services only at 300 Hebron Ave (Downtown Glastonbury) and Westbrook. Unsourced "best IOP" tag dropped; insurance
+// wording positive.
+// 2026-11-16: rebuilt to the "Addiction and Substance Use IOP" content brief (Programs Page Content Brief doc):
+// URL /programs/addiction-iop/ (301 from /programs/substance-use-iop/), brief H1/title/meta, signs, substances &
+// behaviors, Westbrook + shoreline, supportive accommodations, family, 14-question FAQ. Brief [confirm] items written
+// neutrally (detox policy, accommodations details, Westbrook start date).
+import Base from "../../layouts/Base.astro";
+import PageSchema from "../../components/PageSchema.astro";
+import Header from "../../components/Header.astro";
+import Footer from "../../components/Footer.astro";
+import Icon from "../../components/Icon.astro";
+import ServiceHero from "../../components/hw/ServiceHero.astro";
+import Creds from "../../components/hw/Creds.astro";
+import VideoCarousel from "../../components/hw/VideoCarousel.astro";
+import Reviews from "../../components/hw/Reviews.astro";
+import Insurance from "../../components/hw/Insurance.astro";
+import Locations from "../../components/hw/Locations.astro";
+import Team from "../../components/hw/Team.astro";
+import Faq from "../../components/hw/Faq.astro";
+import ClosingCta from "../../components/hw/ClosingCta.astro";
+import Split from "../../components/programs/Split.astro";
+import ReadMore from "../../components/programs/ReadMore.astro";
+import AddictionLevel from "../../components/programs/graphics/AddictionLevel.astro";
+import Quote from "../../components/programs/Quote.astro";
+import IconCards from "../../components/programs/IconCards.astro";
+import CheckList from "../../components/programs/CheckList.astro";
+import ModalitiesOutcomes from "../../components/programs/ModalitiesOutcomes.astro";
+import OtherPrograms from "../../components/programs/OtherPrograms.astro";
+import { STORIES } from "../../data/videos.js";
+import "../../styles/pages/programs.css";
+
+const P = "/Assets/hhs-2026/";
+const heroUsps = [
+  "<a class='inl' href='/what-we-treat/alcohol/'>Alcohol</a>, opioids &amp; stimulants",
+  "Mon–Thu, 3 hours a day",
+  "<a class='inl' href='/treatment-methods/medication-assisted-treatment/'>MAT</a> when appropriate",
+];
+const components = [
+  { icon: "heart", t: "Individual therapy", d: "Address personal challenges and triggers one-on-one." },
+  { icon: "users", t: "Group therapy", d: "Build a support network and foster accountability." },
+  { icon: "brain", t: "CBT &amp; DBT", d: "Develop coping strategies and emotional-regulation skills." },
+  { icon: "shield", t: "Relapse-prevention education", d: "Real tools for sustaining long-term sobriety." },
+  { icon: "compass", t: "Life-skills training", d: "Improve stress management, communication, and goal-setting." },
+];
+const candidates = [
+  "Transitioning from inpatient rehab and needing continued support",
+  "Recovering from a relapse and needing structured treatment",
+  "Needing intensive therapy while maintaining work or family responsibilities",
+  "Ready to build coping skills and a strong support system for lasting sobriety",
+];
+// New (client direction): who the addiction IOP serves.
+const workingAdults = [
+  "Problem drinking that has become harder to control",
+  "Functioning alcoholism, keeping up at work while alcohol takes up more of your life",
+  "Adult substance use, including prescription medications, opioids and stimulants",
+  "<a class='inl' href='/what-we-treat/co-occurring/'>Co-occurring disorders</a>: anxiety, depression or trauma alongside substance use",
+];
+const benefits = [
+  { icon: "swap", t: "Flexibility with structure", d: "Intensive treatment while you maintain daily responsibilities, staying connected with family and work." },
+  { icon: "users", t: "Peer support &amp; connection", d: "<a class='inl' href='/treatment-methods/group-therapy/'>Group therapy</a> builds community, with encouragement and shared experience to help sustain recovery." },
+  { icon: "shield", t: "Skills for long-term sobriety", d: "Relapse-prevention techniques, stress management, and healthier coping to navigate life without substances." },
+];
+const modalities = [
+  { t: "Cognitive Behavioral Therapy (CBT)", icon: "brain" },
+  { t: "Dialectical Behavior Therapy (DBT)", icon: "swap", href: "/treatment-methods/dbt/" },
+  { t: "Individual therapy", icon: "heart" },
+  { t: "Group therapy", icon: "users", href: "/treatment-methods/group-therapy/" },
+  { t: "Relapse-prevention education", icon: "shield" },
+  { t: "Life-skills training", icon: "compass" },
+];
+const stepDown = [
+  { icon: "compass", t: "Coming out of inpatient rehab or detox", d: "Keep the structure you built in rehab while you return to home, work, and family. The addiction IOP picks up where residential care leaves off." },
+  { icon: "refresh", t: "Stepping down from our addiction PHP", d: "Clients in our <a class='inl' href='/programs/partial-hospitalization-program/'>Partial Hospitalization Program</a> move into the addiction IOP as they stabilize, with the same team and one continuous plan." },
+  { icon: "shield", t: "Staying connected after the program", d: "When the IOP ends, outpatient therapy, medication management, and <a class='inl' href='/treatment-methods/medication-assisted-treatment/'>MAT</a> check-ins help protect long-term recovery." },
+];
+const sudGroups = [
+  { icon: "shield", t: "Relapse-prevention group", d: "Spot triggers and high-risk moments early, and build a written plan for them." },
+  { icon: "brain", t: "CBT &amp; DBT skills group", d: "Practical skills for cravings, stress, and difficult emotions." },
+  { icon: "compass", t: "Life-skills group", d: "Stress management, communication, and goal-setting for life in recovery." },
+  { icon: "users", t: "Peer support &amp; process group", d: "Shared experience and accountability with others working toward the same goal." },
+];
+const outcomes = ["Regain a sense of control", "Work toward lasting recovery", "Healthier coping mechanisms", "A stronger support system"];
+const signs = [
+  "You drink or use more, or for longer, than you meant to",
+  "You’ve tried to cut back and it hasn’t stuck",
+  "Cravings, hangovers or withdrawal are getting in the way of work",
+  "People close to you have said they’re worried",
+  "You’re hiding how much you drink or use",
+  "Drinking or drug use is how you cope with stress, anxiety or low mood",
+];
+const behaviors = [
+  { icon: "bolt", t: "Porn addiction", d: `Compulsive use that harms relationships or mood. Read <a class="inl" href="/post/is-porn-addiction-really-a-problem-why-it-might-be-impacting-your-life-more-than-you-think/">why porn addiction may be affecting your life</a> and <a class="inl" href="/post/does-porn-cause-anxiety-understanding-the-possible-connection/">the link between porn and anxiety</a>.` },
+  { icon: "refresh", t: "Scrolling and screen addiction", d: `Hours lost to phones and feeds that crowd out sleep, work and people. See <a class="inl" href="/post/how-to-stop-scrolling-addiction/">how to stop scrolling addiction</a>.` },
+  { icon: "sparkles", t: "Video game addiction", d: `Gaming that takes over school, work or family life. For younger people, see our <a class="inl" href="/programs/teen-iop/">teen IOP</a> and <a class="inl" href="/programs/tween-iop/">tween IOP</a>.` },
+];
+const shoreline = ["Westbrook", "Old Saybrook", "Clinton", "Madison", "Guilford", "Branford", "Niantic"];
+const faqs: [string, string][] = [
+  ["What is an addiction IOP?", "An addiction intensive outpatient program is a structured yet flexible program for addiction and substance use disorders, a higher level of care than weekly outpatient therapy, but without an overnight stay. You receive intensive support several times a week while living at home and keeping up with work, school, and family."],
+  ["How often will I attend, and for how long?", "Four days a week, Monday through Thursday, three hours a day. At 300 Hebron Ave in Glastonbury you can choose a morning (9 AM–12 PM) or evening (5–8 PM) group; in Westbrook the group currently meets in the evening (5–8 PM). Most people attend 8–12 weeks, adjusted to your needs. Your plan is reviewed regularly, and care continues with <a class='inl' href='/programs/counseling/'>outpatient counseling</a> after the IOP. Compare levels of care on our <a class='inl' href='/programs/intensive-outpatient-program/'>IOP overview</a>."],
+  ["Can I step down to the addiction IOP after rehab?", "Yes. Many clients join the addiction IOP right after inpatient rehab or detox, or step down from our <a class='inl' href='/programs/partial-hospitalization-program/'>addiction PHP</a> as they stabilize. It keeps the structure and support in place while you return to daily life, and our team coordinates the handoff with your previous provider."],
+  ["Where is the addiction IOP held?", "In person at our <a class='inl' href='/location/glastonbury-ct-2/'>Downtown Glastonbury office</a> (300 Hebron Avenue) and our <a class='inl' href='/location/westbrook-ct/'>Westbrook office</a> (70 Essex Road), with telehealth available."],
+  ["Is IOP right for me, or do I need inpatient?", "IOP is ideal if you’re ready to commit to recovery but don’t need 24/7 supervision. If you’re experiencing severe withdrawal, need medical detox, or require round-the-clock care, an inpatient program may fit better, our specialists assess to recommend the right level."],
+  ["What substances do you treat?", "<a class='inl' href='/what-we-treat/alcohol/'>Alcohol</a>, <a class='inl' href='/what-we-treat/prescription-drugs/'>prescription medications</a>, opioids, stimulants, and other illicit substances, including <a class='inl' href='/what-we-treat/co-occurring/'>co-occurring mental health conditions</a>."],
+  ["Do I need detox first?", "If you need medical detox, our team will help you find it and plan your next step with us. Our assessment looks at withdrawal risk so you start at the safe level of care."],
+  ["Do you offer medication-assisted treatment (MAT)?", "Yes. <a class='inl' href='/treatment-methods/medication-assisted-treatment/'>Medication-assisted treatment (MAT)</a> is available when appropriate, combined with counseling, through our psychiatric providers and <a class='inl' href='/programs/medication-management/'>medication management</a>."],
+  ["What if I also have depression or anxiety?", "Our <a class='inl' href='/programs/adult-mental-health-iop/'>Adult Mental Health IOP</a> treats mental health and addiction together, and the addiction IOP team works with you on both. Learn more about <a class='inl' href='/what-we-treat/co-occurring/'>co-occurring disorders</a>."],
+  ["Can I keep working during treatment?", "Yes. The addiction IOP is built to fit around work and family, with three-hour morning or evening groups, Monday through Thursday."],
+  ["Is treatment confidential?", "Yes. Substance use treatment records are protected by strict federal privacy rules, and everything you share with our team stays confidential."],
+  ["Does insurance cover addiction treatment?", "We accept all major insurance providers, and we check your benefits for free before you start. We don’t accept Medicare or Medicaid (HUSKY); if that’s your coverage, our team can point you to programs that take it. See <a class='inl' href='/rates-and-insurance-coverage/'>rates and insurance</a>."],
+  ["Do you offer housing during treatment?", "We can connect you with supportive accommodations near our offices while you attend treatment. Ask our admissions team about current options."],
+  ["How can I help a family member?", "Call us with them or on their behalf. We’ll explain the options, how to start the conversation, and what the first steps look like. Our <a class='inl' href='/admissions/'>admissions team</a> talks with families every day."],
+];
+const serviceLd = { "@context": "https://schema.org", "@type": "MedicalTherapy", name: "Addiction IOP (Addiction and Substance Use Intensive Outpatient Program)", url: "https://www.hopewellhealthsolutions.com/programs/addiction-iop/",
+  description: "In-person addiction IOP for alcohol and drug use in Glastonbury and Westbrook, CT, with group therapy, individual counseling, relapse prevention, psychiatric care and MAT when appropriate.",
+  relevantSpecialty: "Addiction", provider: { "@id": "https://www.hopewellhealthsolutions.com/#organization" },
+  availableAtOrFrom: [{ "@id": "https://www.hopewellhealthsolutions.com/location/glastonbury-ct-2/#clinic" }, { "@id": "https://www.hopewellhealthsolutions.com/location/westbrook-ct/#clinic" }] };
+const stories = STORIES.filter((v) => ["7ISgjKEBoZo", "uIlSCS7clwE"].includes(v.yt)).sort((a, b) => (a.yt === "7ISgjKEBoZo" ? -1 : b.yt === "7ISgjKEBoZo" ? 1 : 0));
+---
+
+<Base title="Addiction IOP in Glastonbury & Westbrook, CT | Hopewell" description="In-person addiction IOP in Glastonbury and Westbrook, CT for alcohol and drug use, with therapy, psychiatry and MAT. Keep working while you recover." image={P + "iop-group-room-lights.webp"}>
+  <script type="application/ld+json" set:html={JSON.stringify(serviceLd)} />
+  <Header />
+  <PageSchema kind="program" title="Addiction IOP in Glastonbury & Westbrook, CT" topic="Addiction and Substance Use Intensive Outpatient Program (IOP)" />
+  <main id="main" tabindex="-1" class="hw">
+    <ServiceHero
+      crumbs={[{ label: "Programs", href: "/programs/" }, { label: "IOP", href: "/programs/intensive-outpatient-program/" }, { label: "Addiction and Substance Use IOP" }]}
+      title="Addiction IOP in Glastonbury &amp; Westbrook, CT"
+      lede="In-person, intensive outpatient addiction treatment for alcohol and drug use at 300 Hebron Ave in Glastonbury and in Westbrook, CT, while you live at home and keep working."
+      bullets={heroUsps}
+      facts={[{ icon: "star", text: "4.8 · 368 Google reviews" }, { icon: "pin", text: "300 Hebron Ave & Westbrook" }]}
+      image="/Assets/hhs-2026/adult-evening-iop-group.webp"
+      imagePos="center 35%"
+    >
+      <p style="margin-top:18px;font-size:14.5px;color:#b9cbe0">Clinically reviewed by <a class="inl" href="/provider/kristine-a-schlichting-ph-d/">Kristine Schlichting, PhD</a></p>
+    </ServiceHero>
+    <Creds />
+
+    <Split heading="What is the addiction IOP?">
+      <AddictionLevel slot="media" />
+      <p class="pg-lede"><strong>Structured support, real independence.</strong> A structured yet flexible addiction treatment program, a <a class='inl' href='/post/iop-vs-outpatient-therapy-which-option-is-right-for-you/'>higher level of care than traditional outpatient therapy</a>, while you live at home.</p>
+      <CheckList icon="shield" items={[
+        "Structured care multiple times a week, unlike inpatient rehab",
+        "Keep up with work, school, and family during treatment",
+        "Intensive support that builds independence and accountability",
+        "Recovery from <a class='inl' href='/what-we-treat/alcohol/'>alcohol</a>, <a class='inl' href='/what-we-treat/prescription-drugs/'>prescription medications</a>, opioids, stimulants, and other illicit substances (see <a class='inl' href='/what-we-treat/drug/'>drug addiction</a>)",
+        "Read <a class='inl' href='/post/addiction-iop-treatment-what-it-is-and-why-it-works/'>how addiction IOP works and why</a>"
+      ]} />
+      <ReadMore id="fold-aiop">
+        <p>The Addiction and Substance Use IOP is for people struggling with alcohol, drugs, or prescription medications. It offers a higher level of care than traditional outpatient therapy while letting you live at home and continue your daily life.</p>
+        <p>Unlike inpatient rehab, IOP delivers structured care multiple times a week while you maintain work, school, and family, providing intensive support while building independence and accountability.</p>
+      </ReadMore>
+    </Split>
+
+    <section class="section is-mist" id="signs">
+      <div class="container pg-two">
+        <div>
+          <h2>Signs it may be time for an addiction IOP</h2>
+          <p class="lede" style="margin-top:16px">There’s no single moment when drinking or drug use “counts” as a problem. Most people who call us describe a slow shift: alcohol or drugs became the way to unwind, then the way to get through the day, and now cutting back feels harder than it should. If any of these sound familiar, it’s worth a conversation. This isn’t a diagnosis; it’s a starting point.</p>
+          <p class="lede">An outpatient alcohol and drug treatment program like this one sits between weekly therapy and inpatient rehab. You come in for structured treatment several days a week, then go home to your own bed, your family and your job. Our <a class="inl" href="/admissions/what-to-expect/">assessment</a> helps decide whether IOP, <a class="inl" href="/programs/partial-hospitalization-program/">partial hospitalization (PHP)</a> or another level of care is the right fit.</p>
+        </div>
+        <div class="pg-panel ad-signs"><h3>Common signs (non-diagnostic)</h3><CheckList items={signs} /></div>
+      </div>
+    </section>
+
+    <section class="section is-navy">
+      <div class="container pg-two">
+        <div>
+          <h2>Addiction treatment for working adults</h2>
+          <p class="lede" style="margin-top:16px">Many people who reach out are still working, parenting and showing up for others while drinking or drug use quietly takes more of their life. You don’t have to wait for things to fall apart. Our addiction IOP is built for adults who need real treatment and need to keep their life running, with care for:</p>
+        </div>
+        <ul class="pg-why" style="grid-template-columns:1fr">
+          {workingAdults.map((t, i) => <li><span class="n">{i + 1}</span><span set:html={t} /></li>)}
+        </ul>
+      </div>
+    </section>
+
+    <IconCards heading="Step-down addiction treatment after rehab" lede="The weeks after rehab are when support matters most. Our addiction IOP gives you a structured next step, so recovery keeps going once you are home." items={stepDown} cols={3}>
+      <p class="sec-foot">Need more structure first? Our <a class="inl" href="/programs/partial-hospitalization-program/">addiction PHP</a> in Glastonbury offers six hours of care a day, with a planned step-down into the addiction IOP.</p>
+    </IconCards>
+
+    <IconCards heading="SUD groups in the addiction IOP" lede="<a class='inl' href='/what-we-treat/substance-use-disorder/'>Substance use disorder</a> (SUD) groups are the core of the program, and the part many clients value most and enjoy: a room of people who get it. Each week combines:" items={sudGroups} tone="mist" />
+
+    <section class="section is-white">
+      <div class="container pg-two">
+        <div>
+          <h2>How the addiction IOP works</h2>
+          <p class="lede"><strong>Therapy, education &amp; relapse prevention.</strong> A structured schedule integrates therapy, education, and relapse-prevention strategies for long-term recovery. Each week blends:</p>
+          <ul class="pg-mods" style="grid-template-columns:1fr">
+            {components.map((c) => <li><span class="pg-mod-icon"><Icon name={c.icon} class="h-5 w-5" /></span><span><Fragment set:html={c.t} /><span style="font-weight:500;color:var(--hw-body)" set:html={c.d} /></span></li>)}
+          </ul>
+          <p class="lede">Groups meet <strong>Monday–Thursday, three hours a day</strong>: mornings (9 AM–12 PM) or evenings (5–8 PM) in Glastonbury, evenings in Westbrook. Most participants attend for <strong>8–12 weeks</strong>.</p>
+        </div>
+        <div class="pg-media"><img src="/Assets/AdobeStock_413328337-1747245457937.webp" alt="Adults talking together in a substance use group session" width="1200" height="900" loading="lazy" /></div>
+      </div>
+    </section>
+
+    <section class="section is-stone">
+      <div class="container pg-two">
+        <div>
+          <h2>Is an IOP for addiction or alcohol right for you?</h2>
+          <p class="lede">Find the right level of care. IOP is ideal if you’re ready to commit to recovery but don’t need 24/7 supervision. It’s especially helpful if you’re:</p>
+        </div>
+        <div>
+          <CheckList items={candidates} />
+          <div class="pg-panel"><h3>Need a higher level of care?</h3><p>If you’re experiencing severe withdrawal, need medical detox, or require round-the-clock supervision, an inpatient or residential program may fit better. Our specialists conduct a thorough assessment to recommend the most appropriate level of care.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <IconCards heading="The benefits of an addiction IOP" lede="<a class='inl' href='/post/addiction-iop-treatment-what-it-is-and-why-it-works/'>Why it works</a>." items={benefits} cols={3} />
+
+    <ModalitiesOutcomes mHeading="Modalities used" modalities={modalities} outcomes={outcomes} note="Plus <a class='inl' href='/treatment-methods/medication-assisted-treatment/'>Medication-Assisted Treatment (MAT)</a> &amp; <a class='inl' href='/programs/adult-mental-health-iop/'>co-occurring care</a> when needed." />
+
+    <section class="section is-white" id="behaviors">
+      <div class="container">
+        <div class="sec-head"><h2>Behavioral addictions we also treat</h2><p class="lede">Addiction isn’t only about alcohol and drugs. Some of the people we see are struggling with behaviors that work the same way in the brain: the urge, the short relief, the regret and the cycle starting again. The same skills used in the addiction IOP, understanding triggers, managing cravings and building other ways to cope, help here too, and our team can match you to <a class="inl" href="/programs/counseling/">individual therapy</a>, group work or a higher level of care.</p></div>
+        <div class="ad-beh">
+          {behaviors.map((b) => <div class="ad-beh-card"><span class="pg-mod-icon"><Icon name={b.icon} class="h-5 w-5" /></span><h3>{b.t}</h3><p set:html={b.d} /></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-stone" id="westbrook">
+      <div class="container pg-two">
+        <div>
+          <h2>Addiction treatment in Westbrook and along the shoreline</h2>
+          <p class="lede" style="margin-top:16px">Our Westbrook office at 70 Essex Road opened in September 2026 to bring in-person care closer to shoreline families. Alongside the <a class="inl" href="/programs/womens-wellness-iop/">Women’s Wellness IOP</a> and an <a class="inl" href="/programs/adult-mental-health-iop/">Adult Mental Health IOP</a>, Westbrook is one of the two Hopewell offices that offer addiction treatment, so people living along the shoreline don’t have to drive to Hartford County for an IOP. In Westbrook, addiction care is part of the adult co-ed IOP, which meets Monday–Thursday evenings, 5–8 PM, and treats mental health and substance use together; ask our admissions team about daytime options when you call.</p>
+          <p class="lede">Clients come to Westbrook from Old Saybrook, Clinton, Madison, Guilford, Branford and Niantic. Our other addiction IOP location is <a class="inl" href="/location/glastonbury-ct-2/">300 Hebron Ave in Glastonbury</a>, our main hub for adult IOP and PHP, which serves Hartford County. See the <a class="inl" href="/location/westbrook-ct/">Westbrook office</a> page for hours, photos and directions.</p>
+        </div>
+        <div class="ad-shore">
+          <img src="/Assets/locations/westbrook/exterior.webp" alt="Hopewell Health Solutions addiction IOP office at 70 Essex Road in Westbrook, CT" width="1200" height="900" loading="lazy" />
+          <div class="ad-shore-towns"><strong>Shoreline towns we serve</strong><ul>{shoreline.map((t) => <li><Icon name="pin" class="h-4 w-4" />{t}</li>)}</ul></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-white" id="support">
+      <div class="container pg-two">
+        <div class="pg-panel">
+          <span class="pg-mod-icon"><Icon name="home" class="h-5 w-5" /></span>
+          <h3>Supportive accommodations</h3>
+          <p>Some people need a stable place to stay while they attend treatment, especially after rehab. We can connect you with supportive accommodations near our offices, so you can focus on recovery and still get to group each day. Ask our <a class="inl" href="/admissions/">admissions team</a> about current options and availability.</p>
+        </div>
+        <div class="pg-panel">
+          <span class="pg-mod-icon"><Icon name="users" class="h-5 w-5" /></span>
+          <h3>Help for families</h3>
+          <p>Watching someone you love struggle with alcohol or drugs is exhausting, and it’s hard to know what to say. You can <a class="inl" href="/admissions/for-families/">call us with them or on their behalf</a>. We’ll explain the options, how to start the conversation, and what the first steps look like. Read about <a class="inl" href="/post/signs-of-addiction-in-women/">signs of addiction in women</a> and <a class="inl" href="/post/are-you-a-high-functioning-alcoholic/">high-functioning alcoholism</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <Quote text="Recovery is possible, and you don’t have to do it alone. There is hope to heal." img={P + "php-group-room.webp"} />
+
+    <VideoCarousel videos={stories} heading="Stories of Recovery, in Their Own Words" lede="Clients share what recovery looked like, in their own words." />
+
+    <Team heading="Your Addiction Treatment Team" lede="Licensed addiction counselors, MAT prescribers and peer recovery professionals who know recovery firsthand. <a class='inl' href='/about-us/team/'>Meet our full team</a>." slugs={["teesha-huertas-lcsw", "sherrie-gaudet-lcsw", "katherine-salvador-pa-c", "tj-aitken-cpsrp", "kelvin-young-cpsrp", "sheryll-waring-lpc-ldac", "kaitlyn-czapiga-lmsw"]} tone="white" />
+
+    <Insurance />
+    <Locations heading="Our Locations" lede="The addiction IOP is held at <a class='inl' href='/location/glastonbury-ct-2/'>300 Hebron Ave in Glastonbury</a> and <a class='inl' href='/location/westbrook-ct/'>70 Essex Road in Westbrook</a>, plus virtual visits statewide. Addiction services are offered only at these two offices. Reach us at <a class='inl' href='tel:8607351448'>(860) 735-1448</a> · <a class='inl' href='mailto:hhs4help@gmail.com'>hhs4help@gmail.com</a>." current="glastonbury-ct-2" />
+    <Reviews tone="stone" heading="What Our IOP Clients Say" first={["IOP"]} />
+    <Faq faqs={faqs} heading="Addiction IOP: common questions" tone="white" />
+    <OtherPrograms current="/programs/addiction-iop/" />
+    <ClosingCta heading="Take the first step toward a sober future" lede="If you or a loved one is struggling with addiction and seeking a structured yet flexible treatment option, the Addiction and Substance Use IOP can help. Reach out to Hopewell Health Solutions today, confidentially, with no pressure. Not a substitute for medical detox or emergency care." image={P + "iop-group-session.webp"} />
+  </main>
+  <Footer />
+</Base>

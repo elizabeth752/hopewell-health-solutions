@@ -1,0 +1,165 @@
+/* Long-form SEO blocks (components/seo/Prose.astro) */
+.hw .sp-sec { padding: clamp(52px, 6.5vw, 88px) 0; }
+.hw .sp-grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 0.85fr); gap: clamp(28px, 4.5vw, 64px); align-items: start; }
+.hw .sp-grid.is-flip .sp-copy { order: 2; }
+.hw .sp-grid.is-solo { grid-template-columns: minmax(0, 860px); }
+.hw .sp-copy h2 { margin-bottom: 18px; }
+.hw .sp-copy p { font-size: 17.5px; line-height: 1.75; color: var(--hw-body); }
+.hw .sp-copy p + p { margin-top: 14px; }
+.hw .sp-sub { margin-top: 26px; padding-left: 18px; border-left: 4px solid var(--hw-sky-soft); }
+.hw .sp-sub h3 { font-size: 20px; margin-bottom: 8px; }
+.hw .sp-aside { position: sticky; top: 130px; }
+.hw .sp-aside figure { margin: 0; border-radius: 26px; overflow: hidden; box-shadow: 0 24px 54px rgba(0,29,55,.14); background: #fff; }
+.hw .sp-aside figure img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; display: block; }
+.hw .sp-aside figcaption { padding: 12px 16px; font-family: var(--hw-head); font-size: 14px; font-weight: 700; color: var(--hw-navy); }
+.hw .sp-card { border-radius: 24px; padding: 24px; background: var(--hw-navy); color: #dce6f1; box-shadow: 0 24px 54px rgba(0,29,55,.18); }
+.hw .is-stone .sp-card, .hw .is-mist .sp-card { background: #fff; color: var(--hw-body); border: 1px solid var(--hw-line); box-shadow: 0 18px 40px rgba(0,29,55,.08); }
+.hw .sp-card-h { font-family: var(--hw-head); font-weight: 800; font-size: 18px; color: #fff; margin-bottom: 14px; }
+.hw .is-stone .sp-card-h, .hw .is-mist .sp-card-h { color: var(--hw-navy); }
+.hw .sp-card ul, .hw .sp-card ol { list-style: none; margin: 0; padding: 0; display: grid; gap: 12px; }
+.hw .sp-card li { display: flex; gap: 12px; align-items: flex-start; font-size: 15.5px; line-height: 1.5; }
+.hw .sp-card .icon-badge { width: 40px; height: 40px; border-radius: 12px; background: rgba(156,195,234,.16); color: var(--hw-sky); }
+.hw .is-stone .sp-card .icon-badge, .hw .is-mist .sp-card .icon-badge { background: var(--hw-mist); color: var(--hw-blue); }
+.hw .sp-card .icon-badge svg { width: 20px; height: 20px; }
+.hw .sp-card li > span:last-child { padding-top: 8px; }
+.hw .sp-n { width: 34px; height: 34px; flex: none; border-radius: 50%; display: grid; place-items: center; background: var(--hw-bright); color: #fff; font-family: var(--hw-head); font-weight: 800; }
+.hw .sp-steps li > span:last-child { display: grid; gap: 2px; padding-top: 4px !important; }
+.hw .sp-steps strong { font-family: var(--hw-head); color: #fff; font-size: 16px; }
+.hw .is-stone .sp-steps strong, .hw .is-mist .sp-steps strong { color: var(--hw-navy); }
+.hw .sp-card a { color: inherit; }
+.hw .sp-tbl table { width: 100%; border-collapse: collapse; font-size: 14.5px; }
+.hw .sp-tbl th, .hw .sp-tbl td { text-align: left; padding: 10px 8px; border-top: 1px solid rgba(255,255,255,.14); vertical-align: top; }
+.hw .is-stone .sp-tbl th, .hw .is-stone .sp-tbl td, .hw .is-mist .sp-tbl th, .hw .is-mist .sp-tbl td { border-top-color: var(--hw-line); }
+.hw .sp-tbl thead th { border-top: 0; font-family: var(--hw-head); font-size: 12.5px; text-transform: uppercase; letter-spacing: .05em; color: var(--hw-sky); }
+.hw .is-stone .sp-tbl thead th { color: var(--hw-blue); }
+.hw .sp-tbl tbody th { font-family: var(--hw-head); font-weight: 700; color: #fff; }
+.hw .is-stone .sp-tbl tbody th, .hw .is-mist .sp-tbl tbody th { color: var(--hw-navy); }
+@media (max-width: 999px) { .hw .sp-grid { grid-template-columns: minmax(0, 1fr); } .hw .sp-grid.is-flip .sp-copy { order: 0; } .hw .sp-aside { position: static; } }
+@media (max-width: 640px) { .hw .sp-copy p { font-size: 16.5px; } }
+
+/* Corner Canyon alignment (2026-11-16): side cards sit flush with the top of the copy, never sticky or centred. */
+.hw .sp-aside { position: static; align-self: start; }
+.hw .sp-grid { align-items: start; }
+
+/* Corner Canyon phase row for step asides (CC tp-phases): heading + copy stacked on top, then the steps as one
+   full-width row: a navy header band with numbered stone tiles across under it. */
+.hw .sp-grid:has(> .sp-steps) { grid-template-columns: minmax(0, 1fr); gap: 30px; }
+.hw .sp-grid:has(> .sp-steps) .sp-copy { order: 0; max-width: 860px; }
+.hw .sp-aside.sp-steps { order: 1; }
+.hw .sp-steps .sp-card, .hw .is-stone .sp-steps .sp-card, .hw .is-mist .sp-steps .sp-card { padding: 0; overflow: hidden; border-radius: 24px; background: #fff; border: 1px solid var(--hw-line); box-shadow: none; color: var(--hw-body); }
+.hw .sp-steps .sp-card-h, .hw .is-stone .sp-steps .sp-card-h, .hw .is-mist .sp-steps .sp-card-h { margin: 0; padding: 18px 22px; background: var(--hw-navy); color: #fff; font-size: 20px; }
+.hw .sp-steps .sp-card ol { grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 10px; padding: 14px; }
+.hw .sp-steps .sp-card li { padding: 14px; border-radius: 16px; background: var(--hw-stone, #f3efe7); }
+.hw .is-stone .sp-steps .sp-card li { background: var(--hw-mist); }
+.hw .sp-steps .sp-n { background: var(--hw-navy); }
+.hw .sp-steps strong, .hw .is-stone .sp-steps strong, .hw .is-mist .sp-steps strong { color: var(--hw-navy); }
+@media (max-width: 599px) { .hw .sp-steps .sp-card ol { grid-template-columns: minmax(0, 1fr); } }
+/* Phones/tablets (mobile QA 2026-11-18): aside photos and episode covers show whole, at their own shape. */
+@media (max-width: 999px) { .hw .sp-aside figure img { aspect-ratio: auto; height: auto; } }
+
+/* Prose asides: iopfit (IOP "middle step of care") and serve (Teen/Tween "Who we serve"), moved from Prose.astro 2026-11-18. */
+/* iopfit aside (2026-11-18): designed for the navy card (white sections); light-card overrides for stone/mist sections below. */
+  .hw .sp-card.iopfit .if-ladder { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column-reverse; gap: 8px; }
+  .hw .sp-card.iopfit .if-ladder li { position: relative; display: flex; flex-direction: column; gap: 2px; padding: 10px 14px 10px 16px; border-radius: 12px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.12); border-left: 4px solid rgba(156,195,234,.45); font-size: 15px; line-height: 1.35; }
+  .hw .sp-card.iopfit .if-ladder li:nth-child(1) { margin-right: 30%; } .hw .sp-card.iopfit .if-ladder li:nth-child(2) { margin-right: 15%; } .hw .sp-card.iopfit .if-ladder li:nth-child(3) { margin-right: 6%; }
+  .hw .sp-card.iopfit .if-ladder li span { font-weight: 800; color: #fff; font-size: 15px; padding: 0; }
+  .hw .sp-card.iopfit .if-ladder li small { font-size: 13px; color: #b9cbe0; }
+  .hw .sp-card.iopfit .if-ladder li.is-on { background: #fff; border-color: #fff; border-left-color: #e0b56a; box-shadow: 0 10px 24px rgba(0,0,0,.22); }
+  .hw .sp-card.iopfit .if-ladder li.is-on span { color: var(--hw-navy, #0b2f55); } .hw .sp-card.iopfit .if-ladder li.is-on small { color: var(--hw-slate, #55657a); }
+  .hw .sp-card.iopfit .if-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 5px; }
+  .hw .sp-card.iopfit .if-day { display: grid; justify-items: center; gap: 2px; padding: 8px 0; border-radius: 10px; background: rgba(255,255,255,.07); }
+  .hw .sp-card.iopfit .if-day b { font-size: 12px; color: #dce6f1; } .hw .sp-card.iopfit .if-day i { font-style: normal; font-size: 12px; color: #9fb4cc; }
+  .hw .sp-card.iopfit .if-day.is-on { background: #e0b56a; } .hw .sp-card.iopfit .if-day.is-on b, .hw .sp-card.iopfit .if-day.is-on i { color: var(--hw-navy, #0b2f55); }
+  .hw .sp-card.iopfit .if-tracks { list-style: none; margin: 14px 0 0; padding: 0; display: grid; gap: 8px; }
+  .hw .sp-card.iopfit .if-tracks li { display: flex; gap: 8px; align-items: baseline; font-size: 14.5px; line-height: 1.4; color: #dce6f1; }
+  .hw .sp-card.iopfit .if-tracks b { min-width: 9.5em; color: #e0b56a; font-weight: 800; }
+  .hw .is-stone .sp-card.iopfit .if-ladder li, .hw .is-mist .sp-card.iopfit .if-ladder li { background: var(--hw-stone, #f3f1ec); border-color: var(--hw-line, #d5dfe9); }
+  .hw .is-stone .sp-card.iopfit .if-ladder li span, .hw .is-mist .sp-card.iopfit .if-ladder li span { color: var(--hw-navy, #0b2f55); }
+  .hw .is-stone .sp-card.iopfit .if-ladder li small, .hw .is-mist .sp-card.iopfit .if-ladder li small { color: var(--hw-slate, #55657a); }
+  .hw .is-stone .sp-card.iopfit .if-ladder li.is-on, .hw .is-mist .sp-card.iopfit .if-ladder li.is-on { background: var(--hw-navy, #0b2f55); border-left-color: #e0b56a; }
+  .hw .is-stone .sp-card.iopfit .if-ladder li.is-on span, .hw .is-mist .sp-card.iopfit .if-ladder li.is-on span, .hw .is-stone .sp-card.iopfit .if-ladder li.is-on small, .hw .is-mist .sp-card.iopfit .if-ladder li.is-on small { color: #fff; }
+  .hw .is-stone .sp-card.iopfit .if-day, .hw .is-mist .sp-card.iopfit .if-day { background: var(--hw-stone, #f3f1ec); }
+  .hw .is-stone .sp-card.iopfit .if-day b, .hw .is-mist .sp-card.iopfit .if-day b { color: var(--hw-navy, #0b2f55); }
+  .hw .is-stone .sp-card.iopfit .if-tracks li, .hw .is-mist .sp-card.iopfit .if-tracks li { color: var(--hw-body, #22303f); }
+  .hw .is-stone .sp-card.iopfit .if-tracks b, .hw .is-mist .sp-card.iopfit .if-tracks b { color: var(--hw-navy, #0b2f55); }
+  @media (max-width: 480px) { .hw .sp-card.iopfit .if-ladder li:nth-child(1) { margin-right: 18%; } .hw .sp-card.iopfit .if-ladder li:nth-child(2) { margin-right: 9%; } .hw .sp-card.iopfit .if-ladder li:nth-child(3) { margin-right: 4%; } .hw .sp-card.iopfit .if-tracks b { min-width: 8.5em; } }
+  /* serve aside (Teen / Tween IOP "Who we serve", 2026-11-18): age badge, experience stat, coloured concern tiles,
+     inclusive row and a seal-style licence badge. Built for the white card (stone sections). */
+  .hw .sv-top { display: flex; align-items: center; gap: 18px; }
+  .hw .sv-age { flex: none; display: grid; place-items: center; align-content: center; width: 124px; height: 124px; border-radius: 50%; background: var(--hw-navy, #0b2f55); box-shadow: 0 0 0 6px #fff, 0 0 0 8px #e0b56a; text-align: center; }
+  .hw .sv-age-n { font-family: var(--hw-head); font-weight: 800; font-size: 32px; line-height: 1; color: #e0b56a; }
+  .hw .sv-age-l { margin-top: 4px; font-size: 13px; font-weight: 700; color: #fff; }
+  .hw .sv-exp { display: grid; gap: 4px; }
+  .hw .sv-exp strong { font-family: var(--hw-head); font-weight: 800; font-size: 28px; line-height: 1; color: var(--hw-navy, #0b2f55); }
+  .hw .sv-exp span { font-size: 14px; line-height: 1.4; color: var(--hw-slate, #55657a); }
+  .hw .sp-card ul.sv-tiles { margin-top: 20px; gap: 10px; }
+  .hw .sp-card .sv-tiles li.sv-t { display: flex; gap: 12px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; border-left: 4px solid var(--c); background: var(--bg); font-size: 15px; }
+  .hw .sp-card .sv-tiles li > span:last-child { padding-top: 0; }
+  .hw .sv-t.is-rose { --c: #c4566b; --bg: #fbecef; } .hw .sv-t.is-amber { --c: #c58a2c; --bg: #fbf2e1; } .hw .sv-t.is-sky { --c: #265489; --bg: #e7f0fa; } .hw .sv-t.is-sage { --c: #3f7a5f; --bg: #e6f1eb; }
+  .hw .sv-i { flex: none; display: grid; place-items: center; width: 36px; height: 36px; border-radius: 10px; background: #fff; color: var(--c, #3f7a5f); }
+  .hw .sv-tx { display: grid; gap: 3px; padding-top: 7px; }
+  .hw .sv-tx b { font-family: var(--hw-head); font-weight: 800; color: var(--hw-navy, #0b2f55); line-height: 1.3; }
+  .hw .sv-tx small { font-size: 13px; color: var(--hw-slate, #55657a); }
+  .hw .sv-tx small a { color: #c4566b; font-weight: 800; }
+  .hw .sv-inc { --c: #3f7a5f; display: flex; gap: 12px; align-items: center; margin-top: 10px; padding: 12px 14px; border-radius: 14px; background: #e6f1eb; font-size: 15px; font-weight: 700; color: var(--hw-navy, #0b2f55); line-height: 1.35; }
+  .hw .sv-inc a { color: #2f6a50; }
+  .hw .sv-seal { display: flex; gap: 14px; align-items: center; margin-top: 16px; padding-top: 16px; border-top: 1px dashed var(--hw-line, #d5dfe9); font-family: var(--hw-head); font-weight: 800; font-size: 15px; color: var(--hw-navy, #0b2f55); }
+  .hw .sv-seal-r { flex: none; display: grid; place-items: center; width: 54px; height: 54px; border-radius: 50%; background: #fbf2e1; color: #a8742a; border: 2px dashed #e0b56a; box-shadow: inset 0 0 0 4px #fff; }
+  @media (max-width: 480px) { .hw .sv-age { width: 104px; height: 104px; } .hw .sv-age-n { font-size: 27px; } .hw .sv-exp strong { font-size: 24px; } }
+.hw .sp-card .sv-tiles li.sv-t { align-items: center; }
+.hw .sp-card .sv-tiles li.sv-t > .sv-tx { padding-top: 0; }
+.hw .sv-top { padding-left: 8px; }
+
+/* Postpartum graphic (Women's Wellness, user 2026-11-18). */
+.hw .ppg-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.hw .ppg-col { padding: 14px; border-radius: 16px; background: var(--hw-stone); display: grid; gap: 6px; align-content: start; }
+.hw .ppg-col.is-more { background: var(--hw-navy); color: #fff; }
+.hw .ppg-tag { justify-self: start; padding: 3px 10px; border-radius: 999px; background: #fff; color: var(--hw-navy); font-size: 12.5px; font-weight: 700; }
+.hw .ppg-col.is-more .ppg-tag { background: #e0b56a; color: #0b2f55; }
+.hw .ppg-col b { font-family: var(--hw-head); font-size: 17px; color: var(--hw-navy); }
+.hw .ppg-col.is-more b { color: #fff; }
+.hw .ppg-col ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 5px; font-size: 14px; line-height: 1.4; }
+.hw .ppg-col li::before { content: "•"; margin-right: 7px; color: #b6863c; }
+.hw .ppg-col.is-more li::before { color: #e0b56a; }
+.hw .ppg-time { margin: 14px 0 0; display: grid; grid-template-columns: repeat(3, 1fr); position: relative; text-align: center; font-size: 13px; font-weight: 700; color: var(--hw-navy); }
+.hw .ppg-time::before { content: ""; position: absolute; left: 16%; right: 16%; top: -6px; height: 3px; border-radius: 3px; background: linear-gradient(90deg, #9cc3ea, #b6863c); }
+.hw .ppg-foot { margin: 12px 0 0; font-size: 14px; line-height: 1.5; color: var(--hw-body); }
+.hw .ppg-foot a { color: var(--hw-blue); font-weight: 700; }
+@media (max-width: 460px) { .hw .ppg-cols { grid-template-columns: minmax(0, 1fr); } }
+/* Postpartum card sits on the navy aside card: light-on-dark version. */
+.hw .ppg .ppg-col { background: rgba(255,255,255,.08); border: 1px solid rgba(255,255,255,.14); color: #dce6f1; }
+.hw .ppg .ppg-col b { color: #fff; }
+.hw .ppg .ppg-col.is-more { background: #fff; color: var(--hw-body); border-color: #fff; }
+.hw .ppg .ppg-col.is-more b { color: var(--hw-navy); }
+.hw .ppg .ppg-col.is-more li::before { color: #b6863c; }
+.hw .ppg .ppg-tag { background: rgba(255,255,255,.16); color: #fff; }
+.hw .ppg .ppg-col.is-more .ppg-tag { background: #e0b56a; color: #0b2f55; }
+.hw .ppg .ppg-time { color: #fff; }
+.hw .ppg .ppg-foot { color: #dce6f1; }
+.hw .ppg .ppg-foot a { color: #9cc3ea; }
+
+/* Folded long text blocks (Prose, 2026-11-18). */
+.hw .sp-fold { display: none; }
+.hw .sp-fold.is-open { display: block; }
+.hw .sp-fold > * + * , .hw .sp-fold > p:first-child { margin-top: 14px; }
+.hw .sp-more { display: inline-flex; align-items: center; gap: 6px; margin-top: 16px; padding: 10px 20px; border-radius: 999px; border: 1.5px solid var(--hw-navy); background: transparent; color: var(--hw-navy); font-weight: 700; font-size: 15px; cursor: pointer; }
+.hw .sp-more:hover { background: var(--hw-navy); color: #fff; }
+.hw .is-navy .sp-more { border-color: #fff; color: #fff; }
+
+/* "An IOP week" moved under the text (user 2026-11-18: no white space under the copy). Light card, same day chips. */
+.hw .if-weekcard { margin-top: 28px; padding: 22px 24px; border-radius: 22px; background: var(--hw-stone); border: 1px solid var(--hw-line); }
+.hw .if-weekcard .sp-card-h { color: var(--hw-navy); margin: 0 0 12px; }
+.hw .if-weekcard .if-day { background: #fff; color: var(--hw-slate); }
+.hw .if-weekcard .if-day.is-on { background: #e0b56a; color: #0b2f55; }
+.hw .if-weekcard .if-tracks { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; margin-top: 14px; }
+.hw .if-weekcard .if-tracks li { display: grid; gap: 2px; padding: 10px 12px; border-radius: 12px; background: #fff; color: var(--hw-body); font-size: 14.5px; border: 0; }
+.hw .if-weekcard .if-tracks b { color: #b6863c; }
+@media (max-width: 560px) { .hw .if-weekcard .if-tracks { grid-template-columns: minmax(0, 1fr); } .hw .if-weekcard { padding: 18px; } }
+.hw .if-weekcard .if-week { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.hw .if-weekcard .if-day { display: grid; justify-items: center; gap: 2px; padding: 10px 0; border-radius: 12px; }
+.hw .if-weekcard .if-day b { font-size: 13px; color: var(--hw-navy); } .hw .if-weekcard .if-day i { font-style: normal; font-size: 12.5px; color: var(--hw-slate); }
+.hw .if-weekcard .if-day.is-on i { color: #0b2f55; }
+.hw .if-weekcard .if-tracks { list-style: none; padding: 0; }
+
+/* Wide (16:9) covers, e.g. podcast episodes: show the whole image, no crop (2026-11-18). */
+.hw .sp-aside figure.is-wide img { aspect-ratio: 16 / 9; object-fit: contain; background: #0b2f55; height: auto; }

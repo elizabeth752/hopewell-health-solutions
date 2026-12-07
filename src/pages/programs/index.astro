@@ -1,192 +1,397 @@
 ---
+import Team from "../../components/hw/Team.astro";
+// /programs/ hub — full redesign (user 2026-11-16 "redesign the whole programs page") to the Programs hub brief.
+// Owns: "iop programs in ct", "php vs iop / iop vs php", "signs you need iop / when to go to iop", "does insurance cover
+// iop ct" (FAQ), "addiction treatment programs ct"; supports "outpatient mental health ct". Single-program terms stay on
+// the program pages. Locations follow src/data/locations.js offers (client-confirmed in the Website Updates doc), which
+// overrides the brief's "confirm" rows. Compliance: addiction wording, no outcome/"best" claims, no coverage promise,
+// initials-only reviews, real photos only.
 import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
-import LeadForm from "../../components/LeadForm.astro";
-import MediaStrip from "../../components/MediaStrip.astro";
-import PageSchema from "../../components/PageSchema.astro";
+import ServiceHero from "../../components/hw/ServiceHero.astro";
+import Creds from "../../components/hw/Creds.astro";
+import VideoCarousel from "../../components/hw/VideoCarousel.astro";
+import Reviews from "../../components/hw/Reviews.astro";
+import Insurance from "../../components/hw/Insurance.astro";
+import Locations from "../../components/hw/Locations.astro";
+import Faq from "../../components/hw/Faq.astro";
+import Prose from "../../components/seo/Prose.astro";
+import { VIDEOS } from "../../data/videos.js";
+import { PHONE } from "../../data/site.js";
+import OfficeFinder from "../../components/hw/OfficeFinder.astro";
+import { locations } from "../../data/locations.js";
+import ClosingCta from "../../components/hw/ClosingCta.astro";
+import Outcomes from "../../components/hw/Outcomes.astro";
+import "../../styles/pages/programs.css";
+import "../../styles/pages/hubs.css";
+import "../../styles/pages/seo.css";
 
-const canonical = "https://www.hopewellhealthsolutions.com/programs/";
+const SITE = "https://www.hopewellhealthsolutions.com";
+const canonical = SITE + "/programs/";
+const P = "/Assets/hhs-2026/";
 
-const iop = [
-  { t: "Intensive Outpatient Program (IOP)", d: "Structured therapy several days a week, while you live at home, work, and parent.", href: "/programs/intensive-outpatient-program/", icon: "calendar" },
-  { t: "Adult Co-Occurring IOP", d: "IOP for adults facing mental health and co-occurring substance use, together.", href: "/programs/adult-mental-health-iop/", icon: "users" },
-  { t: "Teen & Tween IOP", d: "After-school support for ages 8–18, with the whole family involved.", href: "/programs/teen-tween-iop/", icon: "sparkles" },
-  { t: "Women’s Wellness IOP", d: "Trauma-informed, DBT-based care in a women-only group.", href: "/programs/womens-wellness-iop/", icon: "heart" },
-  { t: "Women’s Trauma IOP", d: "A women-only group built specifically around trauma and healing.", href: "/programs/womens-trauma-iop/", icon: "heart" },
-  { t: "First Responder IOP", d: "Specialized care for police, fire, EMS & dispatch — with people who get it.", href: "/programs/first-responder-iop/", icon: "shield" },
-  { t: "Addiction and Substance Use IOP", d: "Addiction treatment with SUD groups and dual-diagnosis care, and a step-down after rehab. In Glastonbury and Westbrook.", href: "/programs/substance-use-iop/", icon: "pill" },
+// Program chooser: one tab per audience. Each panel = a large real photo + program rows (thumb, who, schedule, office).
+// Locations from locations.js offers + each program page (Women's Trauma / First Responder IOP: 300 Hebron Ave).
+const groups = [
+  { id: "adults", t: "Adults", icon: "users", img: P + "adult-evening-iop-group.webp", alt: "An adult evening IOP group with Hopewell clinicians",
+    intro: "Structured care for adults 18+ dealing with depression, anxiety, trauma or mood disorders, from several hours a week to full days.", items: [
+    { t: "IOP Overview", href: "/programs/intensive-outpatient-program/", img: P + "iop-group-room-lights.webp", who: "Compare every intensive outpatient program", sched: "About 3 hours a day, Mon–Thu", where: "300 Hebron Ave, 1420 Main St & Westbrook",
+      d: `Start with our <a class="inl" href="/programs/intensive-outpatient-program/">intensive outpatient programs in Connecticut</a> to compare every IOP track.` },
+    { t: "Adult Mental Health IOP", href: "/programs/adult-mental-health-iop/", img: "/Assets/AdobeStock_413328337-1747245457937.webp", who: "Mental health and substance use treated together", sched: "9 AM–12 PM or 5–8 PM, Mon–Thu", where: "300 Hebron Ave & Westbrook",
+      d: `See the <a class="inl" href="/programs/adult-mental-health-iop/">Adult Mental Health IOP</a>, with morning and evening tracks.` },
+    { t: "Partial Hospitalization (PHP)", href: "/programs/partial-hospitalization-program/", img: P + "php-group-room.webp", who: "Full-day care without an inpatient stay", sched: "About 6 hours a day, Mon–Fri", where: "300 Hebron Ave, Glastonbury",
+      d: `Learn about the <a class="inl" href="/programs/partial-hospitalization-program/">partial hospitalization program</a>, the highest level of outpatient care.` },
+  ] },
+  { id: "addiction", t: "Addiction", icon: "link", img: P + "tx-group-room-2.webp", alt: "A small Hopewell group talking together in a group room",
+    intro: "Addiction treatment for alcohol and drug use, with mental health care built in. Offered at 300 Hebron Ave in Glastonbury and in Westbrook.", items: [
+    { t: "Addiction and Substance Use IOP", href: "/programs/addiction-iop/", img: "/Assets/AdobeStock_404268940.webp", who: "Adults with alcohol or drug use", sched: "9 AM–12 PM or 5–8 PM, Mon–Thu", where: "300 Hebron Ave & Westbrook",
+      d: `SUD groups, dual-diagnosis care and a step-down after rehab. See the <a class="inl" href="/programs/addiction-iop/">Addiction IOP</a>.` },
+    { t: "Medication-Assisted Treatment (MAT)", href: "/treatment-methods/medication-assisted-treatment/", img: "/Assets/Blogs/suboxone-a-cornerstone-of-mat-at-hopewell-health-solutions-hero.webp", who: "Medication plus counseling for opioid and alcohol use", sched: "Alongside your program", where: "300 Hebron Ave & Westbrook",
+      d: `<a class="inl" href="/treatment-methods/medication-assisted-treatment/">Medication-assisted treatment</a>, managed by our psychiatric team when it fits.` },
+  ] },
+  { id: "women", t: "Women", icon: "heart", img: P + "womens-wellness-team-2.webp", alt: "Women clinicians from Hopewell's Women's Wellness IOP team with the office therapy dog",
+    intro: "Women-only groups led by clinicians who specialize in women’s mental health, for burnout, life transitions, postpartum challenges and trauma.", items: [
+    { t: "Women’s Wellness IOP", href: "/programs/womens-wellness-iop/", img: "/Assets/hhs-2026/womens-wellness-circle-table.webp", who: "Anxiety, depression, transitions, postpartum", sched: "9 AM–12 PM or 5–8 PM, Mon–Thu", where: "300 Hebron Ave & Westbrook",
+      d: `Trauma-informed, DBT-based care. See the <a class="inl" href="/programs/womens-wellness-iop/">Women’s Wellness IOP in Connecticut</a>.` },
+    { t: "Women’s Trauma IOP", href: "/programs/womens-trauma-iop/", img: P + "womens-trauma-iop-group-room.webp", who: "Adult women healing from trauma", sched: "5–8 PM, Mon–Thu", where: "300 Hebron Ave, Glastonbury",
+      d: `EMDR, somatic approaches and trauma-focused CBT in our <a class="inl" href="/programs/womens-trauma-iop/">women’s trauma IOP</a>.` },
+  ] },
+  { id: "teens", t: "Teens & tweens", icon: "sparkles", img: P + "teen-iop-outside.webp", alt: "Teen IOP group outside Hopewell's South Glastonbury office",
+    intro: "After-school programs with family involvement and school coordination, at our South Glastonbury office. Counseling and medication management for children 4 and up, plus play therapy for young children at select offices.", items: [
+    { t: "Teen IOP (13–17)", href: "/programs/teen-iop/", img: "/Assets/tweens-1729660767703.webp", who: "Anxiety, depression, school refusal, self-harm", sched: "5–8 PM, Mon–Thu", where: "1420 Main St, South Glastonbury",
+      d: `After-school groups with family sessions. Read about the <a class="inl" href="/programs/teen-iop/">Teen IOP</a>.` },
+    { t: "Tween IOP (8–12)", href: "/programs/tween-iop/", img: P + "sg-tween-group-room.webp", who: "Play, skills and parent coaching", sched: "4:30–7:30 PM, Mon–Thu", where: "1420 Main St, South Glastonbury",
+      d: `Age-matched groups for younger kids. Explore the <a class="inl" href="/programs/tween-iop/">Tween IOP</a>.` },
+  ] },
+  { id: "first-responders", t: "First responders", icon: "shield", img: "/Assets/First%20responder.webp", alt: "A line of firefighters in turnout gear",
+    intro: "Specialized care for police, fire, EMS and dispatch, with clinicians who understand the culture, confidentiality and schedules involved.", items: [
+    { t: "First Responder IOP", href: "/programs/first-responder-iop/", img: "/Assets/service/first-responder-session.webp", who: "Police, fire, EMS, dispatch", sched: "9 AM–12 PM, Mon–Thu", where: "300 Hebron Ave, Glastonbury",
+      d: `A group with peers who get it. See the <a class="inl" href="/programs/first-responder-iop/">First Responder IOP</a>.` },
+  ] },
+  { id: "psychiatry", t: "Psychiatry, TMS & testing", icon: "pill", img: P + "tms-neurostar-room.webp", alt: "A NeuroStar TMS treatment room at Hopewell in Glastonbury",
+    intro: "Outpatient psychiatry, therapy and specialized treatment, for ongoing care or the step after a program.", items: [
+    { t: "Medication Management", href: "/programs/medication-management/", img: "/Assets/evaluation-session.webp", who: "Psychiatric care for ages 4 and up", sched: "Outpatient visits", where: "All six offices",
+      d: `Thoughtful prescribing, with <a class="inl" href="/treatment-methods/genesight-testing/">GeneSight® testing</a>. See <a class="inl" href="/programs/medication-management/">medication management</a>.` },
+    { t: "Counseling", href: "/programs/counseling/", img: P + "westbrook-counseling-office.webp", who: "Individual, family, group and DBT therapy", sched: "Weekly or twice weekly", where: "All six offices + telehealth",
+      d: `A licensed therapist, in person or by telehealth. Explore <a class="inl" href="/programs/counseling/">counseling at Hopewell</a>.` },
+    { t: "TMS Therapy", href: "/treatment-methods/tms/", img: P + "tms-neurostar-device.webp", who: "Depression that hasn’t responded to medication", sched: "Outpatient treatment", where: "Glastonbury",
+      d: `FDA-cleared, drug-free NeuroStar® treatment. Learn about <a class="inl" href="/treatment-methods/tms/">TMS therapy</a>.` },
+    { t: "ADHD & Neuropsychological Testing", href: "/treatment-methods/neuropsychological-testing/", img: "/Assets/Blogs/inpatient-vs-intensive-outpatient-programs-understanding-the-right-fit-for-your-child.webp", who: "Attention, learning and memory", sched: "Evaluation", where: "Ask our team",
+      d: `<a class="inl" href="/treatment-methods/adhd-testing/">ADHD testing</a> and <a class="inl" href="/treatment-methods/neuropsychological-testing/">neuropsychological testing</a>.` },
+  ] },
 ];
-const more = [
-  { t: "Partial Hospitalization (PHP)", d: "Full-day treatment — the highest level of outpatient care, without an inpatient stay.", href: "/programs/partial-hospitalization-program/", icon: "shield" },
-  { t: "Medication Management", d: "Expert psychiatric prescribing for ages 4 and up — thoughtful, never one-size-fits-all.", href: "/programs/medication-management/", icon: "pill" },
-  { t: "Counseling", d: "Individual, couples & family counseling, in person or by telehealth.", href: "/programs/counseling/", icon: "heart" },
+const allItems = groups.flatMap((g) => g.items);
+
+// Level-of-care timetable (PHP 9 AM–3 PM Mon–Fri, settled 2026-11-18 from admissions calls; IOP 3 h Mon–Thu day/evening; teen/tween after school).
+const DAYS = ["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"];
+const tt = [
+  { t: "PHP", sub: "Partial hospitalization", hrs: "About 30 h a week", tone: "navy", days: 5, time: "9 AM–3 PM", href: "/programs/partial-hospitalization-program/" },
+  { t: "IOP · day", sub: "Adults & first responders", hrs: "About 12 h a week", tone: "blue", days: 4, time: "9 AM–12 PM", href: "/programs/intensive-outpatient-program/" },
+  { t: "IOP · evening", sub: "Adults & women", hrs: "About 12 h a week", tone: "blue", days: 4, time: "5–8 PM", href: "/programs/intensive-outpatient-program/" },
+  { t: "IOP · after school", sub: "Teens & tweens", hrs: "About 12 h a week", tone: "sky", days: 4, time: "4:30–8 PM", href: "/programs/teen-iop/" },
+  { t: "Outpatient", sub: "Counseling & medication", hrs: "1–2 sessions a week", tone: "gold", days: 0, time: "", href: "/programs/counseling/" },
 ];
-const continuum = [
-  { t: "Outpatient Therapy", d: "Weekly individual, couples & family sessions", level: 1 },
-  { t: "Intensive Outpatient (IOP)", d: "3 hrs/day · 4 days/week · day or evening", level: 2 },
-  { t: "Partial Hospitalization (PHP)", d: "Full-day care — highest outpatient level", level: 3 },
+const levels = [
+  { t: "PHP", icon: "sun", fit: "Symptoms make it hard to get through the day, or you’re stepping down from a hospital stay.", len: "Set with your care team", href: "/programs/partial-hospitalization-program/", cta: "About PHP" },
+  { t: "IOP", icon: "calendar", fit: "Weekly therapy isn’t enough, but you can keep up with work, school or family.", len: "Most IOPs run 8–12 weeks", href: "/programs/intensive-outpatient-program/", cta: "About IOP" },
+  { t: "Outpatient", icon: "chat", fit: "Ongoing support, or the next step after IOP or PHP.", len: "As long as it helps", href: "/programs/counseling/", cta: "About counseling" },
 ];
-const googleG = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>';
-const insurers = [
-  ["Aetna","/Assets/Insurance/AETNA.webp"],["Anthem","/Assets/Insurance/Anthem.webp"],
-  ["Blue Cross Blue Shield","/Assets/Insurance/BCBS.webp"],["Cigna","/Assets/Insurance/CIGNA.webp"],
-  ["Magellan","/Assets/Insurance/Magellan%20Health.webp"],["Optum","/Assets/Insurance/Optum.webp"],
-  ["TRICARE","/Assets/Insurance/TRICARE.webp"],["UMR","/Assets/Insurance/URM.webp"],
-  ["UnitedHealthcare","/Assets/Insurance/UnitedHealthcare.webp"],["VA Community Care","/Assets/Insurance/VA%20Community%20Care.webp"],
-  ["ConnectiCare","/Assets/ConnnectiCare.webp"],["Harvard Pilgrim","/Assets/Harvard%20Pilgrim.webp"],
+
+// Programs × offices matrix (locations.js offers; trauma + first responder from their program pages).
+const offices = locations.map((l) => ({ slug: l.slug, name: l.name.replace("Glastonbury (Pratt St)", "Pratt St, Glastonbury"), offers: l.offers || [], street: l.street, city: l.city }));
+const officePhoto = { "glastonbury-ct": "/Assets/locations/glastonbury/exterior.webp", "glastonbury-ct-2": "/Assets/hhs-2026/downtown-glastonbury-sign.webp", "glastonbury-ct-3": "/Assets/hhs-2026/sg-front-desk.webp", "west-hartford-ct": "/Assets/hhs-2026/west-hartford-office.webp", "east-hampton-ct": "/Assets/locations/east-hampton/exterior.webp", "westbrook-ct": "/Assets/hhs-2026/westbrook-sign.webp" };
+const progIcon = { "Partial Hospitalization (PHP)": "sun", "Adult Mental Health IOP": "users", "Addiction IOP": "link", "Women’s Wellness IOP": "heart", "Women’s Trauma IOP": "shield", "First Responder IOP": "shield", "Teen IOP & Tween IOP": "sparkles", "Counseling": "chat", "Medication Management": "pill" };
+const progColor = { "Partial Hospitalization (PHP)": "#265489", "Adult Mental Health IOP": "#2f76c4", "Addiction IOP": "#0b2f55", "Women’s Wellness IOP": "#b6863c", "Women’s Trauma IOP": "#b6863c", "First Responder IOP": "#265489", "Teen IOP & Tween IOP": "#5c7c6b", "Counseling": "#5a6b7a", "Medication Management": "#5a6b7a" };
+const matrix = [
+  { t: "Partial Hospitalization (PHP)", href: "/programs/partial-hospitalization-program/", key: "php" },
+  { t: "Adult Mental Health IOP", href: "/programs/adult-mental-health-iop/", key: "iop" },
+  { t: "Addiction IOP", href: "/programs/addiction-iop/", key: "addiction" },
+  { t: "Women’s Wellness IOP", href: "/programs/womens-wellness-iop/", key: "womens" },
+  { t: "Women’s Trauma IOP", href: "/programs/womens-trauma-iop/", only: ["glastonbury-ct-2"] },
+  { t: "First Responder IOP", href: "/programs/first-responder-iop/", only: ["glastonbury-ct-2"] },
+  { t: "Teen IOP & Tween IOP", href: "/programs/teen-iop/", key: "teen-tween" },
+  { t: "Counseling", href: "/programs/counseling/", key: "therapy" },
+  { t: "Medication Management", href: "/programs/medication-management/", key: "meds" },
+].map((r) => ({ ...r, at: offices.map((o) => (r.only ? r.only.includes(o.slug) : o.offers.includes(r.key))) }));
+// Option A office section: intensive programs as filter chips; offices split into two tiers.
+const intensiveRows = matrix.filter((r) => !["Counseling", "Medication Management"].includes(r.t)).map((r, i) => ({ ...r, id: `p${i}` }));
+const withK = offices.map((o, k) => ({ o, k, n: intensiveRows.filter((r) => r.at[k]).length }));
+const tierOne = withK.filter((x) => x.n > 0);
+const tierTwo = withK.filter((x) => x.n === 0);
+const locBySlug = Object.fromEntries(locations.map((l) => [l.slug, l]));
+const dirs = (o) => `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(`${o.street}, ${o.city}, CT ${locBySlug[o.slug]?.zip ?? ""}`.trim())}`;
+const fkey = { gl: ["glastonbury-ct", "glastonbury-ct-2", "glastonbury-ct-3"], wb: ["westbrook-ct"], eh: ["east-hampton-ct"], wh: ["west-hartford-ct"] };
+
+const signs = [
+  ["refresh", "Weekly therapy isn’t enough to keep symptoms in check"],
+  ["alert", "Anxiety, depression or mood swings are affecting work, school or relationships"],
+  ["link", "Drinking or drug use is getting harder to control, or is tangled up with how you feel"],
+  ["home", "You’re leaving a hospital stay, detox or residential program and need a next step"],
+  ["users", "Your teen is missing school, withdrawing, or struggling more than weekly sessions can address"],
+  ["compass", "You’re not sure what level you need. Our assessment helps you decide."],
 ];
-const reviews = [
-  { n: "Emily Ross", t: "8 months ago", q: "This is the best therapy place I have ever been to. All the clinicians are amazing and actually care about you. Now I’m doing individual therapy and med management — I highly recommend this place." },
-  { n: "Jake Sted", t: "2 months ago", q: "The therapists genuinely took the time to understand each person’s needs. It helped me develop real tools I use every day. Hopewell made a huge difference in my life." },
-  { n: "Joana Yoo", t: "10 months ago", q: "Christopher P. was extremely accommodating and took the time to meet with us without making us feel rushed. His calm and respectful demeanor made it easy to open up, and we felt heard and understood. Highly recommended." },
-  { n: "Cynthia Askew", t: "6 months ago", q: "Rosa Kleinberg is a consummate professional — prepared and on top of her game. She asks the right questions and listens with care and understanding, committed to finding the right balance for a healthy, quality life." },
-  { n: "Donald Krusinski", t: "a year ago", q: "I'm under Tracy Sibley's care, and she is a kind and helpful person. She is so patient, understanding, and always very supportive. She is helping me through a difficult journey — I know I will be alright because of her excellent care!" },
-  { n: "Lauren Irace", t: "8 months ago", q: "I am very grateful for the care I am receiving at Hopewell Health Solutions. Everyone I have interacted with is extremely professional, friendly, and easy to talk to. I also appreciate the flexibility and willingness to accommodate additional support when needed. I highly recommend this practice to anyone seeking support." },
+
+const prose = [
+  { id: "level-of-care", h2: "Which Level of Care Do I Need? IOP vs. PHP vs. Outpatient",
+    paras: [
+      "Mental health and addiction treatment comes in levels, and the right one depends on how much support you need right now, not on how serious your problem “sounds.” At Hopewell Health Solutions, the <a class='inl' href='/post/php-vs-iop-which-level-of-care-is-right-for-you/'>three outpatient levels</a> are partial hospitalization (PHP), intensive outpatient programs (IOP) and weekly outpatient care. You live at home at every level and go home each day.",
+      `The difference comes down to hours and structure. <a class="inl" href="/programs/partial-hospitalization-program/">PHP</a> is the most intensive: about six structured hours a day, Monday through Friday, with group therapy, individual sessions and psychiatric care. An <a class="inl" href="/programs/intensive-outpatient-program/">intensive outpatient program (IOP)</a> meets about three hours a day, four days a week, in morning, evening or after-school tracks, so most people keep working or going to school. Weekly <a class="inl" href="/programs/counseling/">counseling</a> and <a class="inl" href="/programs/medication-management/">medication management</a> are the lightest level and the usual next step after a program.`,
+    ],
+  },
 ];
-const Card = "group rounded-2xl bg-white border border-line p-6 hover:border-azul hover:shadow-lg transition flex flex-col";
+const prose2 = [
+  { id: "program-week", h2: "What a Program Week Looks Like",
+    paras: [
+      "Every program follows its own plan, but most IOP days move through the same rhythm. <a class='inl' href='/treatment-methods/group-therapy/'>Groups</a> are small and clinician-led, and nothing is shared outside the room. A typical day opens with a check-in, moves into a skills group, often <a class='inl' href='/treatment-methods/dbt/'>DBT skills</a> such as mindfulness, distress tolerance and emotion regulation, and then a process group where you talk through what’s happening in your life with peers who get it.",
+      "Individual time is built in. You meet one-on-one with your clinician, and psychiatric providers see you for evaluations and medication follow-ups when medication is part of your plan. In the teen and tween programs, family sessions and school coordination are part of the week, so parents know how to help at home.",
+      "Our programs are built around <a class='inl' href='/post/the-importance-of-in-person-intensive-outpatient-programs-iops/'>in-person care</a>, real rooms, real groups and clinicians who know your name, with telehealth for some services when coming in isn’t possible. PHP follows the same approach across a longer day, adding more group, individual and psychiatric time.",
+    ],
+    aside: { type: "img", src: P + "iop-group-session.webp", alt: "One of Hopewell’s IOP programs in CT: a group session in Glastonbury", cap: "A Hopewell group room" } },
+];
+
+const day = [
+  ["sun", "Check-in", "Each group opens with a check-in so your clinician knows how you’re doing today."],
+  ["compass", "Skills group", "Learn and practice DBT skills: mindfulness, distress tolerance, emotion regulation."],
+  ["users", "Process group", "Talk through what’s happening in your life with peers who get it."],
+  ["clipboard", "Individual time", "One-on-one check-ins, and medication follow-ups with your prescriber when needed."],
+];
+
+// Testimonials matched to programs: adult IOP, IOP & recovery, parent/teen, Women's Wellness.
+const matched = ["uIlSCS7clwE", "7ISgjKEBoZo", "awy7nfDgC0k", "eX6WO-MRdPs"].map((id) => VIDEOS.find((v) => v.yt === id)).filter(Boolean);
+
+// FAQ — the brief's 14 questions; bracketed facts written neutrally or from confirmed site copy.
+const faqs: [string, string][] = [
+  ["What’s the difference between IOP and PHP?", `Both are structured outpatient programs, and you go home every day. <a class="inl" href="/programs/partial-hospitalization-program/">PHP (partial hospitalization)</a> is the most intensive, meeting most of the day, about six hours, Monday through Friday. An <a class="inl" href="/programs/intensive-outpatient-program/">IOP (intensive outpatient program)</a> meets about three hours a day, four days a week, so it’s easier to fit around work or school.`],
+  ["How do I know if I need IOP?", "IOP can help when weekly therapy isn’t enough, symptoms are getting in the way of work, school or relationships, or you’re stepping down from a hospital stay or PHP. Our admissions team will walk you through an <a class='inl' href='/admissions/what-to-expect/'>assessment</a> to find the right fit."],
+  ["What if I’m not sure which program is right for me?", "You don’t have to choose before you call. Tell us what’s going on, and our assessment will recommend a program and location. If a different level of care fits better, we’ll help you find it."],
+  ["Can I move between programs?", "Yes. Many people step down from PHP to IOP, then to counseling and medication management as they progress. Your care team plans each step with you, without ever switching teams."],
+  ["Do you have programs for addiction?", `Yes. Our <a class="inl" href="/programs/addiction-iop/">Addiction and Substance Use IOP</a> treats alcohol and drug use, and our <a class="inl" href="/programs/adult-mental-health-iop/">Adult Mental Health IOP</a> treats mental health and substance use together. <a class="inl" href="/treatment-methods/medication-assisted-treatment/">Medication-assisted treatment (MAT)</a> is available. Addiction care is offered at our 300 Hebron Ave (Glastonbury) and Westbrook offices.`],
+  ["Do you have programs for teens and children?", `Yes. Our <a class="inl" href="/programs/teen-iop/">Teen IOP</a> serves ages 13–17 and our <a class="inl" href="/programs/tween-iop/">Tween IOP</a> serves ages 8–12, both with family involvement. We also offer counseling and medication management for younger children, ages 4 and up, and <a class="inl" href="/treatment-methods/therapeutic-treatments/">play therapy</a> for young children at select offices.`],
+  ["Are there programs just for women?", `Yes. The <a class="inl" href="/programs/womens-wellness-iop/">Women’s Wellness IOP</a> supports women facing anxiety, depression, postpartum challenges and life transitions. The <a class="inl" href="/programs/womens-trauma-iop/">Women’s Trauma IOP</a> focuses on healing from trauma in a women-only group.`],
+  ["Do you have a program for first responders?", `Yes. Our <a class="inl" href="/programs/first-responder-iop/">First Responder IOP</a> is built for police, firefighters, EMS, dispatchers and others facing job-related stress and trauma, in a group with peers who understand the work.`],
+  ["Can I keep working or going to school during treatment?", "With IOP, usually yes. Morning and evening tracks, and after-school groups for tweens and teens, let many people keep working or attending school. PHP takes most of the day, so most people take time off."],
+  ["Are programs in person or online?", "Our programs are built around in-person care, with groups and clinicians you meet face to face. Telehealth is available for some services when coming in isn’t possible."],
+  ["How long do programs last?", "It depends on your needs and progress. Most of our intensive outpatient programs run <a class='inl' href='/post/retraining-the-brain-why-our-intensive-outpatient-programs-are-8-12-weeks/'>8–12 weeks</a>, and PHP length is set with your care team. Your team reviews your plan regularly and plans your step-down to weekly care."],
+  ["Does insurance cover IOP and PHP?", `Most commercial plans cover IOP and PHP when medically necessary. We verify your benefits for free before you start. Hopewell does not accept Medicare or Medicaid. See <a class="inl" href="/rates-and-insurance-coverage/">rates and insurance</a>.`],
+  ["How much does IOP cost?", `Your cost <a class="inl" href="/post/how-much-does-iop-cost-in-connecticut-what-to-expect-with-insurance/">depends on your plan’s deductible, copay and coinsurance</a>. We’ll check your benefits and explain what you can expect to pay before you begin. Read <a class="inl" href="/admissions/">how admissions works</a>.`],
+  ["Which locations offer which programs?", `Programs differ by location. PHP, adult IOP, addiction IOP and the Women’s Wellness, Women’s Trauma and First Responder IOPs meet at <a class="inl" href="/location/glastonbury-ct-2/">300 Hebron Ave in Glastonbury</a>; the Teen &amp; Tween IOP meets at <a class="inl" href="/location/glastonbury-ct-3/">1420 Main St in South Glastonbury</a>; <a class="inl" href="/location/westbrook-ct/">Westbrook</a> offers adult IOP, addiction IOP and the Women’s Wellness IOP; and every office offers therapy and medication management. See <a class="inl" href="/locations/">all locations</a>.`],
+];
+
+const medicalWebPage = {
+  "@context": "https://schema.org", "@type": "MedicalWebPage", "@id": canonical + "#webpage", url: canonical,
+  name: "Mental Health & Addiction Treatment Programs in Connecticut", description: "Compare in-person IOP, PHP and outpatient programs for adults, teens and women at Hopewell Health Solutions in Connecticut.",
+  about: [{ "@type": "MedicalTherapy", name: "Intensive outpatient program" }, { "@type": "MedicalTherapy", name: "Partial hospitalization program" }, { "@type": "MedicalCondition", name: "Substance use disorder" }],
+  publisher: { "@type": "MedicalOrganization", "@id": SITE + "/#organization", name: "Hopewell Health Solutions" },
+};
+const itemList = { "@context": "https://schema.org", "@type": "ItemList", name: "Mental health and addiction treatment programs at Hopewell Health Solutions", itemListElement: allItems.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.t, url: SITE + c.href })) };
 ---
-
-<Base title="Mental Health Programs in CT | Hopewell Health Solutions" description="Mental health programs at Hopewell Health Solutions in Connecticut — IOP, PHP, medication management & counseling for children, teens & adults, including specialized women's, teen, first responder & addiction programs. In person & telehealth." canonical={canonical}>
+<Base title="IOP, PHP & Mental Health Treatment Programs in CT | Hopewell" description="Compare in-person IOP, PHP and outpatient programs for adults, teens and women in Glastonbury, Westbrook, East Hampton and West Hartford, CT. Check coverage." canonical={canonical} image={P + "iop-group-session.webp"}>
   <Header />
-  <PageSchema kind="program" title="Mental Health Programs in Connecticut" items={[...iop, ...more].map((i) => ({ name: i.t, href: i.href }))} />
+  <script type="application/ld+json" set:html={JSON.stringify(medicalWebPage)} />
+  <script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+  <main id="main" tabindex="-1" class="hw">
+    <!-- 1. Hero + form -->
+    <ServiceHero
+      crumbs={[{ label: "Programs" }]}
+      title="IOP, PHP &amp; Mental Health Treatment Programs in Connecticut"
+      lede="In-person IOP, PHP, addiction treatment programs and outpatient mental health services for adults, teens and children in Glastonbury, Westbrook, East Hampton and West Hartford."
+      bullets={["<a class='inl' href='/programs/intensive-outpatient-program/'>IOP</a> for every age", "<a class='inl' href='/programs/partial-hospitalization-program/'>PHP</a> full-day care", "<a class='inl' href='/programs/addiction-iop/'>Addiction IOP</a> for adults"]}
+      facts={[{ icon: "star", text: "4.8 · 368 Google reviews" }, { icon: "pin", text: "Six Connecticut offices" }]}
+      image="/Assets/AdobeStock_516259583-1747083003142.webp"
+      imagePos="center 45%"
+    >
+      <nav class="ph-quick" aria-label="Who is the care for?">
+        <a href="#find" data-tab="adults"><Icon name="users" class="h-4 w-4" />For me</a>
+        <a href="#find" data-tab="teens"><Icon name="sparkles" class="h-4 w-4" />For my teen or child</a>
+        <a href="#find" data-tab="addiction"><Icon name="link" class="h-4 w-4" />Drinking or drug use</a>
+        <a href="#unsure"><Icon name="compass" class="h-4 w-4" />Not sure yet</a>
+      </nav>
+    </ServiceHero>
 
-  <!-- HERO -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-4xl px-5 py-16 text-center">
-      <nav class="text-xs text-muted mb-5"><a href="/" class="hover:text-azul">Home</a> / <span class="text-ink">Programs</span></nav>
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">A full continuum of care</p>
-      <h1 class="mt-3 font-display text-4xl sm:text-5xl text-ink leading-[1.08]">Mental Health Programs in Connecticut</h1>
-      <div class="mx-auto mt-5 h-px w-16 bg-gold"></div>
-      <p class="mt-5 text-lg text-muted">From weekly counseling to intensive day programs, Hopewell Health Solutions offers a full continuum of outpatient care — so you can step up when you need more support, or step down as you heal, without ever switching teams. Care for children, teens, and adults, in person across Connecticut and by telehealth.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="#verify" class="inline-flex items-center justify-center rounded-lg bg-azul px-7 h-[45px] font-semibold text-white hover:bg-azul-dark transition">Verify Your Insurance →</a>
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg border border-azul px-7 h-[45px] font-semibold text-azul hover:bg-azul-light transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
-      </div>
-    </div>
-  </section>
+    <!-- 2. As featured in -->
+    <Creds />
 
-  <MediaStrip bg="white" heading="Our clinicians, featured across Connecticut" />
-
-  <!-- IOP PROGRAMS -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Intensive Outpatient Programs</p>
-      <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">IOP — built for who you are</h2>
-      <p class="mt-3 text-muted max-w-2xl">Structured group and individual therapy several days a week — including programs designed around specific people and needs.</p>
-      <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {iop.map((c) => (
-          <a href={c.href} class={Card}>
-            <span class="grid h-12 w-12 place-items-center rounded-xl bg-azul-light text-azul group-hover:bg-azul group-hover:text-white transition"><Icon name={c.icon} class="h-6 w-6" /></span>
-            <h3 class="mt-4 font-display text-lg text-ink group-hover:text-azul transition leading-snug">{c.t}</h3>
-            <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{c.d}</p>
-            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-azul">Learn more <Icon name="arrow" class="h-4 w-4" /></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- MORE CARE -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">More levels of care</p>
-      <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Beyond IOP</h2>
-      <p class="mt-3 text-muted max-w-2xl">Whether you need more structure or a lighter touch, there’s a right level of care here.</p>
-      <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {more.map((c) => (
-          <a href={c.href} class={Card}>
-            <span class="grid h-12 w-12 place-items-center rounded-xl bg-azul-light text-azul group-hover:bg-azul group-hover:text-white transition"><Icon name={c.icon} class="h-6 w-6" /></span>
-            <h3 class="mt-4 font-display text-lg text-ink group-hover:text-azul transition leading-snug">{c.t}</h3>
-            <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{c.d}</p>
-            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-azul">Learn more <Icon name="arrow" class="h-4 w-4" /></span>
-          </a>
-        ))}
-      </div>
-
-      <!-- CONTINUUM -->
-      <div class="mt-12 rounded-2xl border border-line bg-white p-8">
-        <h3 class="font-display text-2xl text-ink text-center">Your continuum of care</h3>
-        <p class="mt-2 text-center text-muted text-sm">Move up or down as you heal — one team, one coordinated plan.</p>
-        <div class="mt-8 flex flex-col md:flex-row items-stretch justify-center gap-3 md:gap-0">
-          {continuum.map((c, i) => (
-            <>
-              <div class="flex-1 rounded-2xl bg-crema border border-line p-5 text-center">
-                <div class="mx-auto flex items-end justify-center gap-1 h-8">
-                  {[1,2,3].map((b) => <span class={`w-2.5 rounded-t ${b <= c.level ? "bg-azul" : "bg-line"}`} style={`height:${b*8+6}px`}></span>)}
-                </div>
-                <p class="mt-3 font-display text-lg text-ink leading-tight">{c.t}</p>
-                <p class="mt-1 text-xs text-muted">{c.d}</p>
-              </div>
-              {i < continuum.length - 1 && <div class="hidden md:flex items-center px-2 text-azul"><Icon name="arrow" class="h-6 w-6" /></div>}
-            </>
-          ))}
+    <!-- 3. Find your program: audience chooser -->
+    <section class="section is-stone" id="find">
+      <div class="container">
+        <div class="sec-head">
+          <h2>Find Your Program: IOP Programs in CT, PHP and Outpatient Care</h2>
+          <p class="lede">A full continuum of care. From weekly counseling to intensive day programs, Hopewell Health Solutions offers a full continuum of outpatient care, so you can step up when you need more support, or step down as you heal, without ever switching teams. Care for children, teens, and adults, in person across Connecticut and by telehealth. Start with who the care is for.</p>
         </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <div class="text-center">
-        <div class="inline-flex items-center gap-3 rounded-full bg-white border border-line px-5 py-2.5 shadow-sm">
-          <span class="h-6 w-6 inline-block" set:html={googleG} />
-          <span class="font-display text-2xl text-ink leading-none">4.8</span>
-          <span class="text-star text-lg leading-none">★★★★★</span>
-          <span class="text-sm text-muted">368 Google reviews</span>
+        <div class="ph-tabs" role="tablist" aria-label="Programs by who they serve">
+          {groups.map((g, i) => <button type="button" role="tab" class:list={["ph-tab", i === 0 && "is-on"]} id={`tab-${g.id}`} aria-controls={g.id} aria-selected={i === 0 ? "true" : "false"} data-tab={g.id}><Icon name={g.icon} class="h-5 w-5" />{g.t}</button>)}
         </div>
-        <p class="mt-3 text-muted">Clients describe feeling genuinely heard · As featured on Eyewitness News 3</p>
-      </div>
-      <div class="mt-10 grid md:grid-cols-3 gap-6">
-        {reviews.map((r) => (
-          <figure class="rounded-2xl bg-white border border-line p-7 shadow-sm flex flex-col">
-            <div class="flex items-center justify-between">
-              <span class="text-star text-lg">★★★★★</span>
-              <span class="h-5 w-5 inline-block opacity-90" set:html={googleG} />
+        {groups.map((g, i) => (
+          <div class:list={["ph-panel", i === 0 && "is-on"]} id={g.id} role="tabpanel" aria-labelledby={`tab-${g.id}`}>
+            <div class="ph-panel-media">
+              <img src={g.img} alt={g.alt} width="1200" height="900" loading={i === 0 ? "eager" : "lazy"} />
+              <div class="ph-panel-cap"><span><Icon name={g.icon} class="h-5 w-5" /></span><h3>{g.t}</h3></div>
             </div>
-            <blockquote class="mt-4 text-ink leading-relaxed text-[15px] flex-1">“{r.q}”</blockquote>
-            <figcaption class="mt-5 flex items-center gap-3 border-t border-line pt-4">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-azul-light text-azul font-semibold">{r.n.charAt(0).toUpperCase()}</span>
-              <span><span class="block text-sm font-semibold text-ink">{r.n.split(/[\s,.]+/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join(".").toUpperCase() + "."}</span><span class="block text-xs text-muted">{r.t}</span></span>
-            </figcaption>
-          </figure>
+            <div class="ph-panel-body">
+              <p class="ph-intro">{g.intro}</p>
+              <ul class="ph-rows">
+                {g.items.map((c) => (
+                  <li class="ph-row">
+                    <img src={c.img} alt="" width="1200" height="900" loading="lazy" />
+                    <div>
+                      <h4><a href={c.href}>{c.t}</a></h4>
+                      <p class="ph-who">{c.who}</p>
+                      <p class="ph-meta"><span><Icon name="clock" class="h-4 w-4" />{c.sched}</span><span><Icon name="pin" class="h-4 w-4" />{c.where}</span></p>
+                      <p class="ph-d" set:html={c.d} />
+                    </div>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
         ))}
       </div>
-    </div>
-  </section>
+    </section>
 
-  <!-- INSURANCE -->
-  <section class="bg-crema">
-    <div id="verify" class="mx-auto max-w-6xl px-5 py-16 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-start scroll-mt-28">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">Insurance accepted</p>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Most major PPO plans accepted</h2>
-        <p class="mt-3 text-muted max-w-xl">We’re in-network with most major PPO plans (we don’t accept Medicaid / HUSKY). Our team verifies your benefits at no cost — before you commit to anything.</p>
-        <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
-          {insurers.map(([name, img]) => (
-            <div class="rounded-xl bg-white border border-line p-4 flex items-center justify-center h-20"><img src={img} alt={name} loading="lazy" class="max-h-12 max-w-[85%] object-contain" /></div>
+    <!-- 4. Which level of care do I need? -->
+    <section class="section is-white" id="level-of-care">
+      <div class="container">
+        <div class="ph-loc-head">
+          <h2>{prose[0].h2}</h2>
+          <div class="ph-loc-copy">{prose[0].paras.map((p) => <p set:html={p} />)}</div>
+        </div>
+        <figure class="ph-tt" aria-label="A typical week at each level of care">
+          <div class="ph-tt-row ph-tt-headrow" aria-hidden="true"><span class="ph-tt-lab">Level of care</span>{DAYS.map((d) => <span class="ph-tt-day">{d}</span>)}<span class="ph-tt-hrs">Per week</span></div>
+          {tt.map((r) => (
+            <div class={`ph-tt-row tt-${r.tone}`}>
+              <a class="ph-tt-lab" href={r.href}><strong>{r.t}</strong><small>{r.sub}</small></a>
+              {r.days ? DAYS.map((d, k) => k < r.days ? <span class="ph-tt-cell is-on"><span class="sr-only">{d}: </span>{r.time}</span> : <span class="ph-tt-cell is-off"><span class="sr-only">{d}: </span>Off</span>)
+                : <span class="ph-tt-cell is-flex">1–2 sessions on the days that work for you, in person or by telehealth</span>}
+              <span class="ph-tt-hrs">{r.hrs}</span>
+            </div>
+          ))}
+          <figcaption>A typical week at each level. Times are from our current program schedules; your exact schedule is set at your assessment.</figcaption>
+        </figure>
+        <div class="ph-levels">
+          {levels.map((l) => (
+            <article class="ph-level">
+              <span class="icon-badge"><Icon name={l.icon} /></span>
+              <h3>{l.t}</h3>
+              <p class="ph-level-k">Often a fit when</p>
+              <p>{l.fit}</p>
+              <p class="ph-level-k">Length</p>
+              <p>{l.len}</p>
+              <a class="ph-level-go" href={l.href}>{l.cta}<Icon name="arrow" class="h-4 w-4" /></a>
+            </article>
           ))}
         </div>
-        <p class="mt-4 text-sm text-muted text-center sm:text-left">+ most major PPOs · <a href="/rates-and-insurance-coverage/" class="text-azul font-semibold">See rates &amp; insurance</a></p>
       </div>
-      <div class="lg:sticky lg:top-28"><LeadForm heading="Find your program" sub="Free, confidential. We’ll verify your benefits and help you find the right level of care." /></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA -->
-  <section class="bg-azul text-white">
-    <div class="mx-auto max-w-3xl px-5 py-16 text-center">
-      <h2 class="font-display text-3xl sm:text-4xl text-white">Not sure which program fits?</h2>
-      <p class="mt-4 text-white/85 text-lg">Tell us what’s going on, and our Connecticut team will help you find the right level of care — confidentially, with no pressure.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="#verify" class="inline-flex items-center justify-center rounded-lg bg-white px-7 h-[45px] font-semibold text-azul hover:bg-crema transition">Verify Your Insurance</a>
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg border border-white/60 px-7 h-[45px] font-semibold text-white hover:bg-white/10 transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
+    <section class="section is-mist" id="signs">
+      <div class="container ph-signs-grid">
+        <div>
+          <h2>Signs a Higher Level of Care May Help</h2>
+          <p class="lede">The list isn’t a diagnosis. It describes common reasons people look for IOP or PHP. If several feel familiar, a short conversation with our <a class="inl" href="/admissions/">admissions team</a> is a good next step.</p>
+          <a href={PHONE.href} class="btn btn-blue"><Icon name="phone" />Call {PHONE.display}</a>
+        </div>
+        <ul class="ph-signs">{signs.map(([icon, t]) => <li><span class="icon-badge"><Icon name={icon} /></span><span>{t}</span></li>)}</ul>
       </div>
-      <p class="mt-6 text-xs text-white/80">Not a substitute for emergency care. If you’re in crisis, call or text 988, or call 911.</p>
-    </div>
-  </section>
+    </section>
 
+    <!-- 5. What a program week looks like -->
+    <section class="section is-white" id="program-week">
+      <div class="container">
+        <div class="ph-week">
+          <div class="ph-week-copy">
+            <h2>{prose2[0].h2}</h2>
+            {prose2[0].paras.map((p) => <p set:html={p} />)}
+          </div>
+          <div class="ph-week-media"><img src={P + "iop-group-session.webp"} alt="One of Hopewell’s IOP programs in CT: a group session in Glastonbury" width="1200" height="900" loading="lazy" /></div>
+        </div>
+        <ol class="ph-steps">
+          {day.map(([icon, t, d], i) => <li><span class="ph-step-top"><span class="icon-badge"><Icon name={icon} /></span><span class="ph-step-n">Part {i + 1}</span></span><h3>{t}</h3><p>{d}</p></li>)}
+        </ol>
+      </div>
+    </section>
+
+    <!-- 6. 2026 clinical outcomes (TJ's outcome data, 2026-12-03) -->
+    <Outcomes />
+
+    <OfficeFinder />
+
+    <!-- 7. Testimonials matched to programs -->
+    <VideoCarousel videos={matched} mode="marquee" tone="navy" heading="Stories From Each Program" lede="Clients share what our programs were like, labeled by program: adult IOP, IOP and recovery, a teen and his mom, and Women’s Wellness. <a class='inl' href='/testimonials/'>Read more patient stories</a>." link={{ href: "/testimonials/", label: "Read more patient stories" }} />
+
+    <!-- 8. Insurance and admissions -->
+    <Insurance heading="Insurance and Admissions" lede="Three steps: call or send the form, we check your insurance for free, then an assessment and a start date. We’re in-network with most major commercial plans. Hopewell does not accept Medicare or Medicaid, and verifying benefits doesn’t guarantee coverage. See <a class='inl' href='/rates-and-insurance-coverage/'>rates &amp; insurance</a>." tone="stone" />
+
+    <!-- 9. Reviews, right above the FAQ -->
+    <Team tone="stone" />
+
+    <!-- 10. FAQ -->
+    <Reviews tone="white" heading="What Our Program Clients Say" first={["IOP", "Women’s Wellness IOP"]} />
+    <Faq faqs={faqs} heading="Questions About Choosing a Program" tone="stone" />
+
+    <!-- 11. Closing CTA -->
+    <ClosingCta heading="Not Sure Which Program Fits? Start Here." lede="Tell us what’s going on, and our Connecticut team will help you find the right level of care, confidentially, with no pressure. Everything you share with us is confidential." image={P + "group-room-bright.webp"} imageAlt="A group room at Hopewell Health Solutions" />
+  </main>
   <Footer />
 </Base>
+
+<script>
+  // Audience chooser tabs (+ hero quick-picks and #hash), and the office filter on the program × office matrix.
+  const tabs = document.querySelectorAll<HTMLButtonElement>(".ph-tab");
+  const show = (id: string) => {
+    tabs.forEach((t) => { const on = t.dataset.tab === id; t.classList.toggle("is-on", on); t.setAttribute("aria-selected", String(on)); t.tabIndex = on ? 0 : -1; });
+    document.querySelectorAll<HTMLElement>(".ph-panel").forEach((p) => p.classList.toggle("is-on", p.id === id));
+  };
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t.dataset.tab!));
+    t.addEventListener("keydown", (e) => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; const n = tabs[(i + d + tabs.length) % tabs.length]; n.focus(); show(n.dataset.tab!); });
+  });
+  document.querySelectorAll<HTMLAnchorElement>(".ph-quick a[data-tab]").forEach((a) => a.addEventListener("click", () => show(a.dataset.tab!)));
+  const h = location.hash.slice(1);
+  if ([...tabs].some((t) => t.dataset.tab === h)) show(h);
+
+  // Self-moving tabs (user 2026-11-17: "the user doesn't need to click"): advance every 8s while the section is on
+  // screen; pause on hover/focus; a click restarts the timer from that tab. A progress line fills under the active tab.
+  const find = document.querySelector<HTMLElement>("#find");
+  if (find && tabs.length > 1 && !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    const DUR = 8000;
+    let seen = false, paused = false, left = DUR, last = performance.now();
+    const cur = () => [...tabs].findIndex((t) => t.classList.contains("is-on"));
+    const restart = () => { left = DUR; tabs.forEach((t) => { t.classList.remove("is-auto"); void t.offsetWidth; }); tabs[cur()]?.classList.add("is-auto"); };
+    const tick = (now: number) => {
+      const running = seen && !paused && !document.hidden;
+      find.classList.toggle("is-paused", !running);
+      if (running) { left -= now - last; if (left <= 0) { show(tabs[(cur() + 1) % tabs.length].dataset.tab!); restart(); } }
+      last = now; requestAnimationFrame(tick);
+    };
+    new IntersectionObserver(([e]) => (seen = e.isIntersecting), { threshold: 0.35 }).observe(find);
+    const box = find.querySelector<HTMLElement>(".ph-tabs")!.parentElement!;
+    box.addEventListener("mouseenter", () => (paused = true)); box.addEventListener("mouseleave", () => (paused = false));
+    box.addEventListener("focusin", () => (paused = true)); box.addEventListener("focusout", () => (paused = false));
+    tabs.forEach((t) => t.addEventListener("click", restart));
+    restart(); requestAnimationFrame(tick);
+  }
+
+  const fbtns = document.querySelectorAll<HTMLButtonElement>(".ph-f");
+  fbtns.forEach((b) => b.addEventListener("click", () => {
+    fbtns.forEach((x) => { x.classList.toggle("is-on", x === b); x.setAttribute("aria-pressed", String(x === b)); });
+    const cols = (b.dataset.cols || "").split(" ").filter(Boolean);
+    document.querySelectorAll<HTMLElement>(".ph-mx [data-col]").forEach((c) => { c.hidden = cols.length > 0 && !cols.includes(c.dataset.col!); });
+    document.querySelectorAll<HTMLElement>(".ph-mx tbody tr").forEach((r) => { r.hidden = cols.length > 0 && !(r.dataset.at || "").split(" ").some((s) => cols.includes(s)); });
+  }));
+  // Option A: program chips dim offices that don't run the chosen program.
+  const chips = document.querySelectorAll<HTMLButtonElement>(".ob-chip");
+  const cards = document.querySelectorAll<HTMLElement>(".ob-card");
+  const minis = document.querySelectorAll<HTMLElement>(".ob-mini");
+  const status = document.querySelector<HTMLElement>(".ob-status");
+  chips.forEach((c) => c.addEventListener("click", () => {
+    const id = c.dataset.prog || "";
+    chips.forEach((x) => { const on = x === c; x.classList.toggle("is-on", on); x.setAttribute("aria-pressed", String(on)); });
+    let n = 0;
+    cards.forEach((k) => { const has = !id || (k.dataset.progs || "").split(" ").includes(id); k.classList.toggle("is-off", !has); k.querySelectorAll<HTMLElement>(".ob-progs li").forEach((li) => li.classList.toggle("is-match", !!id && li.dataset.prog === id)); if (has) n++; });
+    minis.forEach((m) => m.classList.toggle("is-off", !!id));
+    if (!id) n = cards.length + minis.length;
+    if (status) status.textContent = id ? `${c.textContent} meets at ${n} ${n === 1 ? "office" : "offices"}` : `Showing all ${n} offices`;
+  }));
+</script>

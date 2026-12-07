@@ -11,11 +11,11 @@ export default {
   datePublished: "2025-01-29",
   dateModified: "2025-01-29",
   readingMinutes: 2,
-  bodyHtml: `<p>Substance use disorder (SUD) can feel like a relentless cycle, difficult to break and isolating for those caught within it. At Hopewell Health Solutions, we understand the challenges faced by individuals struggling with addiction, and we're here to provide a supportive, structured path to recovery through our Substance Use Disorder Intensive Outpatient Program (IOP).</p>
+  bodyHtml: `<p><a href="/what-we-treat/substance-use-disorder/">Substance use disorder</a> (SUD) can feel like a relentless cycle, difficult to break and isolating for those caught within it. At Hopewell Health Solutions, we understand the challenges faced by individuals struggling with addiction, and we're here to provide a supportive, structured path to recovery through our <a href="/programs/addiction-iop/">Substance Use Disorder Intensive Outpatient Program</a> (IOP).</p>
 
 <h2>What is the Substance Use Disorder IOP?</h2>
 
-<p>Our IOP is a comprehensive program designed to help individuals who are battling substance use disorders but do not require inpatient care. The program offers a balanced approach that combines therapy, peer support, and medication management to foster recovery and resilience. Sessions are held in a supportive group setting, allowing participants to connect with others who share similar experiences and challenges.</p>
+<p>Our IOP is a comprehensive program designed to help individuals who are battling substance use disorders but do not require inpatient care. The program offers a balanced approach that combines therapy, peer support, and <a href="/programs/medication-management/">medication management</a> to foster recovery and resilience. Sessions are held in a supportive group setting, allowing participants to connect with others who share similar experiences and challenges.</p>
 
 <h2>Program Structure and Approach</h2>
 
@@ -56,6 +56,8 @@ export default {
 <h2>Get Started on Your Recovery Today</h2>
 
 <p>If you or a loved one is struggling with substance use disorder, consider the Substance Use Disorder IOP at Hopewell Health Solutions as a step towards recovery. Our team is ready to support you every step of the way, offering professional care and compassion that can make all the difference.</p>
+
+<p>Our Addiction and Substance Use IOP meets in person at 300 Hebron Ave in Glastonbury and at our <a href="/location/westbrook-ct/">Westbrook office</a> on the shoreline, with evening groups at both.</p>
 
 <p>Recovery is a journey, and it starts with a single step. Let us help you take that step today.</p>`,
 };

@@ -11,7 +11,7 @@ export default {
   datePublished: "2025-09-22",
   dateModified: "2025-09-22",
   readingMinutes: 2,
-  bodyHtml: `<p>Post-Traumatic Stress Disorder (PTSD) and addiction often go hand in hand, and understanding this relationship is key to supporting healing and recovery. While PTSD can develop after experiencing or witnessing a traumatic event, addiction frequently arises as an attempt to cope with the overwhelming emotions that follow.</p>
+  bodyHtml: `<p><a href="/what-we-treat/trauma-ptsd/">Post-Traumatic Stress Disorder (PTSD)</a> and addiction often go hand in hand, and understanding this relationship is key to supporting healing and recovery. While PTSD can develop after experiencing or witnessing a traumatic event, addiction frequently arises as an attempt to cope with the overwhelming emotions that follow.</p>
 
 <h2>How PTSD Affects the Brain and Body</h2>
 
@@ -26,7 +26,7 @@ export default {
 <ul>
 <li><strong>Self-medication:</strong> Using substances to reduce anxiety, numb emotional pain, or help with sleep</li>
 <li><strong>Avoidance:</strong> Avoiding memories, thoughts, or feelings tied to trauma by turning to drugs or alcohol</li>
-<li><strong>Brain Chemistry Changes:</strong> Trauma and substances both affect dopamine and stress hormones, making the cycle of use and dependence more likely</li>
+<li><strong>Brain Chemistry Changes:</strong> Trauma and substances both affect <a href="/post/how-do-you-increase-dopamine-naturally-healthy-strategies-for-you-or-a-loved-one/">dopamine</a> and stress hormones, making the cycle of use and dependence more likely</li>
 <li><strong>Isolation:</strong> PTSD often leads to withdrawal from others, which can increase vulnerability to addiction</li>
 </ul>
 
@@ -59,6 +59,8 @@ export default {
 <p>Living with PTSD and addiction can feel overwhelming, but recovery is possible. With the right support, individuals can learn healthier ways to cope, process trauma safely, and build a future that feels stable and fulfilling.</p>
 
 <p>If you or someone you love is struggling with PTSD and substance use, know that you are not alone - help is available.</p>
+
+<p>If alcohol or drug use is part of the picture, Hopewell’s <a href="/programs/addiction-iop/">Addiction and Substance Use IOP</a> meets in person at 300 Hebron Ave in Glastonbury and at our <a href="/location/westbrook-ct/">Westbrook office</a> on the shoreline, with evening groups at both.</p>
 
 <p><strong>Hopewell Health Solutions</strong> is here to help. To discuss options, reach out to us over the phone at 860-735-1448 or through email at hhs4help@gmail.com.</p>`,
 };

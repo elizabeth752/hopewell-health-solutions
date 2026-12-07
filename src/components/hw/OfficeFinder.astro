@@ -15,11 +15,11 @@ const progColor = { "Partial Hospitalization (PHP)": "#265489", "Adult Mental He
 const matrix = [
   { t: "Partial Hospitalization (PHP)", href: "/programs/partial-hospitalization-program/", key: "php" },
   { t: "Adult Mental Health IOP", href: "/programs/adult-mental-health-iop/", key: "iop" },
-  { t: "Addiction IOP", href: "/programs/substance-use-iop/", key: "addiction" },
+  { t: "Addiction IOP", href: "/programs/addiction-iop/", key: "addiction" },
   { t: "Women’s Wellness IOP", href: "/programs/womens-wellness-iop/", key: "womens" },
   { t: "Women’s Trauma IOP", href: "/programs/womens-trauma-iop/", only: ["glastonbury-ct-2"] },
   { t: "First Responder IOP", href: "/programs/first-responder-iop/", only: ["glastonbury-ct-2"] },
-  { t: "Teen IOP & Tween IOP", href: "/programs/teen-tween-iop/", key: "teen-tween" },
+  { t: "Teen IOP & Tween IOP", href: "/programs/teen-iop/", key: "teen-tween" },
   { t: "Counseling", href: "/programs/counseling/", key: "therapy" },
   { t: "Medication Management", href: "/programs/medication-management/", key: "meds" },
 ].map((r) => ({ ...r, at: offices.map((o) => (r.only ? r.only.includes(o.slug) : o.offers.includes(r.key))) }));

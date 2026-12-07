@@ -1,0 +1,14 @@
+---
+// PHP, "Who our PHP is designed for". Map style: three pins on a dashed route.
+// Simplified 2026-11-18 (user: graphics too busy): few big elements, large icon circles, little text, in the style
+// of conditions/OcdGraphic.astro and the DBT wheel. Facts are in the bullets beside it. Styles: programs.css (.gx-*).
+import Icon from "../../Icon.astro";
+---
+<figure class="gx t-map" aria-label="From a crisis or a hospital, rehab or residential stay, to PHP in Glastonbury, then to the addiction IOP in Glastonbury or Westbrook as you stabilize">
+  <ol class="mp">
+    <li><span class="mp-pin"><Icon name="pin" class="h-5 w-5" /></span><b>After a crisis or hospital stay</b></li>
+    <li class="is-here"><span class="mp-pin"><Icon name="pin" class="h-5 w-5" /></span><b>PHP in Glastonbury</b></li>
+    <li><span class="mp-pin"><Icon name="pin" class="h-5 w-5" /></span><b>Step down to <a class="inl" href="/programs/addiction-iop/">IOP</a></b></li>
+  </ol>
+  <figcaption class="gx-cap">Support tailored to you</figcaption>
+</figure>

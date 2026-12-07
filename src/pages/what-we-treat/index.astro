@@ -1,166 +1,335 @@
 ---
+import HeroCreds from "../../components/hw/HeroCreds.astro";
+import Team from "../../components/hw/Team.astro";
+// What We Treat hub — Corner Canyon's conditions-hub pattern (user, 2026-11-16: "that is not how we did design for
+// Corner, you know that we need content for SEO"). Title, meta, canonical, H1 and every sentence of the previous hub
+// and the live /what-we-treat/ page are kept; added: grouped "areas of expertise" with each condition explained (what it
+// is, common signs, how we treat it), who we help, how we treat, testing, "not sure of your diagnosis", and a fuller FAQ.
+// Facts come from the condition pages and the client knowledge base only. No team photos on condition cards.
 import Base from "../../layouts/Base.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
 import Icon from "../../components/Icon.astro";
-import LeadForm from "../../components/LeadForm.astro";
-import MediaStrip from "../../components/MediaStrip.astro";
-import PageSchema from "../../components/PageSchema.astro";
+import ServiceHero from "../../components/hw/ServiceHero.astro";
+import Creds from "../../components/hw/Creds.astro";
+import VideoCarousel from "../../components/hw/VideoCarousel.astro";
+import Reviews from "../../components/hw/Reviews.astro";
+import Insurance from "../../components/hw/Insurance.astro";
+import Locations from "../../components/hw/Locations.astro";
+import Faq from "../../components/hw/Faq.astro";
+import ClosingCta from "../../components/hw/ClosingCta.astro";
+import { LEVELS } from "../../components/conditions/catalog.js";
+import { STORIES } from "../../data/videos.js";
+import "../../styles/pages/conditions.css";
+import "../../styles/pages/hubs.css";
 
-const canonical = "https://www.hopewellhealthsolutions.com/what-we-treat/";
+const SITE = "https://www.hopewellhealthsolutions.com";
+const canonical = `${SITE}/what-we-treat/`;
+const P = "/Assets/hhs-2026/";
+const B = "/Assets/Blogs/";
 
-const mentalHealth = [
-  { t: "Depression", d: "More than sadness — therapy, medication & TMS for lasting relief.", href: "/what-we-treat/depression/", icon: "cloud" },
-  { t: "Anxiety", d: "CBT, exposure therapy & skills for panic, social anxiety, GAD and more.", href: "/what-we-treat/anxiety/", icon: "alert" },
-  { t: "Trauma & PTSD", d: "EMDR, ART & CPT, plus Women’s Trauma and First Responder programs.", href: "/what-we-treat/trauma-ptsd/", icon: "heart" },
-  { t: "ADHD", d: "Comprehensive testing and treatment for children, teens & adults.", href: "/what-we-treat/adhd/", icon: "bolt" },
-  { t: "OCD", d: "ERP therapy, medication, and TMS — FDA-cleared for OCD.", href: "/what-we-treat/ocd/", icon: "refresh" },
-  { t: "Bipolar Disorder", d: "Expert medication management and therapy for lasting stability.", href: "/what-we-treat/bipolar/", icon: "swap" },
-  { t: "Co-Occurring Disorders", d: "Integrated, dual-diagnosis care — mental health and substance use together.", href: "/what-we-treat/co-occurring/", icon: "link" },
+// Each condition: the previous hub's card line (d) + a fuller description + common signs + how we treat it.
+const groups = [
+  { key: "mood", name: "Mood", note: "Depression & bipolar disorder", icon: "cloud", tone: "t-blue", items: [
+    { t: "Depression", href: "/what-we-treat/depression/", img: B + "do-i-need-to-take-a-break-from-my-job-signs-of-job-burnout.webp",
+      d: "More than sadness, therapy, medication & TMS for lasting relief.",
+      more: `Depression can drain your energy, sleep, appetite and the things that used to bring you joy, and it often lasts longer than people expect. We combine therapy, careful <a class="inl" href="/programs/medication-management/">medication management</a> and, when medication hasn’t been enough, <a class="inl" href="/treatment-methods/tms/">TMS therapy</a>. Learn about our <a class="inl" href="/what-we-treat/depression/">depression treatment</a>, including care for postpartum depression.`,
+      signs: ["Low mood or emptiness most days", "Loss of interest, energy or motivation", "Changes in sleep, appetite or concentration"] },
+    { t: "Bipolar Disorder", href: "/what-we-treat/bipolar/", img: B + "mood-swings-vs-a-mood-disorder-and-what-iop-does-about-it.webp",
+      d: "Expert medication management and therapy for lasting stability.",
+      more: `Bipolar disorder brings shifts between depression and periods of elevated or irritable mood that affect sleep, judgment and relationships. Our prescribers build a steady medication plan while therapy and DBT skills help you spot early warning signs. Read about our <a class="inl" href="/what-we-treat/bipolar/">bipolar disorder treatment</a>.`,
+      signs: ["Periods of unusually high energy or little need for sleep", "Episodes of depression in between", "Mood shifts that strain work or relationships"] },
+  ] },
+  { key: "anxiety", name: "Anxiety & OCD", note: "Worry, panic and intrusive thoughts", icon: "alert", tone: "t-sky", items: [
+    { t: "Anxiety", href: "/what-we-treat/anxiety/", img: B + "silent-panic-attacks-what-they-are-and-when-to-seek-treatment-hero.webp",
+      d: "CBT, exposure therapy & skills for panic, social anxiety, GAD and more.",
+      more: `Anxiety becomes a problem when worry or panic starts deciding what you do and avoid. We treat generalized anxiety, panic attacks, social anxiety and anxiety in children and teens with CBT, exposure work and practical coping skills, plus medication when it helps. See our <a class="inl" href="/what-we-treat/anxiety/">anxiety treatment</a>.`,
+      signs: ["Constant worry that’s hard to switch off", "Panic attacks, racing heart or shortness of breath", "Avoiding places, people or tasks"] },
+    { t: "OCD", href: "/what-we-treat/ocd/", img: B + "postpartum-ocd-intrusive-thoughts-hero.webp",
+      d: "ERP therapy, medication, and TMS, FDA-cleared for OCD.",
+      more: `Obsessive-compulsive disorder traps people in unwanted, intrusive thoughts and the rituals used to quiet them. Exposure and response prevention (ERP) is the core of our care, alongside medication and TMS, which is FDA-cleared for OCD. Learn about our <a class="inl" href="/what-we-treat/ocd/">OCD treatment</a>.`,
+      signs: ["Intrusive, unwanted thoughts or images", "Checking, cleaning, counting or reassurance-seeking", "Rituals that take up time and cause distress"] },
+  ] },
+  { key: "trauma", name: "Trauma & Attention", note: "Trauma, PTSD and ADHD", icon: "heart", tone: "t-gold", items: [
+    { t: "Trauma & PTSD", href: "/what-we-treat/trauma-ptsd/", img: B + "trauma-is-a-trigger-word-how-to-calm-the-trauma-storms-hero.webp",
+      d: "EMDR, ART & CPT, plus Women’s Trauma and First Responder programs.",
+      more: `Trauma can show up long after the event, as nightmares, being on edge, shutting down or feeling unsafe. Our clinicians use <a class="inl" href="/treatment-methods/emdr/">EMDR</a>, accelerated resolution therapy (ART) and cognitive processing therapy, and we run the <a class="inl" href="/programs/womens-trauma-iop/">Women’s Trauma IOP</a> and <a class="inl" href="/programs/first-responder-iop/">First Responder IOP</a>. See our <a class="inl" href="/what-we-treat/trauma-ptsd/">trauma and PTSD treatment</a>.`,
+      signs: ["Flashbacks, nightmares or intrusive memories", "Feeling on edge, jumpy or numb", "Avoiding reminders of what happened"] },
+    { t: "ADHD", href: "/what-we-treat/adhd/", img: B + "secrets-from-a-504-insider-a-parents-guide-to-academic-accommodations.webp",
+      d: "Comprehensive testing and treatment for children, teens & adults.",
+      more: `ADHD affects focus, organization, impulse control and emotions at school, at work and at home. A clear diagnosis comes first, through <a class="inl" href="/treatment-methods/adhd-testing/">ADHD testing</a>, then a plan that can include medication, skills coaching and support for parents and schools. Learn about our <a class="inl" href="/what-we-treat/adhd/">ADHD treatment</a>.`,
+      signs: ["Trouble focusing or finishing tasks", "Restlessness, impulsivity or interrupting", "Disorganization, lateness or forgetfulness"] },
+  ] },
+  { key: "co-occurring", name: "Co-occurring", note: "Mental health and substance use together", icon: "link", tone: "t-sage", items: [
+    { t: "Co-Occurring Disorders", href: "/what-we-treat/co-occurring/", img: B + "the-connection-between-trauma-and-addiction.webp",
+      d: "Integrated, dual-diagnosis care, mental health and substance use together.",
+      more: `Depression, anxiety or trauma often travel with drinking or drug use, and treating one without the other rarely holds. Our <a class="inl" href="/programs/adult-mental-health-iop/">Adult Mental Health IOP</a> treats both with one team and one plan. Read about <a class="inl" href="/what-we-treat/co-occurring/">co-occurring disorder treatment</a>.`,
+      signs: ["Using alcohol or drugs to cope with feelings", "Mental health symptoms that worsen with use", "Past treatment that addressed only one side"] },
+  ] },
 ];
 const substanceUse = [
-  { t: "Addiction & Substance Use Disorder", d: "Addiction treatment, from our addiction PHP and IOP to ongoing outpatient care.", href: "/what-we-treat/substance-use-disorder/", icon: "pill" },
-  { t: "Alcohol Addiction", d: "Compassionate alcohol addiction treatment, from stabilization to recovery.", href: "/what-we-treat/alcohol/", icon: "swap" },
-  { t: "Drug Addiction", d: "Evidence-based drug addiction treatment and care for the roots beneath it.", href: "/what-we-treat/drug/", icon: "bolt" },
-  { t: "Prescription Drug Addiction", d: "Specialized treatment for prescription drug addiction.", href: "/what-we-treat/prescription-drugs/", icon: "clipboard" },
+  { t: "Addiction & Substance Use Disorder", href: "/what-we-treat/substance-use-disorder/", img: "/Assets/AdobeStock_413328337-1747245457937.webp", icon: "pill", bar: "#0b2f55",
+    d: "Addiction treatment, from our addiction PHP and IOP to ongoing outpatient care.",
+    more: `Our <a class="inl" href="/programs/addiction-iop/">Addiction and Substance Use IOP</a> combines SUD groups, individual therapy and medication support, with step-down care for people leaving rehab.` },
+  { t: "Alcohol Addiction", href: "/what-we-treat/alcohol/", img: "/Assets/hhs-2026/iop-group-session.webp", icon: "swap", bar: "#b6863c",
+    d: "Compassionate alcohol addiction treatment, from stabilization to recovery.",
+    more: `For problem drinking and functioning alcoholism, with day and evening schedules that fit working adults.` },
+  { t: "Drug Addiction", href: "/what-we-treat/drug/", img: B + "the-path-to-sobriety-how-substance-use-disorder-therapy-programs-can-help-save-lives.webp", icon: "bolt", bar: "#2f76c4",
+    d: "Evidence-based drug addiction treatment and care for the roots beneath it.",
+    more: `Group and individual therapy that treats drug use together with the anxiety, trauma or depression underneath it.` },
+  { t: "Prescription Drug Addiction", href: "/what-we-treat/prescription-drugs/", img: B + "psychiatric-medications-for-addiction-how-they-support-recovery.webp", icon: "clipboard", bar: "#5c7c6b",
+    d: "Specialized treatment for prescription drug addiction.",
+    more: `Including <a class="inl" href="/treatment-methods/medication-assisted-treatment/">medication-assisted treatment (MAT)</a> for opioid and alcohol use disorders.` },
 ];
-const googleG = '<svg viewBox="0 0 48 48" xmlns="http://www.w3.org/2000/svg"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.31-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.69 28.18C11.25 26.86 11 25.45 11 24s.25-2.86.69-4.18v-5.7H4.34A21.99 21.99 0 0 0 2 24c0 3.55.85 6.91 2.34 9.88l7.35-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.35 5.7c1.73-5.2 6.58-9.07 12.31-9.07z"/></svg>';
-const insurers = [
-  ["Aetna","/Assets/Insurance/AETNA.webp"],["Anthem","/Assets/Insurance/Anthem.webp"],
-  ["Blue Cross Blue Shield","/Assets/Insurance/BCBS.webp"],["Cigna","/Assets/Insurance/CIGNA.webp"],
-  ["Magellan","/Assets/Insurance/Magellan%20Health.webp"],["Optum","/Assets/Insurance/Optum.webp"],
-  ["TRICARE","/Assets/Insurance/TRICARE.webp"],["UMR","/Assets/Insurance/URM.webp"],
-  ["UnitedHealthcare","/Assets/Insurance/UnitedHealthcare.webp"],["VA Community Care","/Assets/Insurance/VA%20Community%20Care.webp"],
-  ["ConnectiCare","/Assets/ConnnectiCare.webp"],["Harvard Pilgrim","/Assets/Harvard%20Pilgrim.webp"],
+const allConditions = [...groups.flatMap((g) => g.items), ...substanceUse];
+
+const who = [
+  { icon: "sparkles", t: "Children (ages 4+)", d: `Play-based therapy, parent guidance and careful <a class="inl" href="/programs/medication-management/">medication management</a> for young children with anxiety, ADHD or mood concerns.`, bar: "#5c7c6b" },
+  { icon: "users", t: "Tweens & teens", d: `After-school support in our <a class="inl" href="/programs/teen-iop/">Teen &amp; Tween IOP</a>, with the family woven into the work, plus individual and family counseling.`, bar: "#2f76c4" },
+  { icon: "compass", t: "Adults", d: `Day and evening care that fits around work and parenting, from weekly <a class="inl" href="/programs/counseling/">counseling</a> to the <a class="inl" href="/programs/intensive-outpatient-program/">intensive outpatient program</a> and <a class="inl" href="/programs/partial-hospitalization-program/">PHP</a>.`, bar: "#0b2f55" },
+  { icon: "heart", t: "Women", d: `Women-only groups in the <a class="inl" href="/programs/womens-wellness-iop/">Women’s Wellness IOP</a> and <a class="inl" href="/programs/womens-trauma-iop/">Women’s Trauma IOP</a>, plus care for postpartum depression and anxiety.`, bar: "#b6863c" },
+  { icon: "shield", t: "First responders", d: `A <a class="inl" href="/programs/first-responder-iop/">First Responder IOP</a> for police, fire, EMS and dispatch, with clinicians who understand the job.`, bar: "#265489" },
+  { icon: "link", t: "People facing addiction", d: `The <a class="inl" href="/programs/addiction-iop/">Addiction and Substance Use IOP</a> at 300 Hebron Ave in Glastonbury and in Westbrook, including step-down care after rehab.`, bar: "#5c7c6b" },
 ];
-const reviews = [
-  { n: "Emily Ross", t: "8 months ago", q: "This is the best therapy place I have ever been to. All the clinicians are amazing and actually care about you. Now I’m doing individual therapy and med management — I highly recommend this place." },
-  { n: "Jake Sted", t: "2 months ago", q: "The therapists genuinely took the time to understand each person’s needs. It helped me develop real tools I use every day. Hopewell made a huge difference in my life." },
-  { n: "Joana Yoo", t: "10 months ago", q: "Christopher P. was extremely accommodating and took the time to meet with us without making us feel rushed. His calm and respectful demeanor made it easy to open up, and we felt heard and understood. Highly recommended." },
+const approaches = [
+  { icon: "chat", t: "Evidence-based therapy", d: `CBT, <a class="inl" href="/treatment-methods/dbt/">DBT</a>, <a class="inl" href="/treatment-methods/emdr/">EMDR</a>, accelerated resolution therapy, play therapy and the Gottman Method for couples.` },
+  { icon: "users", t: "Group therapy", d: `Small, clinician-led <a class="inl" href="/treatment-methods/group-therapy/">group therapy</a> where you practice skills in real time and learn you are not alone.` },
+  { icon: "pill", t: "Psychiatry & medication", d: `<a class="inl" href="/programs/medication-management/">Board-certified prescribers</a> who build personalized plans, never one-size-fits-all, for ages 4 and up.` },
+  { icon: "brain", t: "TMS therapy", d: `FDA-cleared <a class="inl" href="/treatment-methods/tms/">TMS</a> for treatment-resistant depression and OCD, with no downtime.` },
+  { icon: "dna", t: "GeneSight® testing", d: `A cheek-swab <a class="inl" href="/treatment-methods/genesight-testing/">genetic test</a> that shows how your body may respond to common medications.` },
+  { icon: "heart", t: "Mind-body care", d: `Mindfulness, yoga therapy and other <a class="inl" href="/treatment-methods/therapeutic-treatments/">therapeutic treatments</a> that support whole-person healing.` },
 ];
 
-const Card = "group rounded-2xl bg-white border border-line p-6 hover:border-azul hover:shadow-lg transition flex flex-col";
+// Condition grid (What We Treat brief, 2026-11-16): card line, ages, main programs. Ages the brief marks "confirm" are left off.
+const PROG = {
+  counseling: ["Counseling", "/programs/counseling/"], meds: ["Medication Management", "/programs/medication-management/"],
+  iop: ["IOP", "/programs/intensive-outpatient-program/"], php: ["PHP", "/programs/partial-hospitalization-program/"],
+  tms: ["TMS", "/treatment-methods/tms/"], teen: ["Teen &amp; Tween IOP", "/programs/teen-iop/"],
+  wtrauma: ["Women’s Trauma IOP", "/programs/womens-trauma-iop/"], fr: ["First Responder IOP", "/programs/first-responder-iop/"],
+  adhdt: ["ADHD testing", "/treatment-methods/adhd-testing/"], coiop: ["Adult Mental Health IOP", "/programs/adult-mental-health-iop/"],
+  addiop: ["Addiction IOP", "/programs/addiction-iop/"], mat: ["MAT", "/treatment-methods/medication-assisted-treatment/"],
+};
+const grid = [
+  { id: "mental-health-grid", name: "Mental health", note: "Mood, anxiety, trauma and attention", icon: "brain", tone: "navy", c: "#2f76c4", items: [
+    { t: "Depression", href: "/what-we-treat/depression/", line: "Low mood, no energy, losing interest in things you used to enjoy", ages: "Teens and adults", progs: ["counseling", "meds", "iop", "php", "tms"] },
+    { t: "Anxiety", href: "/what-we-treat/anxiety/", line: "Constant worry, panic or avoiding things because of fear", ages: "Children, teens and adults", progs: ["counseling", "iop", "teen"] },
+    { t: "Trauma & PTSD", href: "/what-we-treat/trauma-ptsd/", line: "Past events still showing up in nightmares, fear or numbness", ages: "Teens and adults", progs: ["wtrauma", "fr", "counseling"] },
+    { t: "ADHD", href: "/what-we-treat/adhd/", line: "Trouble focusing, staying organized or sitting still", ages: "Children, teens and adults", progs: ["adhdt", "meds", "counseling"] },
+    { t: "OCD", href: "/what-we-treat/ocd/", line: "Unwanted thoughts and rituals that are hard to stop", progs: ["counseling", "meds", "iop"] },
+    { t: "Bipolar Disorder", href: "/what-we-treat/bipolar/", line: "Highs and lows in mood, energy and sleep", ages: "Adults", progs: ["meds", "php", "iop"] },
+  ] },
+  { id: "addiction-grid", name: "Addiction", note: "At 300 Hebron Ave and Westbrook", icon: "pill", tone: "blue", c: "#b6863c", items: [
+    { t: "Addiction & Substance Use (SUD)", href: "/what-we-treat/substance-use-disorder/", line: "When alcohol or drug use is hard to control", ages: "Adults", progs: ["addiop", "mat", "counseling"] },
+    { t: "Alcohol Addiction", href: "/what-we-treat/alcohol/", line: "Drinking more than you mean to, or needing it to cope", ages: "Adults", progs: ["addiop", "mat"] },
+    { t: "Drug Addiction", href: "/what-we-treat/drug/", line: "Opioids, stimulants, cannabis and other drugs", ages: "Adults", progs: ["addiop", "mat"] },
+    { t: "Prescription Drug Addiction", href: "/what-we-treat/prescription-drugs/", line: "Painkillers, benzodiazepines or stimulants taken beyond the prescription", ages: "Adults", progs: ["addiop", "meds"] },
+  ] },
+  { id: "both", name: "Both", note: "Mental health and substance use together", icon: "link", tone: "sage", c: "#5c7c6b", items: [
+    { t: "Co-Occurring Disorders", href: "/what-we-treat/co-occurring/", line: "Mental health and substance use, treated together", ages: "Adults", progs: ["coiop", "php"] },
+  ] },
+];
+
+const jump = [
+  { id: "mental-health-grid", t: "Mental health", note: "Depression, anxiety, trauma, ADHD, OCD, bipolar", icon: "brain", tone: "navy" },
+  { id: "addiction-grid", t: "Addiction", note: "Alcohol, drugs and prescription drugs", icon: "pill", tone: "blue" },
+  { id: "both", t: "Both", note: "Co-occurring disorders, treated together", icon: "link", tone: "sage" },
+  { id: "unsure", t: "Not sure yet", note: "Talk it through with our team", icon: "compass", tone: "stone" },
+];
+// Previous hub copy per condition (card line d, fuller "more" text, common signs), keyed by page.
+const detail = Object.fromEntries([...groups.flatMap((g) => g.items), ...substanceUse].map((c) => [c.href, c]));
+const faqs = [
+  ["What conditions do you treat?", `<a class="inl" href="/what-we-treat/depression/">Depression</a>, <a class="inl" href="/what-we-treat/anxiety/">anxiety</a>, <a class="inl" href="/what-we-treat/trauma-ptsd/">trauma and PTSD</a>, <a class="inl" href="/what-we-treat/adhd/">ADHD</a>, <a class="inl" href="/what-we-treat/ocd/">OCD</a>, <a class="inl" href="/what-we-treat/bipolar/">bipolar disorder</a>, <a class="inl" href="/what-we-treat/co-occurring/">co-occurring disorders</a>, and <a class="inl" href="/what-we-treat/alcohol/">alcohol</a>, <a class="inl" href="/what-we-treat/drug/">drug</a> and <a class="inl" href="/what-we-treat/prescription-drugs/">prescription drug addiction</a>. We also help with postpartum depression and behavioral addictions like gaming.`],
+  ["What if I’m not sure what I’m dealing with?", `That’s common. Call or fill out the form, and our <a class="inl" href="/admissions/what-to-expect/">admissions team</a> will talk it through with you and recommend a next step.`],
+  ["Do you treat mental health and addiction at the same place?", `Yes. The same team can treat both, so you don’t have to coordinate between separate providers. Our <a class="inl" href="/programs/adult-mental-health-iop/">Adult Mental Health IOP</a> treats mental health and substance use together.`],
+  ["What kinds of treatment do you offer?", `Counseling, medication management, IOP, PHP, TMS and ADHD and neuropsychological testing. Which fits depends on your needs. See all of our <a class="inl" href="/programs/">programs</a>.`],
+  ["Do you offer inpatient or residential treatment?", `No. Hopewell provides outpatient care, so you live at home. If you need detox or a hospital stay first, we’ll help you find it.`],
+  ["Do you treat addiction?", `Yes. We offer outpatient addiction treatment, including an <a class="inl" href="/programs/addiction-iop/">addiction IOP</a> and <a class="inl" href="/treatment-methods/medication-assisted-treatment/">medication-assisted treatment (MAT)</a>.`],
+  ["Which location treats my condition?", `Programs differ by office. See <a class="inl" href="/locations/">our locations</a> or ask admissions for the closest option.`],
+  ["What if it’s an emergency?", `Call or text <a class="inl" href="tel:988">988</a>, call 911, or go to the nearest emergency room. Hopewell is not an emergency service.`],
+  ["Do I need a diagnosis to reach out?", `No. You don’t need a diagnosis to reach out. Tell us what’s going on, and our Connecticut team will help you find the right care. If an evaluation would help, we offer <a class="inl" href="/treatment-methods/neuropsychological-testing/">neuropsychological testing</a> and <a class="inl" href="/treatment-methods/adhd-testing/">ADHD testing</a>.`],
+  ["What ages do you treat?", `We care for clients aged 4 and older. Children and teens can start with <a class="inl" href="/programs/counseling/">counseling</a> or <a class="inl" href="/programs/medication-management/">medication management</a>, and our <a class="inl" href="/programs/teen-iop/">Teen &amp; Tween IOP</a> serves ages 8–17 after school.`],
+  ["Where do you offer addiction treatment?", `Addiction treatment, including our <a class="inl" href="/programs/addiction-iop/">Addiction and Substance Use IOP</a> and addiction PHP, is offered in person at our <a class="inl" href="/location/glastonbury-ct-2/">Downtown Glastonbury office</a> (300 Hebron Avenue) and our <a class="inl" href="/location/westbrook-ct/">Westbrook office</a> (70 Essex Road), with telehealth available. Mental health care is offered at all six offices.`],
+  ["Do you treat more than one condition at a time?", `Yes. Many people live with more than one condition, such as depression with anxiety, or addiction with trauma. Our <a class="inl" href="/what-we-treat/co-occurring/">co-occurring disorders</a> care treats them together, with one team and one plan.`],
+  ["How do I know which level of care I need?", `It depends on how much your symptoms affect daily life. Weekly <a class="inl" href="/programs/counseling/">counseling</a> fits many people; the <a class="inl" href="/programs/intensive-outpatient-program/">IOP</a> adds about three hours a day, four days a week; and <a class="inl" href="/programs/partial-hospitalization-program/">PHP</a> offers about six hours a day, Monday through Friday. A clinical assessment helps match you to the right level.`],
+  ["Do you offer telehealth?", `Yes. Our care happens in person across our Connecticut offices, with telehealth when you need it.`],
+  ["What if medication and therapy haven’t worked before?", `Tell us what you’ve tried. Options like <a class="inl" href="/treatment-methods/tms/">TMS therapy</a> for treatment-resistant depression and OCD, and <a class="inl" href="/treatment-methods/genesight-testing/">GeneSight® testing</a> to guide medication choices, are available under the same roof.`],
+  ["Do you take my insurance?", `We accept all major insurance providers, including Aetna, Anthem, Blue Cross Blue Shield, Cigna, ConnectiCare, Harvard Pilgrim, Optum, UnitedHealthcare and TRICARE. See <a class="inl" href="/rates-and-insurance-coverage/">rates and insurance coverage</a>, or ask us to check your benefits for free. We don’t accept Medicare or Medicaid.`],
+];
+const itemList = { "@context": "https://schema.org", "@type": "ItemList", name: "Conditions treated at Hopewell Health Solutions", itemListElement: allConditions.map((c, i) => ({ "@type": "ListItem", position: i + 1, item: { "@type": "MedicalCondition", name: c.t, url: SITE + c.href } })) };
+const webPage = { "@context": "https://schema.org", "@type": "MedicalWebPage", name: "Mental Health & Addiction Conditions We Treat in Connecticut", url: canonical, about: allConditions.map((c) => ({ "@type": "MedicalCondition", name: c.t })), publisher: { "@type": "MedicalOrganization", name: "Hopewell Health Solutions", url: SITE } };
 ---
-
-<Base title="Conditions We Treat in CT | Hopewell Health Solutions" description="The mental health conditions and addictions treated at Hopewell Health Solutions in Connecticut — depression, anxiety, trauma & PTSD, ADHD, OCD, bipolar, co-occurring & more. In person & telehealth." canonical={canonical}>
+<Base title="Mental Health Disorders &amp; Addiction We Treat in CT" description="Hopewell treats depression, anxiety, trauma, ADHD, OCD, bipolar disorder and alcohol and drug addiction for all ages in Connecticut. Find the right care." canonical={canonical} image={P + "iop-clinicians-group-room.webp"}>
   <Header />
-  <PageSchema kind="condition" title="Conditions We Treat in Connecticut" items={[...mentalHealth, ...substanceUse].map((i) => ({ name: i.t, href: i.href }))} />
-
-  <!-- HERO -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-4xl px-5 py-16 text-center">
-      <nav class="text-xs text-muted mb-5"><a href="/" class="hover:text-azul">Home</a> / <span class="text-ink">What We Treat</span></nav>
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">For ages 4 and up</p>
-      <h1 class="mt-3 font-display text-4xl sm:text-5xl text-ink leading-[1.08]">Conditions We Treat in Connecticut</h1>
-      <div class="mx-auto mt-5 h-px w-16 bg-gold"></div>
-      <p class="mt-5 text-lg text-muted">From depression and anxiety to trauma, ADHD, and substance use, the board-certified team at Hopewell Health Solutions treats the full range of mental health and co-occurring conditions — for children, teens, and adults — in person across Connecticut and by telehealth.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="#verify" class="inline-flex items-center justify-center rounded-lg bg-azul px-7 h-[45px] font-semibold text-white hover:bg-azul-dark transition">Verify Your Insurance →</a>
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg border border-azul px-7 h-[45px] font-semibold text-azul hover:bg-azul-light transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
-      </div>
-    </div>
-  </section>
-
-  <MediaStrip bg="white" heading="Our clinicians, featured across Connecticut" />
-
-  <!-- MENTAL HEALTH -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Mental health</p>
-      <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Mental health conditions</h2>
-      <p class="mt-3 text-muted max-w-2xl">Evidence-based, compassionate care — therapy, medication management, and advanced options like TMS — tailored to each person.</p>
-      <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
-        {mentalHealth.map((c) => (
-          <a href={c.href} class={Card}>
-            <span class="grid h-12 w-12 place-items-center rounded-xl bg-azul-light text-azul group-hover:bg-azul group-hover:text-white transition"><Icon name={c.icon} class="h-6 w-6" /></span>
-            <h3 class="mt-4 font-display text-xl text-ink group-hover:text-azul transition">{c.t}</h3>
-            <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{c.d}</p>
-            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-azul">Learn more <Icon name="arrow" class="h-4 w-4" /></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- SUBSTANCE USE -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Addiction &amp; recovery</p>
-      <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Addiction treatment</h2>
-      <p class="mt-3 text-muted max-w-2xl">Addiction treatment in Glastonbury and Westbrook, with an addiction IOP and PHP and integrated care that treats substance use alongside the mental health conditions that so often go with it.</p>
-      <div class="mt-9 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-        {substanceUse.map((c) => (
-          <a href={c.href} class={Card}>
-            <span class="grid h-12 w-12 place-items-center rounded-xl bg-azul-light text-azul group-hover:bg-azul group-hover:text-white transition"><Icon name={c.icon} class="h-6 w-6" /></span>
-            <h3 class="mt-4 font-display text-lg text-ink group-hover:text-azul transition leading-snug">{c.t}</h3>
-            <p class="mt-2 text-sm text-muted leading-relaxed flex-1">{c.d}</p>
-            <span class="mt-4 inline-flex items-center gap-1 text-sm font-semibold text-azul">Learn more <Icon name="arrow" class="h-4 w-4" /></span>
-          </a>
-        ))}
-      </div>
-    </div>
-  </section>
-
-  <!-- REVIEWS -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-6xl px-5 py-16">
-      <div class="text-center">
-        <div class="inline-flex items-center gap-3 rounded-full bg-white border border-line px-5 py-2.5 shadow-sm">
-          <span class="h-6 w-6 inline-block" set:html={googleG} />
-          <span class="font-display text-2xl text-ink leading-none">4.8</span>
-          <span class="text-star text-lg leading-none">★★★★★</span>
-          <span class="text-sm text-muted">368 Google reviews</span>
+  <script type="application/ld+json" set:html={JSON.stringify(itemList)} />
+  <script type="application/ld+json" set:html={JSON.stringify(webPage)} />
+  <main id="main" tabindex="-1" class="hw">
+    <!-- 1. Hero (Corner Canyon conditions-hub pattern): navy, H1 + subhead + facts, jump links on the right -->
+    <section class="wq-hero">
+      <div class="container wq-hero-grid">
+        <div>
+          <nav class="wq-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>What We Treat</span></nav>
+          <h1>Mental Health Disorders &amp; Addictions We Treat in Connecticut</h1>
+          <p class="lede">From depression and anxiety to alcohol and drug addiction, our Connecticut team treats children, teens and adults in person.</p>
+          <ul class="wq-facts">
+            <li><Icon name="users" class="h-[18px] w-[18px]" />Ages 4 and up</li>
+            <li><Icon name="link" class="h-[18px] w-[18px]" />Mental health &amp; addiction</li>
+            <li><Icon name="pin" class="h-[18px] w-[18px]" />Six Connecticut offices</li>
+          </ul>
+          <div class="wq-ctas"><a href="tel:8607351448" class="btn btn-blue only-d"><Icon name="phone" />Call (860) 735-1448</a><a href="#verify" class="btn wq-ghost only-d">Check my coverage</a><a href="#verify-m" class="btn wq-ghost only-m">Check my coverage</a></div>
+          <HeroCreds />
         </div>
-        <p class="mt-3 text-muted">Clients describe feeling genuinely heard · As featured on Eyewitness News 3</p>
+        <nav class="wq-jump" aria-label="Condition groups">
+          {jump.map((j) => (
+            <a class={`wq-chip t-${j.tone}`} href={`#${j.id}`}>
+              <span class="wq-chip-icon"><Icon name={j.icon} /></span>
+              <span><strong>{j.t}</strong><small>{j.note}</small></span>
+              <Icon name="arrow" class="h-[18px] w-[18px]" />
+            </a>
+          ))}
+        </nav>
       </div>
-      <div class="mt-10 grid md:grid-cols-3 gap-6">
-        {reviews.map((r) => (
-          <figure class="rounded-2xl bg-white border border-line p-7 shadow-sm flex flex-col">
-            <div class="flex items-center justify-between">
-              <span class="text-star text-lg">★★★★★</span>
-              <span class="h-5 w-5 inline-block opacity-90" set:html={googleG} />
-            </div>
-            <blockquote class="mt-4 text-ink leading-relaxed text-[15px] flex-1">“{r.q}”</blockquote>
-            <figcaption class="mt-5 flex items-center gap-3 border-t border-line pt-4">
-              <span class="grid h-10 w-10 place-items-center rounded-full bg-azul-light text-azul font-semibold">{r.n.charAt(0).toUpperCase()}</span>
-              <span><span class="block text-sm font-semibold text-ink">{r.n.split(/[\s,.]+/).filter(Boolean).map((w) => w[0]).filter((c, i, a) => i === 0 || i === a.length - 1).join(".").toUpperCase() + "."}</span><span class="block text-xs text-muted">{r.t}</span></span>
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </div>
-  </section>
+    </section>
+    <Creds />
 
-  <!-- INSURANCE -->
-  <section class="bg-crema">
-    <div id="verify" class="mx-auto max-w-6xl px-5 py-16 grid lg:grid-cols-[1.1fr_0.9fr] gap-10 lg:gap-14 items-start scroll-mt-28">
-      <div>
-        <p class="text-xs font-semibold uppercase tracking-[0.15em] text-gold-dark">Insurance accepted</p>
-        <h2 class="mt-2 font-display text-3xl sm:text-4xl text-ink">Most major PPO plans accepted</h2>
-        <p class="mt-3 text-muted max-w-xl">We’re in-network with most major PPO plans (we don’t accept Medicaid / HUSKY). Our team verifies your benefits at no cost — before you commit to anything.</p>
-        <div class="mt-8 grid grid-cols-2 sm:grid-cols-3 gap-4">
-          {insurers.map(([name, img]) => (
-            <div class="rounded-xl bg-white border border-line p-4 flex items-center justify-center h-20"><img src={img} alt={name} loading="lazy" class="max-h-12 max-w-[85%] object-contain" /></div>
+    <!-- 2. Areas of expertise (Corner Canyon cd-groups): coloured group panel + condition cards. Brief card line, ages and programs + every sentence of the previous hub. -->
+    <section class="section is-stone" id="conditions">
+      <div class="container">
+        <div class="sec-head"><h2>Conditions we treat: our areas of expertise</h2><p class="lede">From depression and anxiety to trauma, ADHD, and substance use, the board-certified team at <a class="inl" href="/about-us/">Hopewell Health Solutions</a> treats the full range of mental health and co-occurring conditions, for children, teens, and adults, in person across Connecticut and by telehealth.</p></div>
+        <div class="wq-groups">
+          {grid.map((g) => (
+            <section class={`wq-group wq-g2 ${String(g.tone).startsWith("t-") ? g.tone : "t-" + g.tone}`} id={g.id} aria-labelledby={`h-${g.id}`}>
+              <div class="wq-group-head">
+                <span class="wq-group-icon"><Icon name={g.icon} /></span>
+                <div><h3 id={`h-${g.id}`}>{g.name}</h3><span>{g.note}</span></div>
+              </div>
+              <div class={`wq-cards n-${g.items.length}`}>
+                {g.items.map((c) => { const x = detail[c.href] ?? {}; return (
+                  <article class="wq-card">
+                    <h4><a href={c.href}>{c.t}</a></h4>
+                    <p class="wq-line">{c.line}.</p>
+                    {x.signs && <ul class="wq-signlist">{x.signs.map((sg) => <li>{sg}</li>)}</ul>}
+                    {(x.d || x.more) && (
+                      <details class="wq-fold"><summary>Read more</summary>{x.d && <p>{x.d}</p>}{x.more && <p set:html={x.more} />}</details>
+                    )}
+                    <p class="wq-meta">{c.ages && <Fragment><Icon name="users" class="h-4 w-4" />{c.ages} · </Fragment>}<span set:html={c.progs.map((k) => `<a class="inl" href="${PROG[k][1]}">${PROG[k][0]}</a>`).join(", ")} /></p>
+                  </article>
+                ); })}
+              </div>
+            </section>
           ))}
         </div>
-        <p class="mt-4 text-sm text-muted text-center sm:text-left">+ most major PPOs</p>
+        <p class="sec-foot"><strong>We also help with</strong> <a class="inl" href="/post/baby-blues-vs-postpartum-depression-how-to-tell-the-difference/">postpartum depression</a>, behavioral addictions such as <a class="inl" href="/post/how-to-stop-scrolling-addiction/">screen and scrolling addiction</a> and <a class="inl" href="/post/is-porn-addiction-really-a-problem-why-it-might-be-impacting-your-life-more-than-you-think/">porn addiction</a>, grief, and <a class="inl" href="/post/do-i-need-to-take-a-break-from-my-job-signs-of-job-burnout/">burnout</a>.</p>
       </div>
-      <div class="lg:sticky lg:top-28"><LeadForm heading="Check your coverage" sub="Free, confidential. Takes 2 minutes — we’ll call you back with a full benefits breakdown." /></div>
-    </div>
-  </section>
+    </section>
 
-  <!-- CTA -->
-  <section class="bg-azul text-white">
-    <div class="mx-auto max-w-3xl px-5 py-16 text-center">
-      <h2 class="font-display text-3xl sm:text-4xl text-white">Not sure where to start?</h2>
-      <p class="mt-4 text-white/85 text-lg">You don’t need a diagnosis to reach out. Tell us what’s going on, and our Connecticut team will help you find the right care — confidentially, with no pressure.</p>
-      <div class="mt-7 flex flex-wrap justify-center gap-3">
-        <a href="#verify" class="inline-flex items-center justify-center rounded-lg bg-white px-7 h-[45px] font-semibold text-azul hover:bg-crema transition">Verify Your Insurance</a>
-        <a href="tel:8607351448" class="inline-flex justify-center items-center gap-2 rounded-lg border border-white/60 px-7 h-[45px] font-semibold text-white hover:bg-white/10 transition"><Icon name="phone" class="h-4 w-4" />(860) 735-1448</a>
+    <!-- 3. Addiction care (kept copy; Corner Canyon "root" split: copy left, tiles right) -->
+    <section class="section is-white" id="addiction">
+      <div class="container wq-root">
+        <div>
+          <h2>Addiction treatment</h2>
+          <p class="lede">Addiction treatment in Glastonbury and Westbrook, with the <a class="inl" href="/programs/addiction-iop/">Addiction and Substance Use IOP</a>, an addiction PHP, step-down care after rehab, and integrated care that treats substance use alongside the mental health conditions that so often go with it.</p>
+          <h3 class="wq-sub">Addiction care built for working adults</h3>
+          <p>Many people we see are still working, parenting and showing up, while drinking or using more than they want to. Our addiction care meets you there, with day and evening groups, SUD groups clients tell us they value, and mental health treatment alongside it. Learn about <a class="inl" href="/what-we-treat/alcohol/">alcohol addiction</a>, <a class="inl" href="/what-we-treat/drug/">drug addiction</a> and <a class="inl" href="/what-we-treat/prescription-drugs/">prescription drug addiction</a>.</p>
+          <p class="cd-add-note"><Icon name="pin" class="h-5 w-5" />Addiction treatment is offered in person at our Downtown Glastonbury office (300 Hebron Avenue) and our Westbrook office (70 Essex Road), with telehealth available.</p>
+        </div>
+        <div class="wq-tests">
+                    <div class="wq-test"><span class="wq-test-icon"><Icon name="link" /></span><strong>Problem drinking and functioning alcoholism</strong></div>
+          <div class="wq-test"><span class="wq-test-icon"><Icon name="refresh" /></span><strong>Step-down care after detox or residential rehab</strong></div>
+          <div class="wq-test"><span class="wq-test-icon"><Icon name="pill" /></span><strong><a class="inl" href="/treatment-methods/medication-assisted-treatment/">Medication-assisted treatment (MAT)</a> when it fits</strong></div>
+          <div class="wq-test"><span class="wq-test-icon"><Icon name="heart" /></span><strong>Co-occurring depression, anxiety and trauma treated together</strong></div>
+        </div>
       </div>
-      <p class="mt-6 text-xs text-white/80">Not a substitute for emergency care. If you’re in crisis, call or text 988, or call 911.</p>
-    </div>
-  </section>
+    </section>
 
+    <!-- 4. More than one concern? (brief) -->
+    <section class="section is-mist" id="more-than-one">
+      <div class="container cg-more">
+        <span class="cg-more-icon"><Icon name="link" class="h-7 w-7" /></span>
+        <div>
+          <h2>More than one concern?</h2>
+          <p class="lede">Conditions often happen together, such as depression and anxiety, or mental health and substance use. You don’t have to treat them one at a time with separate providers: one Hopewell team treats them together, with one plan. Learn how we treat <a class="inl" href="/what-we-treat/co-occurring/">co-occurring disorders</a>.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-white" id="who">
+      <div class="container">
+        <div class="sec-head"><h2>Who we help</h2><p class="lede">Hopewell treats clients aged 4 and older, with programs shaped around who you are and where you are in life.</p></div>
+        <div class="hb-tiles">
+          {who.map((w) => <div class="hb-tile" style={`--bar:${w.bar}`}><span class="hb-tile-icon"><Icon name={w.icon} /></span><h3>{w.t}</h3><p set:html={w.d} /></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-stone" id="approach">
+      <div class="container">
+        <div class="sec-head"><h2>How we treat: therapy first, medication second</h2><p class="lede">Our board-certified specialists take a multidisciplinary approach. Most plans combine therapy, skills and, when it helps, medication, coordinated by one team across our <a class="inl" href="/treatment-methods/">treatment methods</a>.</p></div>
+        <div class="hb-tiles">
+          {approaches.map((a, i) => <div class:list={["hb-tile", i === 0 && "is-dark"]}><span class="hb-tile-icon"><Icon name={a.icon} /></span><h3>{a.t}</h3><p set:html={a.d} /></div>)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-white" id="testing">
+      <div class="container hb-split">
+        <div class="hb-photo">
+          <img src={P + "tx-east-hampton-play-room.webp"} alt="A testing and therapy room at Hopewell's East Hampton office" width="1200" height="900" loading="lazy" />
+        </div>
+        <div>
+          <h2>Getting to the root, with testing and evaluation</h2>
+          <p class="lede" style="margin-top:14px">An accurate picture is where good treatment begins. When symptoms overlap, or past treatment hasn’t helped, testing gives you and your clinicians a clear place to start.</p>
+          <ul class="hb-check">
+            <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span><span><a class="inl" href="/treatment-methods/neuropsychological-testing/">Neuropsychological testing</a> of attention, memory and learning</span></li>
+            <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span><span><a class="inl" href="/treatment-methods/adhd-testing/">ADHD testing</a> for children, teens and adults</span></li>
+            <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span><span><a class="inl" href="/treatment-methods/genesight-testing/">GeneSight® testing</a> to guide medication choices</span></li>
+            <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span><span>A clinical assessment to match you to the right level of care</span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-mist" id="levels">
+      <div class="container">
+        <div class="sec-head"><h2>Care at the level you need</h2><p class="lede">A full continuum under one roof, from weekly counseling to intensive day programs. You can step up when you need more support, or step down as you heal, without ever switching teams. See <a class="inl" href="/programs/">all programs</a>.</p></div>
+        <div class="levels-grid">
+          {LEVELS.map((l, i) => (
+            <article class={`level-card lv-${l.tone}`}>
+              <div class="level-head">
+                <div class="level-title"><span class="level-icon"><Icon name={l.icon} class="h-[22px] w-[22px]" /></span><h3>{l.t}</h3></div>
+                <p class="level-stat"><strong>{l.stat}</strong><span>{l.note}</span></p>
+                <div class="week" aria-hidden="true">{["M","T","W","T","F","S","S"].map((d, j) => <span class="week-day"><span class="week-track"><span class="week-fill" style={`--h:${(l.days[j] / 6) * 100}%`}></span></span><span class="week-label">{d}</span></span>)}</div>
+              </div>
+              <div class="level-body"><p set:html={l.html} /></div>
+              {i < LEVELS.length - 1 && <span class="level-next" aria-hidden="true"><Icon name="arrow" class="h-5 w-5" /></span>}
+            </article>
+          ))}
+        </div>
+        <p class="levels-key"><span class="key-swatch"></span>Hours of care each day in a typical week (outpatient shown as one weekly session)</p>
+      </div>
+    </section>
+
+    <section class="section is-white" id="unsure">
+      <div class="container">
+        <div class="hb-unsure">
+          <div class="hb-unsure-media"><img src={P + "south-glastonbury-waiting-room.webp"} alt="The waiting room at Hopewell's South Glastonbury office" width="1200" height="900" loading="lazy" /></div>
+          <div class="hb-unsure-copy">
+            <span class="hb-unsure-icon"><Icon name="compass" /></span>
+            <h2>Not sure what you’re dealing with?</h2>
+            <p>You don’t need a diagnosis to reach out. Many people call us knowing only that something isn’t right: they can’t sleep, they’re snapping at the people they love, or the things that used to work have stopped working. That’s okay.</p>
+            <p>Tell us what’s going on. Our team will listen, check your insurance for free, and help you find the right starting point, whether that’s <a class="inl" href="/programs/counseling/">counseling</a>, an evaluation, or an <a class="inl" href="/programs/intensive-outpatient-program/">intensive program</a>. See <a class="inl" href="/admissions/">how admissions works</a>.</p>
+            <div class="hb-unsure-ctas"><a href="tel:8607351448" class="btn btn-blue"><Icon name="phone" />Call (860) 735-1448</a><a href="#verify" class="btn btn-ghost only-d">Verify my insurance</a><a href="#verify-m" class="btn btn-ghost only-m">Verify my insurance</a></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <VideoCarousel videos={STORIES} heading="Stories of Hope, in Their Own Words" lede="Hopewell clients and their families share what treatment was like." />
+    <Team tone="stone" />
+    <Insurance heading="Most major PPO plans accepted" lede="We’re in-network with most major PPO plans (we don’t accept Medicaid / HUSKY). Our team verifies your benefits at no cost, before you commit to anything." />
+    <Locations lede="Every office treats depression, anxiety, trauma, ADHD, OCD and bipolar disorder with counseling and medication management. Addiction treatment is offered at <a class='inl' href='/location/glastonbury-ct-2/'>Downtown Glastonbury</a> (300 Hebron Ave) and <a class='inl' href='/location/westbrook-ct/'>Westbrook</a>, and the Teen &amp; Tween IOP meets at 1420 Main St in <a class='inl' href='/location/glastonbury-ct-3/'>South Glastonbury</a>." />
+    <Reviews tone="stone" />
+    <Faq faqs={faqs} heading="Questions About What We Treat" tone="white" />
+    <ClosingCta heading="Not sure where to start?" lede="You don’t need a diagnosis to reach out. Tell us what’s going on, and our Connecticut team will help you find the right care, confidentially, with no pressure." />
+  </main>
   <Footer />
 </Base>

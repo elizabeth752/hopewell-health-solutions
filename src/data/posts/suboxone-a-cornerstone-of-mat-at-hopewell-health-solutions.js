@@ -12,7 +12,7 @@ export default {
   datePublished: "2025-04-28",
   dateModified: "2025-04-28",
   readingMinutes: 2,
-  bodyHtml: `<p>At Hopewell Health Solutions, we are committed to offering comprehensive and effective treatment options for individuals grappling with opioid addiction. One of the key tools in our treatment arsenal is Suboxone, a leading medication-assisted treatment (MAT) that has significantly changed the approach to addiction therapy. Guided by the expertise of Katherine Salvador, PA-C, our patients receive personalized care designed to support their path to recovery.</p>
+  bodyHtml: `<p>At Hopewell Health Solutions, we are committed to offering comprehensive and effective treatment options for individuals grappling with <a href="/what-we-treat/drug/">opioid addiction</a>. One of the key tools in our treatment arsenal is Suboxone, a leading <a href="/treatment-methods/medication-assisted-treatment/">medication-assisted treatment</a> (MAT) that has significantly changed the approach to addiction therapy. Guided by the expertise of Katherine Salvador, PA-C, our patients receive personalized care designed to support their path to recovery.</p>
 
 <h2>What is Suboxone and What is it Used For?</h2>
 
@@ -50,6 +50,8 @@ export default {
 <p>Opting for Suboxone treatment at Hopewell Health Solutions means choosing a proven, personalized approach to overcoming opioid dependence. Katherine Salvador's deep knowledge in psychiatry and addiction treatment ensures that patients not only receive the highest quality medical care but also gain access to comprehensive support through counseling and behavioral therapies. This integrated treatment helps tackle both the psychological and physical facets of addiction, fostering long-term health and wellness.</p>
 
 <p>Suboxone plays a critical role in the battle against opioid addiction. At Hopewell Health Solutions, with skilled professionals like Katherine Salvador, patients find a supportive environment to safely initiate their recovery journey. If you or someone you know is struggling with opioid addiction, consider the personalized, effective care offered by our team at Hopewell.</p>
+
+<p>If alcohol or drug use is part of the picture, Hopewell’s <a href="/programs/addiction-iop/">Addiction and Substance Use IOP</a> meets in person at 300 Hebron Ave in Glastonbury and at our <a href="/location/westbrook-ct/">Westbrook office</a> on the shoreline, with evening groups at both.</p>
 
 <p>For more information or to schedule a consultation, visit us at Hopewell Health Solutions, 300 Hebron Avenue, Glastonbury, Connecticut, call us at 860-735-1448, or email hhs4help@gmail.com. We're here to help you take the first step towards a healthier, substance-free life.</p>`,
 };

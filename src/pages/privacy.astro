@@ -2,31 +2,20 @@
 import Base from "../layouts/Base.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
+import LegalLayout from "../components/legal/LegalLayout.astro";
 
 const canonical = "https://www.hopewellhealthsolutions.com/privacy/";
 const updated = "November 22, 2026";
 ---
 
-<Base title="Privacy Policy | Hopewell Health Solutions" description="How Hopewell Health Solutions collects, uses, and protects information submitted through this website — and how it differs from the protected health information covered by our HIPAA Notice of Privacy Practices." canonical={canonical}>
+<Base title="Privacy Policy | Hopewell Health Solutions" description="How Hopewell Health Solutions collects, uses and protects information sent through this website, and how it differs from health information under HIPAA." canonical={canonical}>
   <Header />
 
-  <!-- HERO -->
-  <section class="bg-crema">
-    <div class="mx-auto max-w-3xl px-5 pt-8 pb-14">
-      <nav class="text-xs text-muted mb-6"><a href="/" class="hover:text-azul">Home</a> / <span class="text-ink">Privacy Policy</span></nav>
-      <p class="text-xs font-semibold uppercase tracking-[0.15em] text-azul">Your privacy</p>
-      <h1 class="mt-3 font-display text-4xl sm:text-5xl text-ink leading-[1.08]">Privacy Policy</h1>
-      <div class="mt-5 h-px w-16 bg-gold"></div>
-      <p class="mt-5 text-muted text-sm">Last updated: {updated}</p>
-    </div>
-  </section>
-
-  <!-- BODY -->
+  <main id="main" tabindex="-1" class="hw">
+  <LegalLayout title="Privacy Policy" crumb="Privacy Policy" lede="How Hopewell Health Solutions collects, uses, and protects information submitted through this website, and how it differs from the protected health information covered by our HIPAA Notice of Privacy Practices." dateLabel="Last updated" date={updated}>
   <!-- Rewritten 2026-11-22 to describe the tools actually on the site (HHS | Website Data & Tracking Record, Nov 2026;
        DMC Law guidance: tailor it, say what is really there, don't over-promise, keep it current, keep prior versions).
        Update this page whenever a tool is added or removed, and keep the previous version in git history. -->
-  <section class="bg-white">
-    <div class="mx-auto max-w-3xl px-5 py-16 space-y-10 text-ink leading-relaxed text-[17px]">
 
       <p>Hopewell Health Solutions (“we,” “us,” or “our”) operates this website, hopewellhealthsolutions.com. This Privacy Policy explains what information the website collects, which tools collect it, who receives it, and the choices you have. We have written it to describe the tools that are actually on this website today.</p>
 
@@ -136,8 +125,8 @@ const updated = "November 22, 2026";
         <p>Questions about this Privacy Policy? Contact us by phone at <a href="tel:8607351448" class="text-azul font-semibold">(860) 735-1448</a> or by mail at 1216 Farmington Ave., Suite 301, West Hartford, CT 06107.</p>
       </div>
 
-    </div>
-  </section>
+  </LegalLayout>
+  </main>
 
   <Footer />
 </Base>
