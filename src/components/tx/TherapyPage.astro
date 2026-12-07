@@ -83,7 +83,18 @@ const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 
     <section class="section is-white">
       <div class="container tx-split is-flip">
-        <PhotoSlider photos={t.fit.photos} label={`${t.crumb} at Hopewell`} />
+        {t.fit.stages ? (
+          <figure class="th-stages" aria-label={t.fit.band}>
+            <ol>
+              {t.fit.stages.map(([icon, name, note], i) => (
+                <li><span class="th-st-ico"><Icon name={icon} class="h-7 w-7" /></span><strong>{name}</strong><span>{note}</span>{i < t.fit.stages.length - 1 && <span class="th-st-arrow" aria-hidden="true"><Icon name="arrow" class="h-5 w-5" /></span>}</li>
+              ))}
+            </ol>
+            <figcaption><Icon name="shield" class="h-5 w-5" />{t.fit.band}</figcaption>
+          </figure>
+        ) : (
+          <PhotoSlider photos={t.fit.photos} label={`${t.crumb} at Hopewell`} />
+        )}
         <div class="tx-copy">
           <h2>{t.fit.h2}</h2>
           {t.fit.paras.map((p) => <p set:html={p} />)}
@@ -121,6 +132,15 @@ const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
 </Base>
 
 <style>
+  .th-stages { margin: 0; padding: 34px 28px 28px; border-radius: 26px; background: var(--hw-navy, #0b2f55); color: #fff; box-shadow: 0 26px 60px rgba(0,29,55,.16); }
+  .th-stages ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .th-stages li { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 6px; padding: 22px 10px; border-radius: 18px; background: rgba(255,255,255,.07); border: 1px solid rgba(255,255,255,.14); }
+  .th-st-ico { width: 62px; height: 62px; border-radius: 999px; display: grid; place-items: center; background: var(--hw-gold, #b6863c); color: #fff; margin-bottom: 6px; }
+  .th-stages strong { font-family: var(--hw-head); font-size: 22px; font-weight: 800; }
+  .th-stages li > span:not(.th-st-ico):not(.th-st-arrow) { font-size: 14.5px; color: rgba(255,255,255,.82); line-height: 1.35; }
+  .th-st-arrow { position: absolute; right: -16px; top: 50%; transform: translateY(-50%); z-index: 1; width: 30px; height: 30px; border-radius: 999px; display: grid; place-items: center; background: #fff; color: var(--hw-navy, #0b2f55); }
+  .th-stages figcaption { margin-top: 18px; display: flex; align-items: center; justify-content: center; gap: 10px; padding: 14px 16px; border-radius: 14px; background: var(--hw-sky, #9cc3ea); color: var(--hw-navy, #0b2f55); font-family: var(--hw-head); font-weight: 800; font-size: 16px; text-align: center; }
+  @media (max-width: 560px) { .th-stages { padding: 22px 14px 16px; } .th-stages ol { gap: 10px; } .th-stages li { padding: 14px 4px; } .th-st-ico { width: 46px; height: 46px; } .th-stages strong { font-size: 17px; } .th-stages li > span:not(.th-st-ico):not(.th-st-arrow) { font-size: 12.5px; } .th-st-arrow { width: 22px; height: 22px; right: -11px; } }
   .th-where { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.18); }
   .th-where li { border-bottom: 1px solid rgba(255,255,255,.18); }
   .th-where a, .th-where .th-tele { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; color: #fff; text-decoration: none; }
