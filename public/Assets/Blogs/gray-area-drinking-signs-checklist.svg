@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="gsctitle gscdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="gsctitle">Eight signs drinking may be moving from gray area to a problem</title>
+  <desc id="gscdesc">A checklist of eight signs based on symptoms providers use to assess alcohol use disorder: going past a set limit, failed attempts to cut back, needing more to feel the same effect, drinking to cope, drinking despite feeling worse, skipping activities to drink, drinking interfering with work or home, and withdrawal symptoms.</desc>
+  <rect width="900" height="540" fill="#ffffff"/>
+
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">Is Your Drinking Moving Toward a Problem?</text>
+  <text x="450" y="62" text-anchor="middle" font-size="14" fill="#5a6b7a">Based on the symptoms providers use to assess alcohol use disorder</text>
+
+  <!-- Row 0 -->
+  <rect x="40" y="90" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="54" y="110" font-size="12" fill="#9fb6ce" font-weight="700">01</text>
+  <circle cx="96" cy="136" r="26" fill="#b6863c"/>
+  <polyline points="84,137 92,145 109,126" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140" y="130" font-size="15" fill="#001d37">Set a limit and</text>
+  <text x="140" y="150" font-size="15" fill="#001d37">gone past it</text>
+
+  <rect x="460" y="90" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="474" y="110" font-size="12" fill="#9fb6ce" font-weight="700">05</text>
+  <circle cx="516" cy="136" r="26" fill="#b6863c"/>
+  <polyline points="504,137 512,145 529,126" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="130" font-size="15" fill="#001d37">Kept drinking despite</text>
+  <text x="560" y="150" font-size="15" fill="#001d37">feeling worse after</text>
+
+  <!-- Row 1 -->
+  <rect x="40" y="200" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="54" y="220" font-size="12" fill="#9fb6ce" font-weight="700">02</text>
+  <circle cx="96" cy="246" r="26" fill="#b6863c"/>
+  <polyline points="84,247 92,255 109,236" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140" y="240" font-size="15" fill="#001d37">Tried to cut back</text>
+  <text x="140" y="260" font-size="15" fill="#001d37">more than once</text>
+
+  <rect x="460" y="200" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="474" y="220" font-size="12" fill="#9fb6ce" font-weight="700">06</text>
+  <circle cx="516" cy="246" r="26" fill="#b6863c"/>
+  <polyline points="504,247 512,255 529,236" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="240" font-size="15" fill="#001d37">Skipped hobbies or</text>
+  <text x="560" y="260" font-size="15" fill="#001d37">people to drink</text>
+
+  <!-- Row 2 -->
+  <rect x="40" y="310" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="54" y="330" font-size="12" fill="#9fb6ce" font-weight="700">03</text>
+  <circle cx="96" cy="356" r="26" fill="#b6863c"/>
+  <polyline points="84,357 92,365 109,346" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140" y="350" font-size="15" fill="#001d37">Needed more drinks</text>
+  <text x="140" y="370" font-size="15" fill="#001d37">for the same effect</text>
+
+  <rect x="460" y="310" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="474" y="330" font-size="12" fill="#9fb6ce" font-weight="700">07</text>
+  <circle cx="516" cy="356" r="26" fill="#b6863c"/>
+  <polyline points="504,357 512,365 529,346" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="350" font-size="15" fill="#001d37">Drinking gets in the</text>
+  <text x="560" y="370" font-size="15" fill="#001d37">way of work or home</text>
+
+  <!-- Row 3 -->
+  <rect x="40" y="420" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="54" y="440" font-size="12" fill="#9fb6ce" font-weight="700">04</text>
+  <circle cx="96" cy="466" r="26" fill="#b6863c"/>
+  <polyline points="84,467 92,475 109,456" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140" y="460" font-size="15" fill="#001d37">Drink to ease</text>
+  <text x="140" y="480" font-size="15" fill="#001d37">stress or worry</text>
+
+  <rect x="460" y="420" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="474" y="440" font-size="12" fill="#9fb6ce" font-weight="700">08</text>
+  <circle cx="516" cy="466" r="26" fill="#b6863c"/>
+  <polyline points="504,467 512,475 529,456" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="460" font-size="15" fill="#001d37">Felt shaky or restless</text>
+  <text x="560" y="480" font-size="15" fill="#001d37">as alcohol wears off</text>
+</svg>

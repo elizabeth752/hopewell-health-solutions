@@ -18,6 +18,13 @@
 // pyramid. Rasterized each to PNG and visually checked before shipping (docs/blog-post-
 // standard.md §2 / feedback_rasterize_svg_before_shipping).
 //
+// UPDATED 2026-12-07 — added one reciprocal cross-link to the new companion post
+// gray-area-drinking-how-much-is-too-much (HHS Art. 22, ClickUp 1dfm34y6zhn), at the end of
+// the "How Much Drinking Is Too Much?" section. Cannibalization check for that post's build
+// found real topical overlap with this one but judged it a genuine angle-split (gray-area
+// framing vs. functioning-alcoholic framing), not a merge case — see that post's own build
+// comment for the full reasoning. No other content on this page changed.
+//
 // Internal links (first occurrence only, every target verified to exist under src/pages/):
 //   /programs/substance-use-iop/ · /location/glastonbury-ct-2/ · /location/westbrook-ct/ ·
 //   /what-we-treat/alcohol/ · /what-we-treat/co-occurring/ · /treatment-methods/dbt/ ·
@@ -38,7 +45,7 @@ export default {
   authorSlug: "kristine-a-schlichting-ph-d",
   reviewerSlug: "teesha-huertas-lcsw",
   datePublished: "2025-07-28",
-  dateModified: "2026-11-30",
+  dateModified: "2026-12-07",
   readingMinutes: 8,
   intro:
     "A high functioning alcoholic is someone who drinks in a way that harms their health or that they cannot control, while still going to work, paying bills, and meeting daily demands. Holding a job does not rule out a problem. Health care providers diagnose alcohol use disorder (AUD) by symptoms such as cravings, failed attempts to cut back, and withdrawal, not by job status. In a national study, 9.3% of adults with full-time jobs met the criteria for AUD in the past year. This article explains the signs of a high functioning alcoholic, how much drinking is too much, why quitting suddenly can be dangerous, and how evening intensive outpatient treatment fits around a workday.",
@@ -121,6 +128,9 @@ export default {
         { h3: "Why Is Being Able to “Hold Your Liquor” a Warning Sign?" },
         {
           p: "Some people need several drinks before they feel any effect, and they may not look drunk. NIAAA notes that this lower response is a reason for caution, not protection. People who can drink a lot without seeming affected tend to drink more, build tolerance, and face a higher risk of AUD. Judgment and driving skills also decline well before a person looks intoxicated.",
+        },
+        {
+          p: "Not sure where your own drinking falls, even without a full-time job keeping you from noticing? Read our guide to <a href=\"/post/gray-area-drinking-how-much-is-too-much/\">gray area drinking and how much is too much</a>.",
         },
       ],
     },

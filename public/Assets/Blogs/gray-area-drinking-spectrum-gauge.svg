@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 560" role="img" aria-labelledby="gagtitle gagdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="gagtitle">Where drinking patterns sit on the spectrum</title>
+  <desc id="gagdesc">A gauge from light or occasional drinking, through gray area drinking, to binge or heavy drinking, to alcohol use disorder. A needle marks gray area drinking as the range where many adults fall.</desc>
+  <rect width="900" height="560" fill="#ffffff"/>
+
+  <text x="450" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">Where Does Drinking Become a Problem?</text>
+  <text x="450" y="66" text-anchor="middle" font-size="14" fill="#5a6b7a">Two things matter: how much you drink, and whether you can control it</text>
+
+  <!-- Gauge wedges: outer r=280, inner r=210, center (450,420) -->
+  <!-- Wedge A 135-180deg: Light or occasional -->
+  <path d="M252,222 A280,280 0 0,1 170,420 L240,420 A210,210 0 0,0 301.5,271.5 Z" fill="#cfe0c8"/>
+  <!-- Wedge B 90-135deg: Gray area drinking -->
+  <path d="M450,140 A280,280 0 0,1 252,222 L301.5,271.5 A210,210 0 0,0 450,210 Z" fill="#c9c9c9"/>
+  <!-- Wedge C 45-90deg: Binge or heavy drinking -->
+  <path d="M648,222 A280,280 0 0,1 450,140 L450,210 A210,210 0 0,0 598.5,271.5 Z" fill="#b6863c"/>
+  <!-- Wedge D 0-45deg: Alcohol use disorder -->
+  <path d="M730,420 A280,280 0 0,1 648,222 L598.5,271.5 A210,210 0 0,0 660,420 Z" fill="#1b3e63"/>
+
+  <!-- Baseline under gauge -->
+  <line x1="170" y1="420" x2="730" y2="420" stroke="#001d37" stroke-width="2"/>
+
+  <!-- Needle pointing into the Gray area drinking wedge (angle 112.5deg) -->
+  <circle cx="450" cy="420" r="15" fill="#001d37"/>
+  <line x1="450" y1="420" x2="350" y2="180" stroke="#001d37" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="450" cy="420" r="6" fill="#ffffff"/>
+
+  <!-- Segment labels (two lines each) -->
+  <text x="154" y="298" text-anchor="middle" font-size="14" font-weight="700" fill="#265489">Light or</text>
+  <text x="154" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="#265489">occasional</text>
+
+  <text x="300" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#4a4a4a">Gray area</text>
+  <text x="300" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#4a4a4a">drinking</text>
+
+  <text x="600" y="112" text-anchor="middle" font-size="14" font-weight="700" fill="#7a5a28">Binge or</text>
+  <text x="600" y="130" text-anchor="middle" font-size="14" font-weight="700" fill="#7a5a28">heavy drinking</text>
+
+  <text x="746" y="298" text-anchor="middle" font-size="14" font-weight="700" fill="#1b3e63">Alcohol use</text>
+  <text x="746" y="316" text-anchor="middle" font-size="14" font-weight="700" fill="#1b3e63">disorder</text>
+
+  <!-- Needle example callout -->
+  <text x="130" y="170" font-size="13" font-weight="700" fill="#001d37">Many adults</text>
+  <text x="130" y="188" font-size="13" fill="#5a6b7a">fall in this range</text>
+
+  <text x="450" y="470" text-anchor="middle" font-size="13" fill="#5a6b7a">Amount is only part of the picture &#8212; control matters too.</text>
+  <text x="450" y="492" text-anchor="middle" font-size="13" fill="#5a6b7a">This gauge is a simple guide, not a diagnosis.</text>
+</svg>

@@ -1,0 +1,75 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 628" width="1200" height="628" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>.serif { font-family: Georgia, 'Times New Roman', serif; }</style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="628" fill="#f5f2eb"/>
+
+  <!-- ============ LEFT PANEL ============ -->
+  <rect x="0" y="0" width="460" height="628" fill="#1b3e63"/>
+  <text x="230" y="54" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.8" fill="#f3e8d2">HOPEWELL HEALTH SOLUTIONS</text>
+
+  <text x="230" y="150" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#ffffff">Gray Area Drinking</text>
+  <text x="230" y="186" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#ffffff">How Much Is Too Much?</text>
+
+  <line x1="190" y1="226" x2="270" y2="226" stroke="#b6863c" stroke-width="2"/>
+  <text x="230" y="252" text-anchor="middle" font-size="13" letter-spacing="0.5" fill="#e7eef5">Addiction &amp; Recovery</text>
+
+  <text x="230" y="562" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">(860) 735-1448</text>
+  <text x="230" y="594" text-anchor="middle" font-size="13" fill="#9fb6ce">hopewellhealthsolutions.com</text>
+
+  <!-- ============ RIGHT: HERO STAT ============ -->
+  <text x="500" y="76" font-size="13" font-weight="700" letter-spacing="1.8" fill="#b6863c">BY THE NUMBERS</text>
+
+  <text x="830" y="220" text-anchor="middle" font-size="110" font-weight="700" fill="#b6863c">57M</text>
+  <text x="830" y="260" text-anchor="middle" font-size="18" fill="#001d37">U.S. adults reported binge</text>
+  <text x="830" y="284" text-anchor="middle" font-size="18" fill="#001d37">drinking in the past month</text>
+  <text x="830" y="310" text-anchor="middle" font-size="12" font-style="italic" fill="#5a6b7a">Source: NIAAA, 2024 NSDUH data</text>
+
+  <!-- ============ RIGHT: CUTTING-BACK STRIP ============ -->
+  <line x1="500" y1="344" x2="1160" y2="344" stroke="#e4ddd0" stroke-width="1.5"/>
+  <text x="500" y="370" font-size="12" font-weight="700" letter-spacing="1.2" fill="#b6863c">WAYS TO TRY CUTTING BACK</text>
+
+  <!-- 1: Track it -->
+  <circle cx="610" cy="434" r="32" fill="#ffffff" stroke="#265489" stroke-width="2"/>
+  <g transform="translate(610,434)">
+    <rect x="-12" y="-15" width="24" height="30" rx="2" fill="none" stroke="#265489" stroke-width="2"/>
+    <line x1="-6" y1="-19" x2="6" y2="-19" stroke="#265489" stroke-width="2.2" stroke-linecap="round"/>
+    <line x1="-7" y1="-5" x2="7" y2="-5" stroke="#265489" stroke-width="2"/>
+    <line x1="-7" y1="2" x2="7" y2="2" stroke="#265489" stroke-width="2"/>
+    <line x1="-7" y1="9" x2="3" y2="9" stroke="#265489" stroke-width="2"/>
+  </g>
+  <text x="610" y="482" text-anchor="middle" font-size="12" font-weight="700" fill="#001d37">Track it</text>
+
+  <!-- 2: Measure it -->
+  <circle cx="720" cy="434" r="32" fill="#ffffff" stroke="#5c7c6b" stroke-width="2"/>
+  <g transform="translate(720,434)">
+    <path d="M -11,-14 L -8,12 Q -8,16 -4,16 L 4,16 Q 8,16 8,12 L 11,-14" fill="none" stroke="#5c7c6b" stroke-width="2" stroke-linejoin="round"/>
+    <line x1="-9.5" y1="0" x2="9.5" y2="0" stroke="#5c7c6b" stroke-width="2"/>
+  </g>
+  <text x="720" y="482" text-anchor="middle" font-size="12" font-weight="700" fill="#001d37">Measure it</text>
+
+  <!-- 3: Plan days off -->
+  <circle cx="830" cy="434" r="32" fill="#ffffff" stroke="#9c7132" stroke-width="2"/>
+  <g transform="translate(830,434)">
+    <rect x="-14" y="-12" width="28" height="24" rx="2" fill="none" stroke="#9c7132" stroke-width="2"/>
+    <line x1="-14" y1="-4" x2="14" y2="-4" stroke="#9c7132" stroke-width="2"/>
+    <line x1="-7" y1="-16" x2="-7" y2="-10" stroke="#9c7132" stroke-width="2" stroke-linecap="round"/>
+    <line x1="7" y1="-16" x2="7" y2="-10" stroke="#9c7132" stroke-width="2" stroke-linecap="round"/>
+    <circle cx="-5" cy="6" r="2" fill="#9c7132"/>
+  </g>
+  <text x="830" y="482" text-anchor="middle" font-size="12" font-weight="700" fill="#001d37">Plan days off</text>
+
+  <!-- 4: Avoid triggers -->
+  <circle cx="940" cy="434" r="32" fill="#ffffff" stroke="#001d37" stroke-width="2"/>
+  <g transform="translate(940,434)">
+    <circle cx="0" cy="0" r="15" fill="none" stroke="#1b3e63" stroke-width="2.2"/>
+    <line x1="-10.6" y1="-10.6" x2="10.6" y2="10.6" stroke="#1b3e63" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text x="940" y="482" text-anchor="middle" font-size="11.5" font-weight="700" fill="#001d37">Avoid triggers</text>
+
+  <text x="830" y="538" text-anchor="middle" font-size="13" fill="#5a6b7a">NIAAA suggests trying two or three strategies at a time.</text>
+
+  <rect x="500" y="570" width="660" height="1" fill="#e4ddd0"/>
+  <text x="500" y="602" font-size="11" fill="#5a6b7a">Evening IOP &#183; Medication management &#183; Westbrook &amp; Downtown Glastonbury</text>
+</svg>
