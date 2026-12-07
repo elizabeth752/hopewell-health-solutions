@@ -34,9 +34,9 @@ const talk = [
 const mods = [
   ["Outdoor Nature-Assisted Therapy", "An intervention to treat, hasten recovery, and rehabilitate, with the core principle that therapy involves plants, natural materials, and/or the outdoor environment."],
   ["Play Therapy", "Primarily used to help young children explore their lives and express repressed thoughts and emotions through play, in a safe playroom, learning healthier self-expression, empathy, and positive problem-solving."],
-  ["Yoga Therapy", "The specific application of yogic tools (postures, breath work, and meditation techniques) to address physical, mental, and emotional needs."],
+  ["Art Therapy", "Weekly in our IOP, PHP, Women's Wellness, Teen and Tween programs, led by credentialed art therapists: a way to express and work through feelings that are hard to put into words."],
   ["Exposure Therapy", "A behavior-therapy technique for <a class='inl' href='/what-we-treat/anxiety/'>anxiety disorders</a>: gradually exposing you to the anxiety source (without danger) to help you overcome distress."],
-  ["Biofeedback", "Gaining greater awareness of your body’s physiological functions using instruments, with the goal of learning to regulate them at will."],
+  ["Somatic Therapy", "Body-based grounding, such as breathing, meditation and calming scents, to help the nervous system settle after stress and trauma, in groups and one-on-one."],
   ["Systematic Desensitization", "A behavioral therapy based on classical conditioning that replaces a <a class='inl' href='/post/fear-of-flying-or-fear-of-leaving-home/'>phobia’s fear response</a> with a relaxation response, gradually, through counter-conditioning."],
 ];
 // Approaches at a glance (brief's "likely contents" table). Blue Green therapy left out until the client describes it.
@@ -50,7 +50,7 @@ const glance = [
 // FAQ from the brief. "[Confirmed list]" placeholders filled only with approaches already described on this page;
 // the brief's unconfirmed "yes" on family therapy left out (families in Teen/Tween IOP and couples & family counseling are live copy).
 const faq = [
-  ["What therapy approaches do your clinicians use?", "Approaches described on this page include DBT, CBT, solutions-focused therapy, Accelerated Resolution Therapy (ART), trauma-informed individual and group therapy, pet-assisted, walk-talk and nature-assisted therapy, play therapy, mindfulness, meditation, yoga therapy, exposure therapy, biofeedback and the Gottman Method. Your clinician chooses and combines approaches to fit your needs."],
+  ["What therapy approaches do your clinicians use?", "Approaches described on this page include DBT, CBT, solutions-focused therapy, trauma-focused CBT (TF-CBT), trauma-informed individual and group therapy, walk-talk and nature-assisted therapy, play therapy, art therapy, somatic therapy, mindfulness, meditation, yoga therapy, exposure therapy and couples therapy. Your clinician chooses and combines approaches to fit your needs."],
   ["What is CBT?", "Cognitive behavioral therapy helps you notice and change thought patterns and behaviors that keep you stuck."],
   ["What is play therapy?", "A way for young children to express feelings and work through problems through play, guided by a trained therapist."],
   ["Do you offer family therapy?", "Families are part of our <a class='inl' href='/programs/teen-iop/'>Teen IOP</a> and <a class='inl' href='/programs/tween-iop/'>Tween IOP</a>, and our <a class='inl' href='/programs/counseling/'>counseling</a> includes couples and family work."],
@@ -65,7 +65,7 @@ const schema = {
   name: "HHS Therapeutic Treatments",
   url: canonical,
   reviewedBy: { "@type": "Person", name: "Kristine Schlichting, PhD", url: "https://www.hopewellhealthsolutions.com/provider/kristine-a-schlichting-ph-d/" },
-  about: ["Dialectical Behavior Therapy", "Cognitive Behavioral Therapy", "Solutions-Focused Therapy", "Video Self-Modeling", "Pet-Assisted Therapy", "Accelerated Resolution Therapy", "Walk-Talk Therapy", "Outdoor Nature-Assisted Therapy", "Play Therapy", "Telehealth", "Meditation", "Mindfulness", "Yoga Therapy", "Exposure Therapy", "Biofeedback", "Systematic Desensitization", "Gottman Method", "Trauma-Informed Individual Therapy", "Trauma Focus Group Therapy"].map((name) => ({ "@type": "MedicalTherapy", name })),
+  about: ["Dialectical Behavior Therapy", "Cognitive Behavioral Therapy", "Solutions-Focused Therapy", "Video Self-Modeling", "Trauma-Focused CBT", "Art Therapy", "Somatic Therapy", "Walk-Talk Therapy", "Outdoor Nature-Assisted Therapy", "Play Therapy", "Telehealth", "Meditation", "Mindfulness", "Yoga Therapy", "Exposure Therapy", "Systematic Desensitization", "Couples Therapy", "Trauma-Informed Individual Therapy", "Trauma Focus Group Therapy"].map((name) => ({ "@type": "MedicalTherapy", name })),
   publisher: { "@type": "MedicalOrganization", name: "Hopewell Health Solutions" },
 };
 import { STORIES } from "../../data/videos.js";
@@ -136,9 +136,9 @@ const clientStories = ["x6R6XOZmxUQ", "awy7nfDgC0k", "uIlSCS7clwE"].map((id) => 
         <div class="tx-cards">
           <div class="tx-card is-navy" style="--bar:#b6863c;background-color:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)">
             <img src="/Assets/Blogs/recovering-from-narcissistic-abuse-when-therapy-alone-isnt-enough-hero.webp" alt="A therapist guiding a client through a trauma-focused session" loading="lazy" style="width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:14px" />
-            <h3>Accelerated Resolution Therapy (ART)</h3>
-            <p style="font-family:var(--hw-head);font-weight:700;font-size:13.5px;color:var(--hw-sky)">A briefer version of <a class="inl" href="/treatment-methods/emdr/">EMDR</a></p>
-            <p>ART was created to help people who have <a class="inl" href="/what-we-treat/trauma-ptsd/">experienced trauma</a>. The protocol brings up original traumatic experiences and actually changes the way that information is ultimately stored.</p>
+            <h3>Trauma-Focused CBT (TF-CBT)</h3>
+            <p style="font-family:var(--hw-head);font-weight:700;font-size:13.5px;color:var(--hw-sky)">Structured, skills-based trauma therapy</p>
+            <p>TF-CBT helps people who have <a class="inl" href="/what-we-treat/trauma-ptsd/">experienced trauma</a> understand their trauma reactions, build coping skills and work through what happened at a safe pace. Several of our clinicians are trained in it.</p>
             <p><a class="inl" href="/media/">Watch helpful videos</a></p>
           </div>
           <div class="tx-card is-navy" style="--bar:#2f76c4;background-color:rgba(255,255,255,.06);border-color:rgba(255,255,255,.14)">
@@ -157,17 +157,17 @@ const clientStories = ["x6R6XOZmxUQ", "awy7nfDgC0k", "uIlSCS7clwE"].map((id) => 
       </div>
     </section>
 
-    <!-- Pet-assisted + walk-talk -->
+    <!-- Yoga + walk-talk (pet-assisted therapy removed: not offered, TJ questionnaire 2026-11-17) -->
     <section class="section is-stone">
       <div class="container">
-        <div class="sec-head"><h2>Therapy beyond the office chair</h2><p class="lede">Pairing mental and physical health, and the calm that animals and the outdoors bring.</p></div>
+        <div class="sec-head"><h2>Therapy beyond the office chair</h2><p class="lede">Pairing mental and physical health, and the calm that movement and the outdoors bring.</p></div>
         <div class="tx-pair">
         <div class="tx-feature is-top">
-          <img src={T + "dog.webp"} alt="Pet-Assisted Therapy at Hopewell Health Solutions" loading="lazy" />
+          <img src={P + "westbrook-beach-pier.webp"} alt="People walking out along a stone pier into Long Island Sound near Westbrook" width="736" height="983" loading="lazy" style="object-position:center 45%" />
           <div>
-            <h3 style="font-size:26px">Pet-Assisted Therapy</h3>
-            <p>Animal-assisted therapy works alongside the traditional work of a licensed clinician. Dogs are the primary animals used, though programs offer different animals for different needs. Animals provide calm, comfort, and safety, diverting attention from stress toward pleasure.</p>
-            <p>Building a bond with an animal can help people develop self-worth and trust, stabilize emotions, and improve communication, self-regulation, and socialization.</p>
+            <h3 style="font-size:26px">Yoga Therapy</h3>
+            <p>The specific application of yogic tools (postures, breath work, and meditation techniques) to address physical, mental, and emotional needs.</p>
+            <p>Our yoga is trauma-informed and chair-friendly, taught by a certified instructor as part of the program schedule, with one-on-one sessions available in person or by telehealth.</p>
           </div>
         </div>
         <div class="tx-feature is-top">
@@ -185,7 +185,7 @@ const clientStories = ["x6R6XOZmxUQ", "awy7nfDgC0k", "uIlSCS7clwE"].map((id) => 
     <!-- Mind-body & behavioral tiles -->
     <section class="section is-white" id="mind-body">
       <div class="container">
-        <div class="sec-head"><h2>Experiential, mind-body &amp; behavioral therapies</h2><p class="lede">From play therapy for young children to biofeedback and exposure work for anxiety, matched to what each person needs.</p></div>
+        <div class="sec-head"><h2>Experiential, mind-body &amp; behavioral therapies</h2><p class="lede">From play therapy for young children to somatic and exposure work for anxiety, matched to what each person needs.</p></div>
         {/* Mind-body tiles (user 2026-11-18: "really bad" on phones): white cards with a coloured icon, 3 → 2 → 1 columns. */}
         <ul class="mb-grid">
           {mods.map(([t, d], i) => (
@@ -229,13 +229,13 @@ const clientStories = ["x6R6XOZmxUQ", "awy7nfDgC0k", "uIlSCS7clwE"].map((id) => 
     </section>
 
     <!-- Couples -->
-    <section class="section is-white" id="gottman-method">
+    <section class="section is-white" id="couples-therapy">
       <div class="container tx-split is-flip">
-        <figure class="tx-photo"><img src={T + "couples%20gott.webp"} alt="Couples therapy using the Gottman Method at Hopewell Health Solutions" width="1200" height="900" loading="lazy" /></figure>
+        <figure class="tx-photo"><img src={T + "couples%20gott.webp"} alt="Couples therapy at Hopewell Health Solutions" width="1200" height="900" loading="lazy" /></figure>
         <div class="tx-copy">
           <p style="font-family:var(--hw-head);font-weight:700;font-size:14px;color:var(--hw-gold)">Couples therapy</p>
-          <h2 style="margin-top:6px">The Gottman Method</h2>
-          <p class="lede" style="margin-top:14px">An approach to couples therapy that includes a thorough assessment of the relationship and integrates research-based interventions grounded in the Sound Relationship House Theory. See <a class="inl" href="/programs/counseling/">couples &amp; family counseling</a>.</p>
+          <h2 style="margin-top:6px">Couples therapy</h2>
+          <p class="lede" style="margin-top:14px">Couples therapy helps partners improve communication, work through conflict and rebuild connection, with licensed marriage and family therapists and other clinicians who see couples, at all six offices. It can be covered by insurance or paid privately. See <a class="inl" href="/programs/counseling/">couples &amp; family counseling</a>.</p>
         </div>
       </div>
     </section>
