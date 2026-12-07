@@ -1,0 +1,10 @@
+---
+// BreadcrumbList JSON-LD for pages whose hero doesn't emit one (ServiceHero does its own).
+// items: [name, path] pairs after Home, e.g. [["About", "/about-us/"]]. Paths end in a slash.
+interface Props { items: [string, string][] }
+const SITE = "https://www.hopewellhealthsolutions.com";
+const { items } = Astro.props;
+const list = [["Home", "/"], ...items].map(([name, path], i) => ({ "@type": "ListItem", position: i + 1, name, item: SITE + path }));
+const schema = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemListElement: list };
+---
+<script type="application/ld+json" set:html={JSON.stringify(schema)} />

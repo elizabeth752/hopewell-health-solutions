@@ -102,7 +102,7 @@ const whoBlocks = [
     aside: { type: "img", src: P + "sg-therapy-office.webp", alt: "A private office for psychiatric medication management at the South Glastonbury office", cap: "South Glastonbury · 1420 Main St" } },
 ];
 const stories = ["uIlSCS7clwE", "awy7nfDgC0k", "x6R6XOZmxUQ"].map((id) => VIDEOS.find((v) => v.yt === id)).filter(Boolean);
-const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", name: "Psychiatry & Medication Management", url: SITE + "/programs/medication-management/", description: "Psychiatric evaluations and medication management for children, teens and adults at six Connecticut offices and by telehealth.", provider: { "@id": SITE + "/#organization" } };
+const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id": "https://www.hopewellhealthsolutions.com/programs/medication-management/#therapy", name: "Psychiatry & Medication Management", url: SITE + "/programs/medication-management/", description: "Psychiatric evaluations and medication management for children, teens and adults at six Connecticut offices and by telehealth.", provider: { "@id": SITE + "/#organization" } };
 ---
 
 <Base title="Psychiatric Medication Management in CT | Hopewell" description="Psychiatric evaluations and medication management for children, teens and adults in Glastonbury, Westbrook and nearby CT towns, in person or telehealth." image="/Assets/hhs-2026/westbrook-therapy-office.webp">

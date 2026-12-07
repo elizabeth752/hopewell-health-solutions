@@ -125,7 +125,7 @@ const faqs: [string, string][] = [
   ["Does insurance cover a tween IOP?", "We accept all major insurance providers, and we <a class='inl' href='/rates-and-insurance-coverage/'>check your benefits for free</a> before you start. We don’t accept Medicare or Medicaid (HUSKY)."],
   ["What if my child is in crisis?", "Call or text <a class='inl' href='tel:988'>988</a>, call 911, or go to the nearest emergency room. IOP is not an emergency service."],
 ];
-const serviceLd = { "@context": "https://schema.org", "@type": "MedicalTherapy", name: "Tween IOP (ages 8–12)", url: SITE + "/programs/tween-iop/",
+const serviceLd = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id": "https://www.hopewellhealthsolutions.com/programs/tween-iop/#therapy", name: "Tween IOP (ages 8–12)", url: SITE + "/programs/tween-iop/",
   description: "In-person intensive outpatient program for children 8–12 in Glastonbury, CT, with parent sessions and after-school hours.",
   audience: { "@type": "PeopleAudience", suggestedMinAge: 8, suggestedMaxAge: 12 }, provider: { "@id": SITE + "/#organization" },
   availableAtOrFrom: { "@id": SITE + "/location/glastonbury-ct-3/#clinic" } };

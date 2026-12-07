@@ -122,7 +122,7 @@ const faqs: [string, string][] = [
   ["Does insurance cover teen IOP?", "We accept all major insurance providers, and we <a class='inl' href='/rates-and-insurance-coverage/'>check your benefits for free</a> before you start. We don’t accept Medicare or Medicaid (HUSKY). Many families also qualify for <a class='inl' href='/post/what-programs-at-hopewell-are-eligible-for-ct-paid-leave-or-fmla/'>Connecticut Paid Leave or FMLA</a>."],
   ["Is it in person or online?", "In person, which helps teens connect with peers and clinicians. Telehealth is available for some services. Read <a class='inl' href='/post/virtual-iop-vs-in-person-what-the-research-says-and-why-it-matters-for-teens/'>virtual vs in-person IOP for teens</a>."],
 ];
-const serviceLd = { "@context": "https://schema.org", "@type": "MedicalTherapy", name: "Teen IOP (ages 13–17)", url: SITE + "/programs/teen-iop/",
+const serviceLd = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id": "https://www.hopewellhealthsolutions.com/programs/teen-iop/#therapy", name: "Teen IOP (ages 13–17)", url: SITE + "/programs/teen-iop/",
   description: "In-person intensive outpatient program for teens 13–17 in Glastonbury, CT, with DBT skills, family sessions and after-school hours.",
   audience: { "@type": "PeopleAudience", suggestedMinAge: 13, suggestedMaxAge: 17 }, provider: { "@id": SITE + "/#organization" },
   availableAtOrFrom: { "@id": SITE + "/location/glastonbury-ct-3/#clinic" } };

@@ -132,7 +132,7 @@ const faqs: [string, string][] = [
   ["Can I see a psychiatric provider too?", "Yes. <a class='inl' href='/programs/medication-management/'>Medication management</a> with one of our psychiatric nurse practitioners or physician assistants is available at Westbrook and at all of our offices."],
 ];
 const stories = ["eX6WO-MRdPs", "x6R6XOZmxUQ", "S_CyYMDqEio"].map((id) => VIDEOS.find((v) => v.yt === id)).filter(Boolean);
-const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", name: "Women’s Wellness Intensive Outpatient Program (IOP)", url: SITE + "/programs/womens-wellness-iop/",
+const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id": "https://www.hopewellhealthsolutions.com/programs/womens-wellness-iop/#therapy", name: "Women’s Wellness Intensive Outpatient Program (IOP)", url: SITE + "/programs/womens-wellness-iop/",
   description: "A women-only intensive outpatient program in Westbrook and Glastonbury, CT for anxiety, depression, burnout, postpartum mood changes and life transitions.",
   provider: { "@id": SITE + "/#organization" }, availableAtOrFrom: [{ "@id": SITE + "/location/westbrook-ct/#clinic" }, { "@id": SITE + "/location/glastonbury-ct-2/#clinic" }] };
 ---

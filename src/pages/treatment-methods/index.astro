@@ -4,6 +4,7 @@ import HeroCreds from "../../components/hw/HeroCreds.astro";
 // Live copy kept; all nine treatment pages now listed (DBT, Group Therapy, GeneSight and
 // MAT were missing from the old hub), grouped as treatments and testing.
 import Base from "../../layouts/Base.astro";
+import CrumbSchema from "../../components/CrumbSchema.astro";
 import PageSchema from "../../components/PageSchema.astro";
 import Header from "../../components/Header.astro";
 import Footer from "../../components/Footer.astro";
@@ -118,6 +119,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", name: "Tre
 
 <Base title="Types of Therapy & Treatment in CT: TMS, EMDR, DBT" description="TMS, EMDR, DBT, group therapy, medication-assisted treatment and ADHD, neuropsychological and GeneSight® testing at Hopewell’s Connecticut offices." canonical={canonical} image="/Assets/Blogs/mood-swings-vs-a-mood-disorder-and-what-iop-does-about-it.webp">
   <Header />
+  <CrumbSchema items={[["Treatments", "/treatment-methods/"]]} />
   <PageSchema kind="method" title="Types of Therapy, Treatment & Testing in Connecticut" items={[...advanced.map((i) => ({ name: i.t, href: i.href })), ...testing.map((i) => ({ name: i.t, href: i.href, type: "MedicalTest" }))]} />
   <script type="application/ld+json" set:html={JSON.stringify(list)} />
   <main id="main" tabindex="-1" class="hw">
