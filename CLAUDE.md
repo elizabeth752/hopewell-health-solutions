@@ -1,6 +1,6 @@
-# Hopewell Health Solutions site (redesign branch)
+# Hopewell Health Solutions site
 
-Astro site for hopewellhealthsolutions.com (Connecticut). The `redesign` branch is not live; never merge it to `main` without the go-ahead. Office data lives in `src/data/locations.js`, prescriber credentials in `src/data/providers.js`, the client wiki summary in `src/pages/review/wiki.astro`.
+Astro site for hopewellhealthsolutions.com (Connecticut). The full redesign went live on 2026-12-07 (PR #119); `main` is the redesign and the `redesign` branch is retired. Office data lives in `src/data/locations.js`, prescriber credentials in `src/data/providers.js`, the client wiki summary in `src/pages/review/wiki.astro`.
 
 ## Settled facts (2026-11-18)
 
@@ -22,3 +22,11 @@ Resolved from the client's own sources without asking the client. Order of autho
 - The minimum age for counseling and medication management: the live site says 4+, and staff on calls say about 6+. The site keeps 4+ for now.
 - Westbrook evening Women's Wellness group, Westbrook daytime adult/addiction group, and Westbrook teen/tween groups (~Jan 2027): the site says "ask when you call" until the client confirms.
 - First Responder IOP: still listed, but current enrollment is unconfirmed.
+
+## Therapies (TJ's "Programs by Location" questionnaire, 2026-11-17)
+
+Google Sheet 1Mc6MNvBgB3ORIMk3-IMlE3YOYoocuZNto1vgBx_RCiA (Heather → TJ). It is the newest client-authored source and supersedes the facts above where they differ.
+- **Offered:** art therapy (credentialed art therapists, weekly in IOP/PHP/Women's Wellness/Teen/Tween; 1420 Main, 300 Hebron, Pratt St), expressive arts (+ Westbrook), music therapy every other week in Teen IOP; yoga (certified instructor, trauma-informed, chair-friendly, a set day per group + 1:1, in person or telehealth; 300 Hebron, 1420 Main, Westbrook); mindfulness and meditation (in DBT/groups and on its own, journaling, take-homes; 1420 Main, 300 Hebron, Westbrook); CBT (all offices, most 1:1s; CBT for OCD; IOPs are DBT-focused); TF-CBT (trained clinicians, no specialist); exposure therapy/ERP (all offices); play therapy (**from age 5**, at 1420 Main, Pratt St and West Hartford, Registered Play Therapist on staff; this replaces settled fact 7); family therapy (all offices, on its own or on non-IOP days); couples therapy (all offices, insurance or private pay); somatic (diffusers + meditation in group, 1:1 too; 1420 Main, 300 Hebron, Westbrook); relapse prevention + motivational interviewing (all offices).
+- **Not offered, removed sitewide (2026-12-07):** Accelerated Resolution Therapy (ART), pet-/animal-assisted therapy, biofeedback, Reiki, hiking, weight training, needlework. Nobody is Gottman-trained: no practice-level "Gottman Method" claims (provider bios that mention their own Gottman training stay).
+- **Unclear:** walk-talk/nature therapy is ticked "not offered", but TJ also wrote walks happen in IOP 2–3 times a week. Left as is until confirmed.
+- Therapy pages (`src/components/tx/therapies.js` → `TherapyPage.astro`) need Teesha Huertas, LCSW's sign-off before going live. No outcome claims; therapies are covered as part of IOP/PHP; ages: therapy 4+, IOP from 8.
