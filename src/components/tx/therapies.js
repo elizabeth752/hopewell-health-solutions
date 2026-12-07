@@ -206,7 +206,7 @@ export const THERAPIES = [
     topic: "Mindfulness and Meditation",
     card: "Meditation, journaling and take-home practices, in groups and one-on-one.",
     bar: "#2f76c4",
-    metaTitle: "Mindfulness & Meditation Therapy in CT | Hopewell",
+    metaTitle: "Mindfulness Therapy & Meditation in CT | Hopewell",
     metaDesc: "Mindfulness and meditation taught in our DBT groups, IOP and PHP in Glastonbury and Westbrook, CT, with guided practice, journaling and take-home exercises.",
     hero: {
       title: "Mindfulness Therapy &amp; Meditation in Connecticut",
@@ -487,10 +487,10 @@ export const THERAPIES = [
     topic: "Family Therapy",
     card: "Working through problems together, on its own or alongside a program.",
     bar: "#2f76c4",
-    metaTitle: "Family Therapy in Glastonbury & Westbrook, CT | Hopewell",
+    metaTitle: "Family Therapy & Counseling in Glastonbury & Westbrook, CT",
     metaDesc: "Family therapy at all six Hopewell offices in Connecticut, on its own or alongside IOP, with sessions on days your program doesn't meet. Check your coverage.",
     hero: {
-      title: "Family Therapy in Connecticut",
+      title: "Family Therapy &amp; Counseling in Connecticut",
       lede: "When one person is struggling, the whole family feels it. Family therapy helps everyone understand what's happening and work through it together, at all six Hopewell offices.",
       bullets: ["Offered at all six offices", "On its own or alongside IOP", "Covered by insurance"],
       facts: [{ icon: "pin", text: "Glastonbury, Westbrook, West Hartford & East Hampton, CT" }, { icon: "users", text: "Families with children, teens or adults" }],
