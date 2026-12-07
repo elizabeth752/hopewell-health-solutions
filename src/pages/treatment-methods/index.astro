@@ -117,10 +117,10 @@ faqs.push(...faqTail);
 const list = { "@context": "https://schema.org", "@type": "ItemList", name: "Treatments & Therapies at Hopewell Health Solutions", itemListElement: briefGroups.flatMap((g) => g.items).map((t, i) => ({ "@type": "ListItem", position: i + 1, name: t.t, url: "https://www.hopewellhealthsolutions.com" + t.href })) };
 ---
 
-<Base title="Types of Therapy & Treatment in CT: TMS, EMDR, DBT" description="TMS, EMDR, DBT, group therapy, medication-assisted treatment and ADHD, neuropsychological and GeneSight® testing at Hopewell’s Connecticut offices." canonical={canonical} image="/Assets/Blogs/mood-swings-vs-a-mood-disorder-and-what-iop-does-about-it.webp">
+<Base title="Mental Health Treatment in CT: TMS, EMDR, DBT & MAT" description="TMS, EMDR, DBT, group therapy, medication-assisted treatment and ADHD, neuropsychological and GeneSight® testing at Hopewell’s Connecticut offices." canonical={canonical} image="/Assets/Blogs/mood-swings-vs-a-mood-disorder-and-what-iop-does-about-it.webp">
   <Header />
   <CrumbSchema items={[["Treatments", "/treatment-methods/"]]} />
-  <PageSchema kind="method" title="Types of Therapy, Treatment & Testing in Connecticut" items={[...advanced.map((i) => ({ name: i.t, href: i.href })), ...testing.map((i) => ({ name: i.t, href: i.href, type: "MedicalTest" }))]} />
+  <PageSchema kind="method" title="Mental Health Treatment & Testing in Connecticut" items={[...advanced.map((i) => ({ name: i.t, href: i.href })), ...testing.map((i) => ({ name: i.t, href: i.href, type: "MedicalTest" }))]} />
   <script type="application/ld+json" set:html={JSON.stringify(list)} />
   <main id="main" tabindex="-1" class="hw">
     <!-- Hero (Corner Canyon hub pattern, same as What We Treat): navy, H1 + facts, jump links -->
@@ -130,7 +130,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", name: "Tre
       <div class="container wq-hero-grid">
         <div>
           <nav class="wq-crumbs" aria-label="Breadcrumb"><a href="/">Home</a> / <span>Treatments</span></nav>
-          <h1>Types of Therapy, Treatment &amp; Testing in Connecticut</h1>
+          <h1>Mental Health Treatment &amp; Testing in Connecticut</h1>
           <p class="lede">Beyond talk therapy, Hopewell Health Solutions offers advanced, research-backed treatments most outpatient practices can’t, from FDA-cleared TMS to EMDR and comprehensive testing, all coordinated by one team, in person across Connecticut and by telehealth.</p>
           <ul class="wq-facts">
             <li><Icon name="sparkles" class="h-[18px] w-[18px]" />Advanced &amp; evidence-based</li>

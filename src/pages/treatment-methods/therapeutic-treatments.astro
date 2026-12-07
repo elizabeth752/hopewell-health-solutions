@@ -72,13 +72,13 @@ import { STORIES } from "../../data/videos.js";
 const clientStories = ["x6R6XOZmxUQ", "awy7nfDgC0k", "uIlSCS7clwE"].map((id) => STORIES.find((v) => v.yt === id)).filter(Boolean); // client stories only, no podcast (user 2026-11-18)
 ---
 
-<Base title="Therapy Approaches: CBT, Play Therapy &amp; More in CT" description="The therapy approaches Hopewell clinicians use in Connecticut, from CBT and family therapy to play therapy and holistic approaches. Check coverage." canonical={canonical} image="/Assets/therapeutic-treatments/walk.webp">
+<Base title="Therapy Approaches & Techniques in Connecticut | Hopewell" description="The therapy approaches Hopewell clinicians use in Connecticut, from CBT and family therapy to play therapy and holistic approaches. Check coverage." canonical={canonical} image="/Assets/therapeutic-treatments/walk.webp">
   <Header />
   <script type="application/ld+json" set:html={JSON.stringify(schema)} />
   <main id="main" tabindex="-1" class="hw">
     <ServiceHero
       crumbs={[{ label: "Treatments", href: "/treatment-methods/" }, { label: "HHS Therapeutic Treatments" }]}
-      title="Therapy Approaches in Connecticut: CBT, Play Therapy &amp; More"
+      title="Therapy Approaches in Connecticut"
       lede="A wide array of evidence-based and holistic therapies for children, teens and adults across Connecticut, matched to what each person needs."
       bullets={heroUsps}
       facts={[{ icon: "pin", text: "HHS Therapeutic Treatments · Glastonbury, CT · Ages 4+" }]}
