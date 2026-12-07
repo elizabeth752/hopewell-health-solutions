@@ -96,7 +96,7 @@ export const THERAPIES = [
       h2: "Art therapy for teens and adults",
       paras: [
         "Our art therapists work with children, teens and adults, across every program. It can be especially helpful when talking feels stuck, when feelings are big or confusing, or when trauma makes words hard to find.",
-        `Art therapy is used alongside other approaches, such as ${a("/treatment-methods/dbt/", "DBT skills")} and ${a("/treatment-methods/group-therapy/", "group therapy")}, never instead of them.`,
+        `Art therapy is used alongside other approaches, such as ${a("/treatment-methods/dbt/", "DBT skills")} and ${a("/treatment-methods/group-therapy/", "group therapy")}, never instead of them. Read more in our ${a("/post/guide-to-teen-counseling-navigating-challenges-and-promoting-mental-health/", "guide to teen counseling")} and on ${a("/post/iop-for-depression-in-connecticut-when-outpatient-treatment-is-enough/", "when an IOP helps with depression")}.`,
       ],
       cardTitle: "Art therapy for anxiety, depression &amp; PTSD",
       list: [a("/what-we-treat/anxiety/", "Anxiety"), a("/what-we-treat/depression/", "Depression"), a("/what-we-treat/trauma-ptsd/", "Trauma and PTSD"), "Stress and burnout", "Grief and big life changes", "Feelings that are hard to put into words"],
@@ -167,7 +167,7 @@ export const THERAPIES = [
       h2: "Yoga therapy for teens and adults",
       paras: [
         "Yoga is part of our adult, teen and women's programs. It's a good fit if stress lives in your body, if you find it hard to relax or sleep, or if you want a calming skill you can use between sessions.",
-        "Trauma-informed means you're always in control. You can rest or sit out any pose.",
+        `Trauma-informed means you're always in control. You can rest or sit out any pose. If you're weighing telehealth, see ${a("/post/virtual-iop-vs-in-person-what-the-research-says-and-why-it-matters-for-teens/", "what the research says about virtual and in-person care")}, and the ${a("/post/signs-you-or-your-teen-need-more-than-weekly-therapy-when-iop-is-the-right-step/", "signs you or your teen need more than weekly therapy")}.`,
       ],
       cardTitle: "Yoga therapy for anxiety, stress &amp; trauma",
       list: [a("/what-we-treat/anxiety/", "Anxiety"), "Stress and tension", a("/what-we-treat/trauma-ptsd/", "Trauma"), a("/what-we-treat/depression/", "Low mood"), "Trouble relaxing or sleeping", "Recovery from addiction"],
@@ -238,7 +238,7 @@ export const THERAPIES = [
       h2: "Mind-body therapy for stress, anxiety and mood",
       paras: [
         "Mindfulness supports almost every part of recovery. It's built into our groups for adults, teens and women, and many of our clinicians use it in one-on-one sessions.",
-        "Some people like to keep practicing with free apps such as Buddhify, Calm, Insight Timer or Headspace between sessions.",
+        `Some people like to keep practicing with free apps such as Buddhify, Calm, Insight Timer or Headspace between sessions. For simple breathing practices to start with, see our ${a("/post/anxiety-coping-strategies-expert-tips-for-finding-calm/", "anxiety coping strategies")}, and read how mindfulness fits into ${a("/post/mood-swings-vs-a-mood-disorder-and-what-iop-does-about-it/", "treatment for mood swings")}.`,
       ],
       cardTitle: "Mindfulness can help with",
       list: [a("/what-we-treat/anxiety/", "Anxiety and worry"), a("/what-we-treat/depression/", "Depression"), "Stress", a("/what-we-treat/substance-use-disorder/", "Cravings in recovery"), "Strong emotions", "Trouble sleeping"],
@@ -317,7 +317,7 @@ export const THERAPIES = [
       paras: [
         `Most of our one-on-one therapy uses CBT. Our intensive outpatient programs are built around ${a("/treatment-methods/dbt/", "DBT")}, which grew out of CBT and adds skills for intense emotions.`,
         "How many sessions you need depends on what you're working on, and on whether you've already completed an IOP. Your therapist will talk this through with you at the start.",
-        "Our clinicians also draw on solution-focused therapy and motivational interviewing, depending on what fits you.",
+        `Our clinicians also draw on solution-focused therapy and motivational interviewing, depending on what fits you. CBT is also used for ${a("/post/what-is-seasonal-affective-disorder-sad/", "seasonal affective disorder (SAD)")} and for ${a("/post/why-do-i-feel-empty-causes-signs-and-treatment/", "feeling empty or numb")}.`,
       ],
       photos: [ph.insight, ph.wbOffice],
     },
@@ -360,7 +360,7 @@ export const THERAPIES = [
       image: phHero(ph.trauma),
     },
     intro: {
-      h2: "Why avoiding fear keeps it going",
+      h2: "Exposure therapy: why avoiding fear keeps it going",
       paras: [
         "When something makes you anxious, avoiding it brings relief, for a while. But each time you avoid it, the fear gets a little stronger. Exposure therapy works the other way: you face the feared situation gradually and safely, until your brain learns it can handle it.",
         "Exposure and response prevention (ERP) is the version used for OCD. You face the thought or situation that triggers an obsession, and practice not doing the compulsion that usually follows.",
@@ -386,10 +386,10 @@ export const THERAPIES = [
       list: [a("/what-we-treat/ocd/", "OCD"), "Phobias", "Panic attacks", "Social anxiety", "Health anxiety", a("/what-we-treat/anxiety/", "Generalized anxiety")],
     },
     fit: {
-      h2: "Part of CBT at Hopewell",
+      h2: "ERP therapy as part of CBT for OCD and anxiety",
       paras: [
         `Exposure therapy and ERP are part of ${a("/treatment-methods/cbt/", "cognitive behavioral therapy (CBT)")}, which most of our one-on-one therapists use. Your therapist will combine them with skills for managing anxiety along the way.`,
-        `If medication could help too, our ${a("/programs/medication-management/", "medication management")} team works alongside your therapist.`,
+        `If medication could help too, our ${a("/programs/medication-management/", "medication management")} team works alongside your therapist. Exposure also plays a part in treating ${a("/post/silent-panic-attacks-what-they-are-and-when-to-seek-treatment/", "panic attacks")} and ${a("/post/postpartum-anxiety-symptoms-how-long-it-lasts-and-treatment/", "postpartum anxiety")}.`,
       ],
       photos: [ph.whOffice, ph.sgOffice],
     },
@@ -400,7 +400,7 @@ export const THERAPIES = [
       offices: "all",
       telehealth: "Some sessions can be held by video.",
     },
-    team: { heading: "Clinicians Who Treat OCD and Anxiety", lede: `Team members who list OCD and anxiety among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["chelsey-micciche-lpc", "amenah-thomas-lpc-a", "natalia-de-lonardo-lpca", "jessenia-medina-lpc-ncc", "savannah-henault-lmsw", "kelly-fluckiger-lmsw"] },
+    team: { heading: "Clinicians Who Offer ERP for OCD and Anxiety", lede: `Team members who list OCD and anxiety among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["chelsey-micciche-lpc", "amenah-thomas-lpc-a", "natalia-de-lonardo-lpca", "jessenia-medina-lpc-ncc", "savannah-henault-lmsw", "kelly-fluckiger-lmsw"] },
     faq: [
       ["What is exposure therapy and how does it work?", "A behavior therapy for anxiety where you gradually face the source of your fear, without real danger, until the distress fades."],
       ["What is ERP therapy for OCD?", "ERP, or exposure and response prevention, is the form of exposure therapy used for OCD. You face a trigger and practice not doing the compulsion."],
@@ -430,7 +430,7 @@ export const THERAPIES = [
       image: phHero(ph.family),
     },
     intro: {
-      h2: "Play is how children communicate",
+      h2: "Play therapy: play is how children communicate",
       paras: [
         "A young child may not be able to explain why they're anxious, angry or sad. But they can show it, in the stories they play out, the games they choose and the way they build and knock things down. Play therapy uses that natural language to help children explore their lives and express feelings they've been holding in.",
         "In a safe playroom, with a trained therapist, children learn healthier ways to express themselves, build empathy and solve problems.",
@@ -456,10 +456,10 @@ export const THERAPIES = [
       list: [a("/what-we-treat/anxiety/", "Anxiety and worries"), "Anger and behavior changes", a("/what-we-treat/trauma-ptsd/", "Trauma"), "Divorce or family changes", "Grief and loss", a("/what-we-treat/adhd/", "ADHD-related struggles")],
     },
     fit: {
-      h2: "How parents are involved",
+      h2: "How parents are involved in play therapy",
       paras: [
         "It depends on what your child needs. Sometimes children meet the therapist on their own, and sometimes the family works together in the room.",
-        `Our team includes a Registered Play Therapist (RPT), and clinicians such as ${a("/provider/eric-schwartz-psy-d-abpp/", "Dr. Eric Schwartz")} and ${a("/provider/kate-henneberry-lmfta/", "Kate Henneberry, LMFTA")} use play in their work with children. If you're also looking for ${a("/treatment-methods/family-therapy/", "family therapy")}, we can arrange that too.`,
+        `Our team includes a Registered Play Therapist (RPT), and clinicians such as ${a("/provider/eric-schwartz-psy-d-abpp/", "Dr. Eric Schwartz")} and ${a("/provider/kate-henneberry-lmfta/", "Kate Henneberry, LMFTA")} use play in their work with children. If you're also looking for ${a("/treatment-methods/family-therapy/", "family therapy")}, we can arrange that too. For ideas to use at home, see our ${a("/post/star-behavior-five-tips-for-stellar-behavior-charts/", "tips for behavior charts")} and ${a("/post/how-tween-anxiety-is-treated-in-an-intensive-outpatient-program-iop/", "how tween anxiety is treated in an IOP")}.`,
       ],
       photos: [ph.parentChild],
     },
@@ -469,7 +469,7 @@ export const THERAPIES = [
       programs: [prog.counseling, prog.tween],
       offices: ["glastonbury-ct-3", "glastonbury-ct", "west-hartford-ct"],
     },
-    team: { heading: "Clinicians Who Work With Children", lede: `Including ${a("/provider/eric-schwartz-psy-d-abpp/", "Dr. Eric Schwartz")} and ${a("/provider/kate-henneberry-lmfta/", "Kate Henneberry, LMFTA")}. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["eric-schwartz-psy-d-abpp", "kate-henneberry-lmfta"] },
+    team: { heading: "Clinicians Who Offer Play Therapy", lede: `Including ${a("/provider/eric-schwartz-psy-d-abpp/", "Dr. Eric Schwartz")} and ${a("/provider/kate-henneberry-lmfta/", "Kate Henneberry, LMFTA")}. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["eric-schwartz-psy-d-abpp", "kate-henneberry-lmfta"] },
     faq: [
       ["What is play therapy and how does it help kids?", "A form of therapy that helps young children express feelings and work through problems through play, guided by a trained therapist."],
       ["What age is play therapy for?", "At Hopewell, children from age 5."],
@@ -525,10 +525,10 @@ export const THERAPIES = [
       list: ["Conflict and communication", "A child's or teen's mental health", a("/what-we-treat/substance-use-disorder/", "Addiction in the family"), "Divorce and blended families", "Grief and loss", "Big life changes"],
     },
     fit: {
-      h2: "On its own or alongside a program",
+      h2: "Family therapy on its own or alongside a program",
       paras: [
         `Family therapy is available on its own. If someone in your family is in one of our ${IOP}, our clinicians can usually schedule family sessions on days the program doesn't meet.`,
-        `Families also take part in our ${a("/programs/teen-iop/", "Teen IOP")} and ${a("/programs/tween-iop/", "Tween IOP")}. Our ${a("/admissions/for-families/", "guide for families")} explains how to support someone in care.`,
+        `Families also take part in our ${a("/programs/teen-iop/", "Teen IOP")} and ${a("/programs/tween-iop/", "Tween IOP")}. Our ${a("/admissions/for-families/", "guide for families")} explains how to support someone in care. If your child is struggling right now, read ${a("/post/how-to-help-your-kids-during-a-mental-health-crisis/", "how to help your kids during a mental health crisis")} and ${a("/post/inpatient-vs-intensive-outpatient-programs-understanding-the-right-fit-for-your-child/", "how to choose the right level of care for your child")}.`,
       ],
       photos: [ph.sgOffice, ph.wbOffice3],
     },
@@ -539,7 +539,7 @@ export const THERAPIES = [
       offices: "all",
       telehealth: "Hybrid options: some sessions can be held by video.",
     },
-    team: { heading: "Clinicians Who Work With Families", lede: `Team members who list family therapy among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["eunice-rivera-miranda-ph-d", "kate-henneberry-lmfta", "dori-bessette-crail-lmft", "nathan-truong-lmft-a", "william-telemaque-lpca", "zephlin-luna-lmfta"] },
+    team: { heading: "Clinicians Who Offer Family Therapy", lede: `Team members who list family therapy among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["eunice-rivera-miranda-ph-d", "kate-henneberry-lmfta", "dori-bessette-crail-lmft", "nathan-truong-lmft-a", "william-telemaque-lpca", "zephlin-luna-lmfta"] },
     faq: [
       ["What is family therapy and how does it work?", "Therapy that works with a family as a whole to improve communication, resolve conflict and support a member who is struggling."],
       ["Can we do family counseling without being in a treatment program?", "Yes. Family therapy is available on its own, and alongside our programs."],
@@ -569,7 +569,7 @@ export const THERAPIES = [
       image: phHero(ph.wbOffice3),
     },
     intro: {
-      h2: "When the same fight keeps coming back",
+      h2: "Couples counseling when the same fight keeps coming back",
       paras: [
         "Every relationship hits hard stretches. Stress, kids, money, illness, addiction or a breach of trust can leave two people talking past each other. Couples therapy slows the conversation down, so each of you can be heard and you can work on the patterns underneath, not just the argument of the week.",
         "You don't have to be in crisis to come. Many couples use therapy to strengthen a relationship that's mostly working.",
@@ -589,7 +589,7 @@ export const THERAPIES = [
       h2: "Couples therapy for conflict, trust and infidelity",
       paras: [
         "Couples therapy is for partners at any stage, married or not. It can also help when one partner is dealing with depression, anxiety, trauma or addiction and the relationship is feeling the strain.",
-        `If children or other family members are part of the picture, ${a("/treatment-methods/family-therapy/", "family therapy")} may help too.`,
+        `If children or other family members are part of the picture, ${a("/treatment-methods/family-therapy/", "family therapy")} may help too. New parents under strain may also find our post on ${a("/post/postpartum-rage-why-it-happens-and-when-to-get-help/", "postpartum rage")} useful.`,
       ],
       cardTitle: "Couples therapy can help with",
       list: ["Communication problems", "Frequent conflict", "Trust and infidelity", "Intimacy and connection", "Parenting stress", a("/what-we-treat/substance-use-disorder/", "Addiction in a relationship")],
@@ -609,7 +609,7 @@ export const THERAPIES = [
       offices: "all",
       telehealth: "Hybrid options: some sessions can be held by video.",
     },
-    team: { heading: "Clinicians Who See Couples", lede: `Team members who list couples therapy among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["dori-bessette-crail-lmft", "nathan-truong-lmft-a", "william-telemaque-lpca", "zephlin-luna-lmfta", "cassie-gittens-lpc-a", "jackie-plagesse-lmfta"] },
+    team: { heading: "Clinicians Who Offer Couples Therapy", lede: `Team members who list couples therapy among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["dori-bessette-crail-lmft", "nathan-truong-lmft-a", "william-telemaque-lpca", "zephlin-luna-lmfta", "cassie-gittens-lpc-a", "jackie-plagesse-lmfta"] },
     faq: [
       ["What is couples therapy and what happens in the first session?", "Couples therapy is therapy for two partners to improve communication, work through conflict and strengthen their relationship. In the first sessions, each partner shares what brought you in and what you hope will change, and your therapist stays focused on the relationship, not on one side."],
       ["Can I go to couples therapy if my partner won't come?", "Couples therapy works best with both partners. If your partner isn't ready, you can start with individual counseling."],
@@ -659,13 +659,13 @@ export const THERAPIES = [
       h2: "Somatic therapy for trauma, stress and anxiety",
       paras: [
         `Somatic practices are part of our ${a("/programs/womens-trauma-iop/", "Women's Trauma IOP")}, ${a("/programs/womens-wellness-iop/", "Women's Wellness IOP")}, ${a("/programs/teen-iop/", "Teen IOP")}, adult IOP and PHP.`,
-        `They work well alongside talk therapies such as ${a("/treatment-methods/emdr/", "EMDR")} and ${a("/treatment-methods/dbt/", "DBT")}.`,
+        `They work well alongside talk therapies such as ${a("/treatment-methods/emdr/", "EMDR")} and ${a("/treatment-methods/dbt/", "DBT")}. Read ${a("/post/emdr-therapy-what-it-is-side-effects-and-what-to-expect/", "what to expect from EMDR therapy")} and ${a("/post/how-womens-trauma-differs-from-mens-and-how-group-therapy-supports-healing/", "how group therapy supports healing from trauma")}.`,
       ],
       cardTitle: "Somatic therapy can help with",
       list: [a("/what-we-treat/trauma-ptsd/", "Trauma and PTSD"), a("/what-we-treat/anxiety/", "Anxiety and panic"), "Chronic stress", "Feeling numb or disconnected", "Trouble relaxing", "Overwhelm"],
     },
     fit: {
-      h2: "In group and one-on-one",
+      h2: "Somatic therapy in group and one-on-one",
       paras: [
         "In our groups, clinicians often use diffusers and guided meditation to help the room settle. You can keep building these skills with your therapist one-on-one.",
         `Somatic work also goes hand in hand with ${a("/treatment-methods/mindfulness-meditation/", "mindfulness and meditation")} and ${a("/treatment-methods/yoga-therapy/", "yoga")}.`,

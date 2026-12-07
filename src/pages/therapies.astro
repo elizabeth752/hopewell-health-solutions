@@ -141,7 +141,7 @@ const list = { "@context": "https://schema.org", "@type": "ItemList", name: "The
 
     <section class="section is-navy" id="fit">
       <div class="container">
-        <div class="sec-head"><h2>Which type of therapy fits what you're facing?</h2><p class="lede">A quick guide. Your clinician will help you decide, and many plans combine more than one.</p></div>
+        <div class="sec-head"><h2>Which type of therapy fits what you're facing?</h2><p class="lede">A quick guide. Your clinician will help you decide, and many plans combine more than one. For more, read <a class="inl" href="/post/what-are-the-levels-of-anxiety-and-when-do-you-need-more-than-therapy/">when you need more than therapy for anxiety</a> and <a class="inl" href="/post/guide-to-teen-counseling-navigating-challenges-and-promoting-mental-health/">our guide to teen counseling</a>.</p></div>
         <ul class="tx-phases th-fit">
           {fit.map(([icon, slug, need]) => <li class="tx-phase"><b><Icon name={icon} class="h-5 w-5" /></b><span><strong><a href={href(slug)} style="color:#fff;text-decoration:underline;text-decoration-color:rgba(156,195,234,.6);text-underline-offset:3px">{short[slug] ?? by[slug].name}</a></strong>{need}</span></li>)}
         </ul>
