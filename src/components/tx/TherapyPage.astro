@@ -1,0 +1,135 @@
+---
+// One therapy page (art therapy, yoga, CBT, ...), built from a data object in src/components/tx/therapies.js.
+// Facts come only from TJ's "Programs by Location" questionnaire (Heather → TJ, Google Sheet, 2026-11-17):
+// who leads it, group vs 1:1, which offices, which programs, telehealth, insurance. Nothing beyond that is claimed.
+// Layout follows the DBT page: hero, intro split, what a session looks like, who it helps, how it fits, where, team,
+// insurance, stories, reviews (last before FAQ), FAQ, related treatments, closing CTA.
+import Base from "../../layouts/Base.astro";
+import Header from "../Header.astro";
+import Footer from "../Footer.astro";
+import Icon from "../Icon.astro";
+import ServiceHero from "../hw/ServiceHero.astro";
+import Creds from "../hw/Creds.astro";
+import Team from "../hw/Team.astro";
+import VideoCarousel from "../hw/VideoCarousel.astro";
+import Reviews from "../hw/Reviews.astro";
+import Insurance from "../hw/Insurance.astro";
+import Faq from "../hw/Faq.astro";
+import ClosingCta from "../hw/ClosingCta.astro";
+import PhotoSlider from "../hw/PhotoSlider.astro";
+import PageSchema from "../PageSchema.astro";
+import RelatedTreatments from "./RelatedTreatments.astro";
+import { STORIES } from "../../data/videos.js";
+import { locations } from "../../data/locations.js";
+import "../../styles/pages/treatments.css";
+
+const { t } = Astro.props;
+const SITE = "https://www.hopewellhealthsolutions.com";
+const href = `/treatment-methods/${t.slug}/`;
+const canonical = SITE + href;
+const offices = (t.where.offices === "all" ? locations.map((l) => l.slug) : t.where.offices).map((s) => locations.find((l) => l.slug === s)).filter(Boolean);
+const clientStories = ["x6R6XOZmxUQ", "awy7nfDgC0k", "uIlSCS7clwE"].map((id) => STORIES.find((v) => v.yt === id)).filter(Boolean);
+const plain = (h) => h.replace(/<[^>]+>/g, "").replace(/&amp;/g, "&");
+---
+
+<Base title={t.metaTitle} description={t.metaDesc} canonical={canonical} image={t.hero.image}>
+  <Header />
+  <PageSchema kind="method" title={plain(t.hero.title)} topic={t.topic} />
+  <main id="main" tabindex="-1" class="hw">
+    <ServiceHero
+      crumbs={[{ label: "Treatments", href: "/treatment-methods/" }, { label: t.crumb }]}
+      title={t.hero.title}
+      lede={t.hero.lede}
+      bullets={t.hero.bullets}
+      facts={t.hero.facts}
+      image={t.hero.image}
+      imagePos={t.hero.imagePos ?? "center"}
+    />
+    <Creds />
+
+    <section class="section is-white">
+      <div class="container tx-split">
+        <div class="tx-copy">
+          <h2>{t.intro.h2}</h2>
+          {t.intro.paras.map((p) => <p set:html={p} />)}
+        </div>
+        <PhotoSlider photos={t.intro.photos} label={`${t.crumb} photos`} />
+      </div>
+    </section>
+
+    <section class="section is-stone">
+      <div class="container">
+        <div class="sec-head"><h2>{t.session.h2}</h2><p class="lede" set:html={t.session.lede} /></div>
+        <ol class="tx-steps" style={`--cols:${t.session.steps.length}`}>
+          {t.session.steps.map(([title, d], i) => (
+            <li class="tx-step"><span class="tx-step-n">{i + 1}</span><h3>{title}</h3><p set:html={d} />{i < t.session.steps.length - 1 && <span class="step-arrow" aria-hidden="true"><Icon name="arrow" class="h-5 w-5" /></span>}</li>
+          ))}
+        </ol>
+      </div>
+    </section>
+
+    <section class="section is-mist">
+      <div class="container tx-split" style="align-items:start">
+        <div class="tx-copy">
+          <h2>{t.helps.h2}</h2>
+          {t.helps.paras.map((p) => <p set:html={p} />)}
+        </div>
+        <div class="tx-card" style={`--bar:${t.bar}`}>
+          <h3>{t.helps.cardTitle}</h3>
+          <ul class="tx-checks cols-2" style="margin-top:6px">{t.helps.list.map((h) => <li><span class="sv-tick"><Icon name="check" class="h-4 w-4" /></span><span set:html={h} /></li>)}</ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-white">
+      <div class="container tx-split is-flip">
+        <PhotoSlider photos={t.fit.photos} label={`${t.crumb} at Hopewell`} />
+        <div class="tx-copy">
+          <h2>{t.fit.h2}</h2>
+          {t.fit.paras.map((p) => <p set:html={p} />)}
+        </div>
+      </div>
+    </section>
+
+    <section class="section is-navy">
+      <div class="container tx-split" style="align-items:start">
+        <div>
+          <h2>{t.where.h2}</h2>
+          <p class="lede" style="margin-top:16px" set:html={t.where.lede} />
+          {t.where.programs?.length > 0 && (
+            <ul class="th-programs">{t.where.programs.map(([label, link]) => <li><a href={link}>{label}</a></li>)}</ul>
+          )}
+        </div>
+        <ul class="th-where">
+          {offices.map((l) => (
+            <li><a href={`/location/${l.slug}/`}><Icon name="pin" class="h-5 w-5" /><span><strong>{l.name}</strong><span>{l.street}, {l.city}, CT</span></span></a></li>
+          ))}
+          {t.where.telehealth && <li class="is-tele"><span class="th-tele"><Icon name="phone" class="h-5 w-5" /><span><strong>Telehealth</strong><span set:html={t.where.telehealth} /></span></span></li>}
+        </ul>
+      </div>
+    </section>
+
+    {t.team?.slugs?.length > 0 && <Team heading={t.team.heading} lede={t.team.lede} slugs={t.team.slugs} />}
+    <Insurance heading={t.insurance ?? `${t.crumb} is covered as part of IOP and PHP`} lede="In-network with most major plans. We'll verify your benefits before you start." />
+    <VideoCarousel videos={clientStories} mode="grid" tone="navy" heading="Client Stories, in Their Own Words" lede="Clients share what our programs were like." link={{ href: "/testimonials/", label: "Read more patient stories" }} />
+    <Reviews tone="stone" />
+    <Faq faqs={t.faq} heading="Frequently asked questions" tone="white" />
+    <RelatedTreatments current={href} />
+    <ClosingCta heading={t.cta.heading} lede={t.cta.lede} />
+  </main>
+  <Footer />
+</Base>
+
+<style>
+  .th-where { list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(255,255,255,.18); }
+  .th-where li { border-bottom: 1px solid rgba(255,255,255,.18); }
+  .th-where a, .th-where .th-tele { display: flex; gap: 14px; align-items: flex-start; padding: 16px 0; color: #fff; text-decoration: none; }
+  .th-where a:hover strong { text-decoration: underline; }
+  .th-where :global(svg) { flex: none; margin-top: 3px; color: var(--hw-gold); }
+  .th-where strong { display: block; font-family: var(--hw-head); font-size: 17px; line-height: 1.35; }
+  .th-where span span { display: block; font-size: 15.5px; line-height: 1.5; color: #dce6f1; }
+  .th-programs { list-style: none; margin: 22px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+  .th-programs a { color: #fff; font-size: 16.5px; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(255,255,255,.45); }
+  .th-programs a:hover { text-decoration-color: #fff; }
+  :global(.hw .faq-a p + p) { margin-top: 10px; }
+</style>
