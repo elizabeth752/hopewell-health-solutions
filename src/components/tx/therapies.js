@@ -34,6 +34,9 @@ const ph = {
   beachWalk: { src: P + "westbrook-beach-walk.webp", alt: "Two people walking together on the beach near Hopewell's Westbrook office", w: 736, h: 982 },
   green: { src: P + "sg-green-room.webp", alt: "A calm therapy room with plants at Hopewell's South Glastonbury office", w: 1400, h: 1050 },
   family: { src: P + "sg-family-room.webp", alt: "The family therapy room at Hopewell's South Glastonbury office, with a sofa, armchairs and a toy shelf", w: 1400, h: 1050 },
+  circle: { src: "/Assets/AdobeStock_413328337-1747245457937.webp", alt: "A small support group sitting in a circle with coffee, talking together", w: 1024, h: 678 },
+  wheel2: { src: P + "group-lounge-feelings-wheel-2.webp", alt: "Circle seating and a feelings wheel in Hopewell's Westbrook group lounge", w: 1050, h: 1400 },
+  sgWaiting: { src: P + "sg-waiting-room.webp", alt: "The waiting room at Hopewell's South Glastonbury office", w: 1400, h: 1050 },
   wheel: { src: P + "group-lounge-feelings-wheel.webp", alt: "A Hopewell group lounge with circle seating and a feelings wheel on the wall", w: 1050, h: 1400 },
   sgOffice: { src: P + "sg-therapy-office.webp", alt: "A one-on-one therapy office at Hopewell's South Glastonbury office", w: 1400, h: 1050 },
   wbOffice: { src: P + "westbrook-therapy-office.webp", alt: "A therapy office at Hopewell's Westbrook office", w: 1200, h: 900 },
@@ -174,7 +177,7 @@ export const THERAPIES = [
         "If you'd like more, you can also see our yoga instructor one-on-one. Sessions are in person, and telehealth is available too.",
         `Our Westbrook office sits close to the Connecticut shoreline, and the calm of the water is part of what our ${a("/location/westbrook-ct/", "Westbrook")} groups bring into the room.`,
       ],
-      photos: [ph.green, ph.beachMural],
+      photos: [ph.beachMural, ph.beachWalk],
     },
     where: {
       h2: "Where yoga is offered",
@@ -218,7 +221,7 @@ export const THERAPIES = [
         "Mindfulness means paying attention to the present moment, on purpose and without judging it. It sounds simple. In the middle of panic, a craving or a racing mind, it's hard. That's why we practice it together, again and again, until it becomes something you can reach for on your own.",
         `It's also the first of the four core skills in ${a("/treatment-methods/dbt/", "dialectical behavior therapy (DBT)")}, which shapes our intensive outpatient programs.`,
       ],
-      photos: [ph.meditate, ph.beachPier],
+      photos: [ph.meditate, ph.wbOffice2],
     },
     session: {
       h2: "How we practice",
@@ -244,7 +247,7 @@ export const THERAPIES = [
         "Mindfulness is taught both ways at Hopewell: as a skill inside DBT and other groups, and as its own session. Groups often do meditations and journaling together.",
         `You can keep practicing one-on-one with your therapist in ${COUNSELING}.`,
       ],
-      photos: [ph.wheel, ph.lights],
+      photos: [ph.wheel, ph.wheel2],
     },
     where: {
       h2: "Where mindfulness and meditation are offered",
@@ -499,7 +502,7 @@ export const THERAPIES = [
         "Mental health and addiction don't happen in isolation. Arguments, worry, silence and old patterns can keep a family stuck, even when everyone wants things to get better. Family therapy gives you a safe place to talk, listen and try new ways of being together, with a therapist keeping the conversation on track.",
         "Sessions can include parents, children, partners, siblings or anyone who plays an important role in the person's life.",
       ],
-      photos: [ph.family, ph.hands],
+      photos: [ph.family, ph.sgWaiting],
     },
     session: {
       h2: "What family therapy looks like",
@@ -595,7 +598,7 @@ export const THERAPIES = [
         `Our team includes licensed marriage and family therapists and associates, such as ${a("/provider/dori-bessette-crail-lmft/", "Dori Bessette-Crail, LMFT")}, ${a("/provider/nathan-truong-lmft-a/", "Nathan Truong, LMFT-A")} and ${a("/provider/zephlin-luna-lmfta/", "Zephlin Luna, LMFTA")}, along with other clinicians who see couples.`,
         `Couples therapy can be covered by insurance or paid privately. Our team will ${a("/rates-and-insurance-coverage/", "check your benefits")} before your first session.`,
       ],
-      photos: [ph.hands, ph.whOffice],
+      photos: [ph.whOffice, ph.wbOffice2],
     },
     where: {
       h2: "Where couples therapy is offered",
@@ -639,7 +642,7 @@ export const THERAPIES = [
         "A racing heart, clenched jaw, tight shoulders or a feeling of being frozen can stay with you long after a stressful or traumatic moment has passed. Somatic therapy works with those body signals directly. You learn to notice them, and to use your breath, senses and movement to bring your nervous system back to calm.",
         "It's gentle and you stay in control. Nothing is forced, and you only go as far as feels okay.",
       ],
-      photos: [ph.green, ph.tropical],
+      photos: [ph.green, ph.bright],
     },
     session: {
       h2: "What somatic work looks like at Hopewell",
@@ -665,7 +668,7 @@ export const THERAPIES = [
         "In our groups, clinicians often use diffusers and guided meditation to help the room settle. You can keep building these skills with your therapist one-on-one.",
         `Somatic work also goes hand in hand with ${a("/treatment-methods/mindfulness-meditation/", "mindfulness and meditation")} and ${a("/treatment-methods/yoga-therapy/", "yoga")}.`,
       ],
-      photos: [ph.beachMural, ph.lights],
+      photos: [ph.beachMural, ph.tropical],
     },
     where: {
       h2: "Where somatic therapy is offered",
@@ -706,7 +709,7 @@ export const THERAPIES = [
         "Most people feel two ways about change: part of you wants things to be different, and part of you isn't sure. Motivational interviewing (MI) is a respectful, non-judgmental way of talking that helps you explore both sides and find your own reasons to change. Nobody lectures you or tells you what you have to do.",
         "Relapse prevention turns those reasons into a plan. You learn your triggers and warning signs, build skills to handle cravings and high-risk moments, and decide ahead of time what you'll do if you slip.",
       ],
-      photos: [ph.evening, ph.php],
+      photos: [ph.circle, ph.evening],
     },
     session: {
       h2: "Building your relapse prevention plan",
@@ -732,7 +735,9 @@ export const THERAPIES = [
         `In our ${a("/programs/addiction-iop/", "Addiction IOP")}, adult IOP and PHP, relapse prevention runs through group and individual sessions. Our clinicians also use ${a("/treatment-methods/cbt/", "CBT")} and solution-focused therapy alongside MI.`,
         `When you finish a program, your plan comes with you, and you can keep working on it in ${COUNSELING}.`,
       ],
-      photos: [ph.lights, ph.wbOffice],
+      // Graphic instead of photos (user 2026-12-07): the plan travels through every level of care.
+      stages: [["sun", "PHP", "Daily structure"], ["calendar", "IOP", "Groups + one-on-one"], ["chat", "Counseling", "Ongoing one-on-one"]],
+      band: "Your relapse prevention plan comes with you",
     },
     where: {
       h2: "Where it's offered",
