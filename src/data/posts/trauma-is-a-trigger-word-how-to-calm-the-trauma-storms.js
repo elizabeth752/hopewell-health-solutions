@@ -8,7 +8,7 @@ export default {
   heroImage: "/Assets/Blogs/trauma-is-a-trigger-word-how-to-calm-the-trauma-storms-hero.webp",
   heroAlt: "A woman sitting quietly by calm water, finding a moment of stillness",
   authorSlug: "teesha-huertas-lcsw",
-  reviewerSlug: null,
+  reviewerSlug: "tracy-sibley-pmhnp-bc-aprn",
   datePublished: "2024-10-07",
   dateModified: "2024-10-07",
   readingMinutes: 4,
