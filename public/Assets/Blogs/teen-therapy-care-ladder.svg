@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 440" font-family="Georgia, serif">
+  <rect x="0" y="0" width="1000" height="440" rx="16" fill="#f5f2eb"/>
+  <text x="500" y="46" text-anchor="middle" font-size="24" fill="#1b3e63" font-weight="bold">When Weekly Therapy Isn't Enough</text>
+  <text x="500" y="70" text-anchor="middle" font-size="15" fill="#5a6b7a" font-style="italic">Four levels of care, by how much contact time they involve</text>
+
+  <!-- Bar 1: Weekly Therapy -->
+  <rect x="60" y="100" width="300" height="56" rx="8" fill="#cfe0ea"/>
+  <text x="80" y="128" font-size="18" fill="#001d37" font-weight="bold">Weekly Therapy</text>
+  <text x="80" y="148" font-size="13" fill="#2d4356">One session a week</text>
+
+  <!-- Bar 2: Teen IOP -->
+  <rect x="60" y="176" width="480" height="56" rx="8" fill="#9fb6ce"/>
+  <text x="80" y="204" font-size="18" fill="#001d37" font-weight="bold">Teen IOP</text>
+  <text x="80" y="224" font-size="13" fill="#002338">Several days a week, after school, still living at home</text>
+
+  <!-- Bar 3: Partial Hospitalization -->
+  <rect x="60" y="252" width="660" height="56" rx="8" fill="#5a85a8"/>
+  <text x="80" y="280" font-size="18" fill="#ffffff" font-weight="bold">Partial Hospitalization</text>
+  <text x="80" y="300" font-size="13" fill="#eaf1f7">More hours each day, still living at home</text>
+
+  <!-- Bar 4: Inpatient -->
+  <rect x="60" y="328" width="840" height="56" rx="8" fill="#1b3e63"/>
+  <text x="80" y="356" font-size="18" fill="#f3e8d2" font-weight="bold">Inpatient Care</text>
+  <text x="80" y="376" font-size="13" fill="#cfe0ea">Round-the-clock supervision in a facility or hospital</text>
+</svg>

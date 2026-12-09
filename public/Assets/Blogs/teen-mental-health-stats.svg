@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 420" font-family="Georgia, serif">
+  <rect x="0" y="0" width="1000" height="420" rx="16" fill="#f5f2eb"/>
+  <text x="500" y="46" text-anchor="middle" font-size="24" fill="#1b3e63" font-weight="bold">Many Teens Need This Kind of Support</text>
+
+  <!-- Stat 1 -->
+  <circle cx="270" cy="200" r="120" fill="none" stroke="#1b3e63" stroke-width="14"/>
+  <text x="270" y="190" text-anchor="middle" font-size="64" fill="#1b3e63" font-weight="bold">40%</text>
+  <text x="270" y="224" text-anchor="middle" font-size="15" fill="#2d4356">of U.S. high school students</text>
+  <text x="270" y="245" text-anchor="middle" font-size="15" fill="#2d4356">report persistent sadness</text>
+  <text x="270" y="266" text-anchor="middle" font-size="15" fill="#2d4356">or hopelessness</text>
+
+  <!-- Stat 2 -->
+  <circle cx="730" cy="200" r="120" fill="none" stroke="#b6863c" stroke-width="14"/>
+  <text x="730" y="190" text-anchor="middle" font-size="64" fill="#b6863c" font-weight="bold">20%</text>
+  <text x="730" y="224" text-anchor="middle" font-size="15" fill="#2d4356">of U.S. high school students</text>
+  <text x="730" y="245" text-anchor="middle" font-size="15" fill="#2d4356">seriously considered</text>
+  <text x="730" y="266" text-anchor="middle" font-size="15" fill="#2d4356">suicide in the past year</text>
+
+  <line x1="100" y1="360" x2="900" y2="360" stroke="#c9bda3" stroke-width="1.5"/>
+  <text x="500" y="390" text-anchor="middle" font-size="13" font-style="italic" fill="#5a6b7a">Source: CDC Youth Risk Behavior Survey, 2023 Data Summary &amp; Trends Report</text>
+</svg>
