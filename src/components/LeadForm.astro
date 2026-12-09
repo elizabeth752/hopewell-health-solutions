@@ -13,14 +13,14 @@
 //   caller_name, phone_number, email, insurance_carrier, membership_policy_id, date_of_birth,
 //   card_front / card_back (images), sms_opt_in=yes, vob_consent=yes, + the consent wording the visitor saw.
 // variant="default" (FinalCta) renders the same card with its own heading/sub.
-const { heading = "Check my insurance coverage", sub = "100% confidential · No commitment required", variant = "default", formId: baseId = "hhs-lead" } = Astro.props;
+const { heading = "Request a confidential callback", sub = "100% confidential · No commitment required", variant = "default", formId: baseId = "hhs-lead" } = Astro.props;
 const locals = Astro.locals as { leadFormIds?: Set<string> };
 const usedIds = (locals.leadFormIds ??= new Set());
 let formId = baseId;
 for (let n = 2; usedIds.has(formId); n++) formId = `${baseId}-${n}`;
 usedIds.add(formId);
-const title = variant === "card" ? "Check my insurance coverage" : heading;
-const subline = variant === "card" ? "100% confidential · No commitment required" : sub;
+const title = heading;
+const subline = sub;
 const carriers = ["Aetna","Anthem","Blue Cross Blue Shield","Cigna","ConnectiCare","Evernorth","Harvard Pilgrim","Magellan","Meritain","Optum","TRICARE","UMR","UnitedHealthcare","VA Community Care","Other / Not sure"];
 // Consent wording: Virtue/Red Rock's approved text with only the business name changed. The same string is shown
 // and sent (hidden fields) so the consent record quotes exactly what the visitor read.
@@ -94,7 +94,7 @@ const uploads = [{ key: "front", name: "card_front", text: "Card front" }, { key
     <input type="hidden" name="vob_consent_text" value={VOB_CONSENT_TEXT} />
     <!-- honeypot: bots fill this; humans never see it -->
     <input type="text" name="company_website" tabindex="-1" autocomplete="off" class="hidden" aria-hidden="true" />
-    <button type="submit" class="lc-btn">Verify my insurance, free</button>
+    <button type="submit" class="lc-btn">Verify Insurance</button>
     <p class="lc-legal">See our <a href="/privacy/">Privacy Policy</a> and <a href="/hipaa-notice/">Notice of Privacy Practices</a>.</p>
     <p class="ctm-form-msg hidden text-sm rounded-lg px-3 py-2" role="status" aria-live="polite"></p>
   </form>
