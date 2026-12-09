@@ -1,0 +1,69 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 520" font-family="Georgia, serif">
+  <rect x="0" y="0" width="1000" height="520" rx="16" fill="#f5f2eb"/>
+  <text x="500" y="50" text-anchor="middle" font-size="26" fill="#1b3e63" font-weight="bold">Signs Your Teen Could Benefit From Therapy</text>
+  <text x="500" y="76" text-anchor="middle" font-size="15" fill="#5a6b7a" font-style="italic">When a change in mood or behavior lasts for weeks or longer</text>
+
+  <!-- Row 1 -->
+  <g>
+    <circle cx="90" cy="150" r="34" fill="#1b3e63"/>
+    <circle cx="80" cy="144" r="3.5" fill="#f3e8d2"/>
+    <circle cx="100" cy="144" r="3.5" fill="#f3e8d2"/>
+    <path d="M78,164 q12,-12 24,0" stroke="#f3e8d2" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="140" y="144" font-size="18" fill="#001d37" font-weight="bold">Losing interest</text>
+    <text x="140" y="166" font-size="14" fill="#44546a">in activities they used to enjoy</text>
+  </g>
+  <g>
+    <circle cx="590" cy="150" r="34" fill="#1b3e63"/>
+    <path d="M593,131 a19,19 0 1,0 0,38 a15,19 0 0,1 0,-38 Z" fill="#f3e8d2" fill-rule="evenodd"/>
+    <text x="640" y="144" font-size="18" fill="#001d37" font-weight="bold">Sleep changes</text>
+    <text x="640" y="166" font-size="14" fill="#44546a">much more, much less, or tired all day</text>
+  </g>
+
+  <!-- Row 2 -->
+  <g>
+    <circle cx="90" cy="250" r="34" fill="#b6863c"/>
+    <circle cx="80" cy="250" r="9" fill="#f3e8d2"/>
+    <circle cx="103" cy="250" r="6" fill="#f3e8d2" opacity="0.6"/>
+    <text x="140" y="244" font-size="18" fill="#001d37" font-weight="bold">Pulling away</text>
+    <text x="140" y="266" font-size="14" fill="#44546a">from friends and family, more time alone</text>
+  </g>
+  <g>
+    <rect x="572" y="230" width="36" height="40" rx="4" fill="#b6863c"/>
+    <line x1="580" y1="240" x2="600" y2="240" stroke="#f3e8d2" stroke-width="2.5"/>
+    <line x1="580" y1="250" x2="600" y2="250" stroke="#f3e8d2" stroke-width="2.5"/>
+    <line x1="580" y1="260" x2="594" y2="260" stroke="#f3e8d2" stroke-width="2.5"/>
+    <text x="640" y="244" font-size="18" fill="#001d37" font-weight="bold">Slipping grades</text>
+    <text x="640" y="266" font-size="14" fill="#44546a">or a recent drop in school performance</text>
+  </g>
+
+  <!-- Row 3 -->
+  <g>
+    <circle cx="90" cy="350" r="34" fill="#1b3e63"/>
+    <path d="M72,350 h8 l5,-12 l6,24 l5,-16 l5,8 h7" stroke="#f3e8d2" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="140" y="344" font-size="18" fill="#001d37" font-weight="bold">Frequent aches</text>
+    <text x="140" y="366" font-size="14" fill="#44546a">stomachaches or headaches, no medical cause</text>
+  </g>
+  <g>
+    <circle cx="590" cy="350" r="34" fill="#b6863c"/>
+    <line x1="578" y1="334" x2="578" y2="366" stroke="#f3e8d2" stroke-width="3" stroke-linecap="round"/>
+    <path d="M578,334 v12 M572,334 v8 M584,334 v8" stroke="#f3e8d2" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M602,334 q-6,8 0,14 v18" stroke="#f3e8d2" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <text x="640" y="344" font-size="18" fill="#001d37" font-weight="bold">Weight or eating</text>
+    <text x="640" y="366" font-size="14" fill="#44546a">changes, or an intense fear of gaining weight</text>
+  </g>
+
+  <!-- Row 4 -->
+  <g>
+    <circle cx="90" cy="450" r="34" fill="#1b3e63"/>
+    <path d="M84,428 h12 v10 l6,8 v22 h-24 v-22 l6,-8 Z" stroke="#f3e8d2" stroke-width="2.5" fill="none" stroke-linejoin="round"/>
+    <line x1="80" y1="456" x2="100" y2="456" stroke="#f3e8d2" stroke-width="2.5"/>
+    <text x="140" y="444" font-size="18" fill="#001d37" font-weight="bold">Substance use</text>
+    <text x="140" y="466" font-size="14" fill="#44546a">smoking, drinking, vaping, or using drugs</text>
+  </g>
+  <g>
+    <circle cx="590" cy="450" r="34" fill="#8a2d2d"/>
+    <path d="M578,438 l24,24 M602,438 l-24,24" stroke="#f3e8d2" stroke-width="4" stroke-linecap="round"/>
+    <text x="640" y="444" font-size="18" fill="#001d37" font-weight="bold">Self-harm</text>
+    <text x="640" y="466" font-size="14" fill="#44546a">such as cutting or burning their skin</text>
+  </g>
+</svg>

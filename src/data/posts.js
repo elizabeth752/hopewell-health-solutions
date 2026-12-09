@@ -52,8 +52,8 @@ const BODY_IMAGES = {
     { src: `${H}group-room-bright.webp`, alt: "Hopewell's group room, where adults in the depression IOP meet in Connecticut", afterHeading: "The Benefits of an IOP for Depression" },
   ],
   "guide-to-teen-counseling-navigating-challenges-and-promoting-mental-health": [
-    { src: `${H}sg-therapy-office.webp`, alt: "A comfortable counseling office for teens at Hopewell's South Glastonbury location", afterHeading: "What to Expect in Teen Counseling" },
-    { src: `${H}sg-family-room.webp`, alt: "The family room at Hopewell's South Glastonbury office, used for parent and family sessions", afterHeading: "How Parents Can Support" },
+    { src: `${H}sg-therapy-office.webp`, alt: "A comfortable counseling office for teens at Hopewell's South Glastonbury location", afterHeading: "What Is Teen Therapy" },
+    { src: `${H}sg-family-room.webp`, alt: "The family room at Hopewell's South Glastonbury office, used for parent and family sessions", afterHeading: "Teen and Tween IOP in Glastonbury" },
   ],
   "signs-you-or-your-teen-need-more-than-weekly-therapy-when-iop-is-the-right-step": [
     { src: `${H}tx-south-glastonbury-office.webp`, alt: "An individual therapy office at Hopewell's South Glastonbury location, where weekly sessions happen", afterHeading: "IOP vs Weekly Therapy" },
@@ -94,7 +94,7 @@ const SEO_TITLES = {
   "exploring-dbt-therapy-effectiveness-and-approach-at-hopewell-health-solutions": "DBT Therapy: Effectiveness and Approach | Hopewell",
   "exploring-genesight-testing-personalizing-mental-health-treatment-at-hopewell-health-solutions": "GeneSight Testing: Personalizing Treatment | Hopewell",
   "finding-the-path-to-recovery-substance-use-disorder-iop-at-hopewell-health-solutions": "Substance Use Disorder IOP: Path to Recovery | Hopewell",
-  "guide-to-teen-counseling-navigating-challenges-and-promoting-mental-health": "Guide to Teen Counseling and Mental Health | Hopewell",
+  "guide-to-teen-counseling-navigating-challenges-and-promoting-mental-health": "Therapy for Teens: What It Looks Like | Hopewell",
   "harmonizing-home-life-the-role-of-intensive-outpatient-programs-in-enhancing-family-dynamics": "How IOP Can Strengthen Family Dynamics | Hopewell",
   "how-changes-in-routine-during-summer-can-impact-mental-health": "How Summer Routine Changes Impact Mental Health | Hopewell",
   "how-do-you-increase-dopamine-naturally-healthy-strategies-for-you-or-a-loved-one": "How to Increase Dopamine Naturally | Hopewell",

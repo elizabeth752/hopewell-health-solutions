@@ -75,7 +75,7 @@ export default {
           "Isolating or not participating in hobbies",
           "Thoughts of suicide or self-harm",
         ] },
-        { p: "Keep in mind that it may be harder for young people to articulate what isn't working for them with weekly therapy. It's worthwhile paying attention to their behaviors that may say more about what's happening than their words." },
+        { p: "Keep in mind that it may be harder for young people to articulate what isn't working for them with weekly therapy. It's worthwhile paying attention to their behaviors that may say more about what's happening than their words. For a closer look at what teen therapy itself involves and the signs your teen could benefit from it, see our guide to <a href=\"/post/guide-to-teen-counseling-navigating-challenges-and-promoting-mental-health/\">therapy for teens</a>." },
         { p: "Weekly therapy isn't a magic fix for anyone, but it should show that you're making progress. If you feel stuck or worse because of weekly therapy, that's the biggest sign to change to another type of care." },
       ],
     },
