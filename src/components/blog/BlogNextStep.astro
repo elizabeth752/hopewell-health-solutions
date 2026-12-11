@@ -1,5 +1,5 @@
 ---
-// "Find your next step" (Corner Canyon BlogQuiz, Hopewell version): three routing questions, then a matched program and
+// "Find your next step" (Hopewell version): three routing questions, then a matched program and
 // the offices that offer it (locations.js `offers`; addiction only at 300 Hebron Ave + Westbrook). Not a self-assessment;
 // answers stay in the browser.
 import { PHONE } from "../../data/site.js";
@@ -30,7 +30,7 @@ const PROG = Object.fromEntries(Object.entries(OFFERS).map(([k, v]) => [k, [v.t,
   <div class="ns-result" data-result hidden aria-live="polite">
     <a class="ns-prog" data-prog-link href="/programs/"><strong data-prog-name>Our programs</strong><span data-prog-body></span></a>
     <p class="ns-where" data-where></p>
-    <p class="ns-ins">We’re in-network with most major plans. Share your insurance card and we’ll check your benefits for free, usually within minutes.</p>
+    <p class="ns-ins">We accept all major insurance providers. Share your insurance card and we’ll check your benefits for free, usually within minutes.</p>
     <div class="ns-ctas">
       <a href="/admissions/#verify" class="btn btn-blue">Verify my insurance</a>
       <a href={PHONE.href} class="btn btn-ghost">Call {PHONE.display}</a>

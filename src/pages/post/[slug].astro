@@ -13,6 +13,10 @@ import BlogPrograms from "../../components/blog/BlogPrograms.astro";
 import BlogCovered from "../../components/blog/BlogCovered.astro";
 import BlogVideo from "../../components/blog/BlogVideo.astro";
 import BlogClosing from "../../components/blog/BlogClosing.astro";
+import BlogTakeaways from "../../components/blog/BlogTakeaways.astro";
+import { citeSections } from "../../lib/citations.js";
+import TAKEAWAYS from "../../data/takeaways.json";
+import CITATIONS from "../../data/citations.json";
 import { quizFor } from "../../data/quizzes.js";
 import { VIDEOS } from "../../data/videos.js";
 import { posts, relatedPosts } from "../../data/posts.js";
@@ -76,6 +80,13 @@ const rawDesc = (post.metaDescription || post.excerpt || "").replace(/\s+/g, " "
 // Cut long descriptions at a word boundary rather than mid-word.
 const metaDesc = rawDesc.length <= 160 ? rawDesc : rawDesc.slice(0, 158).replace(/\s+\S*$/, "").replace(/[\s,;:–—-]+$/, "") + "…";
 const hasSources = post.sources && post.sources.length > 0;
+// Inline citations (Recovery Reach format): numbered superscripts after the sentences each listed source supports.
+// Only hand-authored posts carry a sources list; the words stay as written.
+const cited = citeSections(post.sections, CITATIONS[post.slug] || [], hasSources ? post.sources.length : 0);
+const sections = post.sections ? cited.sections : null;
+// Key Takeaways box, unless the body already has its own "Key Takeaways" section.
+const ownTakeaways = /key takeaways/i.test(post.bodyHtml || JSON.stringify(post.sections || []));
+const takeaways = ownTakeaways ? [] : TAKEAWAYS[post.slug] || [];
 
 // --- Body: migrated posts carry verbatim `bodyHtml`; auto-build the TOC from its <h2>s ---
 // Hand-authored posts use structured `sections` instead. We build a unified `tocItems`
@@ -215,10 +226,9 @@ if (!bodyHtml && inlineImages.length && post.sections?.length) {
 }
 
 // --- JSON-LD: BlogPosting with author + publisher (E-E-A-T core) ---
-// Schema strategy mirrors the Virtue Recovery Center build: BreadcrumbList, an
-// auto-built FAQPage, and an ImageObject per in-article graphic — see docs/
-// blog-post-standard.md's schema section on that project for the pattern being
-// matched. NOTE: `reviewedBy` is a real schema.org property only on
+// Schema strategy: BreadcrumbList, an
+// auto-built FAQPage, and an ImageObject per in-article graphic (see the schema
+// section of docs/blog-post-standard.md). NOTE: `reviewedBy` is a real schema.org property only on
 // MedicalWebPage, not on Article/BlogPosting — adding it here isn't recognized
 // by validators, so the reviewer stays visible-only (byline + bio card), not in
 // schema, same as before this change.
@@ -247,7 +257,7 @@ const breadcrumbSchema = {
 };
 
 // --- JSON-LD: FAQPage — auto-built from question-style H2s in hand-authored posts.
-// Per the Virtue build's rule: every FAQ answer must be the article's own paragraph,
+// Rule: every FAQ answer must be the article's own paragraph,
 // verbatim, not written fresh for schema — using each section's first `p` block
 // guarantees that instead of hand-maintaining a separate faqs list per post.
 // Migrated posts (bodyHtml) are skipped; retrofitting those is a separate pass.
@@ -312,7 +322,7 @@ const PROGRAM_LINKS = {
 };
 const progLinks = PROGRAM_LINKS[post.category] || PROGRAM_LINKS["Mental Health"];
 const progSentence = progLinks.map(([t, h]) => `<a class="inl" href="${h}">${t.replace(/&/g, "&amp;")}</a>`);
-// --- Corner Canyon blog pieces (2026-11-16): listen bar, topic self-check, video, care options, insurance strip,
+// --- Blog pieces (2026-11-16): listen bar, topic self-check, video, care options, insurance strip,
 // next-step finder, closing checklist. Placed between the article's own sections; the article text is unchanged.
 const quiz = quizFor(post);
 const vid = (yt) => VIDEOS.find((v) => v.yt === yt);
@@ -329,6 +339,8 @@ const at = (f) => Math.min(total - 1, Math.max(0, Math.floor(total * f)));
 const slots = {};
 const put = (i, k) => { (slots[i] = slots[i] || []).push(k); };
 if (quiz) put(at(0.3), "quiz");
+// Next-step finder mid-post (Recovery Reach format), after the self-check and before the video.
+put(at(0.4), "next");
 if (video) put(at(0.5), "video");
 put(at(0.65), "programs");
 put(at(0.85), "covered");
@@ -382,12 +394,13 @@ const barFor = (c) => ["#2f76c4", "#b6863c", "#5c7c6b", "#0b2f55", "#265489"][(c
         {tocItems.length > 1 && (
           <details class="bp-toc-m">
             <summary>Table of contents</summary>
-            <ol>{tocItems.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}</ol>
+            <ol>{tocItems.map((t) => <li><a href={`#${t.id}`}>{t.text}</a></li>)}{hasSources && <li><a href="#sources">Sources</a></li>}</ol>
           </details>
         )}
         {post.heroImage && (
           <figure class="bp-feature"><img src={post.heroImage} alt={post.heroAlt || post.title} width="1024" height="576" fetchpriority="high" decoding="async" /></figure>
         )}
+        <BlogTakeaways items={takeaways} />
         {post.intro && <p class="post-intro">{post.intro}</p>}
 
         <BlogListen minutes={readMin} />
@@ -396,7 +409,7 @@ const barFor = (c) => ["#2f76c4", "#b6863c", "#5c7c6b", "#0b2f55", "#265489"][(c
           <Fragment>
             {bodyHtml
               ? <div class="post-body" set:html={c} />
-              : (() => { const sec = post.sections[c]; return (
+              : (() => { const sec = sections[c]; return (
                 <div id={sec.id} class="post-sec">
                   <h2>{sec.h2}</h2>
                   <div class="post-sec-blocks">
@@ -416,6 +429,7 @@ const barFor = (c) => ["#2f76c4", "#b6863c", "#5c7c6b", "#0b2f55", "#265489"][(c
               ); })()}
             {(slots[i] || []).map((k) => (
               k === "quiz" ? <BlogSelfCheck quiz={quiz} />
+              : k === "next" ? <BlogNextStep />
               : k === "video" ? <BlogVideo v={video} />
               : k === "programs" ? <BlogPrograms first={firstProg} />
               : <BlogCovered />
@@ -424,13 +438,11 @@ const barFor = (c) => ["#2f76c4", "#b6863c", "#5c7c6b", "#0b2f55", "#265489"][(c
         ))}
         </div>
 
-        <BlogNextStep />
-
         {hasSources && (
           <div id="sources" class="bp-sources">
             <h2>Sources</h2>
             <ol>
-              {post.sources.map((src) => <li><a href={src.href} target="_blank" rel="noopener nofollow">{src.text}</a></li>)}
+              {post.sources.map((src, i) => <li id={`src-${i + 1}`}><a href={src.href} target="_blank" rel="noopener nofollow">{src.text}</a></li>)}
             </ol>
           </div>
         )}
@@ -497,7 +509,7 @@ const barFor = (c) => ["#2f76c4", "#b6863c", "#5c7c6b", "#0b2f55", "#265489"][(c
   {related.length > 0 && (
     <section class="section is-stone">
       <div class="container">
-        <div class="sec-head"><h2>Popular articles</h2><p class="lede">More from the <a class="inl" href="/blog/">Hopewell blog</a>.</p></div>
+        <div class="sec-head"><h2>Related articles</h2><p class="lede">More from the <a class="inl" href="/blog/">Hopewell blog</a>.</p></div>
         <div class="bh-grid">
           {related.map((r) => {
             const a = byId(r.authorSlug);

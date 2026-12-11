@@ -1,4 +1,4 @@
-/* Blog hub + post template — 2026 redesign (Corner Canyon blog pattern). Scoped under .hw. */
+/* Blog hub + post template — 2026 redesign. Scoped under .hw. */
 
 /* ---------- Hub ---------- */
 .hw .bh-feature { display: grid; grid-template-columns: 1.15fr 0.85fr; overflow: hidden; border-radius: 28px; background: var(--hw-navy); color: #dce6f1; text-decoration: none; box-shadow: 0 26px 60px rgba(0,29,55,.2); }
@@ -112,7 +112,7 @@
 
 .hw .bp-sources { margin-top: 2.6rem; padding-top: 1.6rem; border-top: 1px solid var(--hw-line); }
 .hw .bp-sources h2 { font-size: 24px; }
-.hw .bp-sources ol { margin: 14px 0 0; padding-left: 1.2rem; display: grid; gap: 8px; font-size: 15px; }
+.hw .bp-sources ol { list-style: decimal; margin: 14px 0 0; padding-left: 1.4rem; display: grid; gap: 8px; font-size: 15px; }
 .hw .bp-sources a { color: var(--hw-blue); word-break: break-word; }
 .hw .bp-share { display: flex; align-items: center; gap: 10px; margin-top: 28px; padding-top: 20px; border-top: 1px solid var(--hw-line); font-family: var(--hw-head); font-weight: 700; font-size: 14.5px; color: var(--hw-slate); }
 .hw .bp-share a, .hw .bp-share button { width: 40px; height: 40px; border-radius: 50%; display: grid; place-items: center; border: 1px solid var(--hw-line); background: #fff; color: var(--hw-blue); cursor: pointer; }
@@ -139,7 +139,7 @@
 /* .hw .section has overflow:hidden, which turns off position:sticky; the post body section must stay visible. */
 .hw .section.bp-body-sec { overflow: visible; }
 
-/* ===== Corner Canyon blog pieces, Hopewell brand (2026-11-16) ===== */
+/* ===== Blog post pieces, Hopewell brand (2026-11-16) ===== */
 /* Mobile contents list: a collapsible box above the article; the sidebar list is desktop-only. */
 .hw .bp-toc-m { display: none; margin: 0 0 18px; border-radius: 16px; background: var(--hw-stone); }
 .hw .bp-toc-m summary { cursor: pointer; padding: 14px 18px; font-family: var(--hw-head); font-weight: 800; color: var(--hw-navy); }
@@ -192,7 +192,7 @@
 .hw .sc-result h3, .hw .sc-result .sc-label { font-family: var(--hw-head); font-weight: 800; line-height: 1.25; margin: 0;  font-size: 22px; color: var(--hw-navy); }
 .hw .sc-text { font-size: 16.5px; line-height: 1.6; color: var(--hw-body); }
 .hw .sc-ctas, .hw .ns-ctas, .hw .bcl-ctas { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 4px; }
-.hw .sc-ctas .btn, .hw .ns-ctas .btn, .hw .bcl-ctas .btn { min-height: 46px; font-size: 15px; padding: 0 22px; }
+.hw .sc-ctas .btn, .hw .ns-ctas .btn, .hw .bcl-ctas .btn, .hw .bcv-ctas .btn { height: 45px; min-height: 45px; font-size: 15px; padding: 0 22px; }
 .hw .sc .btn-ghost { color: var(--hw-navy) !important; border-color: var(--hw-navy) !important; }
 .hw .sc-crisis { padding: 14px 16px; border-radius: 14px; background: #fff3e6; border: 1.5px solid #e9b26b; font-size: 15.5px; line-height: 1.5; color: #5c3a10; }
 .hw .sc-crisis a, .hw .sc-988 a { font-weight: 800; color: inherit; }
@@ -228,7 +228,7 @@
 .hw .bpg-track::-webkit-scrollbar { display: none; }
 .hw .bpg-track li { flex: 0 0 240px; scroll-snap-align: start; }
 .hw .bpg-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 18px; background: #fff; border: 1px solid var(--hw-line); text-decoration: none; transition: box-shadow .2s; }
-.hw .bpg-card:hover { box-shadow: 0 14px 30px rgba(0,29,55,.12); }
+.hw .bpg-card:hover, .hw .bpg-card.is-active { box-shadow: 0 14px 30px rgba(0,29,55,.12); }
 .hw .bpg-card img { width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: 0; }
 .hw .bpg-body { display: grid; gap: 4px; padding: 12px 14px 14px; }
 .hw .bpg-body strong { font-family: var(--hw-head); font-size: 16px; line-height: 1.25; color: var(--hw-navy); }
@@ -244,9 +244,13 @@
 }
 
 /* Insurance strip */
-.hw .bcv { padding: 18px 20px; border-radius: 20px; background: var(--hw-stone); }
-.hw .bcv-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 6px 16px; margin-bottom: 10px; }
-.hw .bcv-head strong { font-family: var(--hw-head); font-weight: 800; font-size: 17px; color: var(--hw-navy); }
+.hw .bcv { padding: clamp(20px, 3vw, 28px); border-radius: 24px; background: var(--hw-stone); }
+.hw .bcv-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 14px 24px; margin-bottom: 14px; }
+.hw .bcv-head > div:first-child { flex: 1 1 300px; min-width: 0; }
+.hw .bcv-head strong { display: block; font-family: var(--hw-head); font-weight: 800; font-size: 21px; color: var(--hw-navy); }
+.hw .bcv-head p { margin-top: 4px; font-size: 15.5px; line-height: 1.55; color: var(--hw-body); }
+.hw .bcv-ctas { display: flex; flex-wrap: wrap; gap: 10px; }
+@media (max-width: 640px) { .hw .bcv-ctas, .hw .bcv-ctas .btn { width: 100%; } }
 .hw .bcv .payer { height: 48px; }
 .hw .bcv .payer img { height: 30px; border-radius: 0; }
 
@@ -281,7 +285,7 @@
 .hw .bp-layout > article, .hw .bp-content, .hw .bcv, .hw .bpg { min-width: 0; }
 @media (max-width: 1080px) { .hw .bp-layout { grid-template-columns: minmax(0, 1fr); } }
 
-/* ===== Blog archive — Corner Canyon pattern (2026-11-16) ===== */
+/* ===== Blog archive (2026-11-16) ===== */
 .hw .ba-hero { background: #fff; padding: clamp(28px, 3.5vw, 48px) 0 clamp(36px, 5vw, 56px); }
 .hw .ba-hero-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: clamp(24px, 4vw, 56px); align-items: center; }
 @media (min-width: 1000px) { .hw .ba-hero-grid { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } }
@@ -357,3 +361,18 @@
 @media (min-width: 641px) {
   .hw .bc-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
 }
+
+/* Key Takeaways (Recovery Reach format) */
+.hw .bkt { margin: 0 0 2rem; padding: clamp(20px, 3vw, 28px); border-radius: 24px; background: var(--hw-mist); border-left: 5px solid var(--hw-bright); }
+.hw .bkt-h { font-family: var(--hw-head); font-weight: 800; font-size: 22px; line-height: 1.25; color: var(--hw-navy); margin: 0 0 12px; }
+.hw .bkt ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+.hw .bkt li { display: flex; gap: 10px; align-items: flex-start; font-size: 16.5px; line-height: 1.55; color: var(--hw-body); text-wrap: pretty; }
+.hw .bkt .sv-tick { margin-top: 3px; }
+
+/* Inline citations + numbered sources */
+.hw sup.cite { font-size: 0.68em; line-height: 0; margin-left: 1px; }
+.hw sup.cite a { padding: 0 2px; font-weight: 700; color: var(--hw-bright); text-decoration: none; }
+.hw sup.cite a:hover { text-decoration: underline; }
+.hw .bp-sources li { scroll-margin-top: 120px; }
+.hw .bp-sources li:target { background: var(--hw-mist); border-radius: 6px; }
+.hw .bp-sources li::marker { font-weight: 700; color: var(--hw-navy); }

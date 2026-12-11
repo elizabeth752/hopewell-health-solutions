@@ -1,5 +1,5 @@
 ---
-// Care options carousel (Corner Canyon BlogPrograms, Hopewell version): real program photos, where each meets, and a
+// Care options carousel (Hopewell version): real program photos, where each meets, and a
 // link to the page. The program that fits the post goes first. Desktop scrolls sideways with arrow buttons; phones
 // get compact stacked rows (no swipe pager).
 interface Props { first?: string; heading?: string }
@@ -36,4 +36,9 @@ const list = [...LIST].sort((a, b) => (a.k === first ? -1 : b.k === first ? 1 : 
     const t = r.querySelector<HTMLElement>(".bpg-track")!;
     r.querySelectorAll<HTMLButtonElement>("[data-dir]").forEach((b) => b.addEventListener("click", () => t.scrollBy({ left: Number(b.dataset.dir) * t.clientWidth * 0.8, behavior: "smooth" })));
   });
+  // Touch screens have no hover: a card gets its hover look while it crosses the middle of the screen.
+  if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => e.target.classList.toggle("is-active", e.isIntersecting)), { rootMargin: "-45% 0px -45% 0px" });
+    document.querySelectorAll(".bpg-card").forEach((c) => io.observe(c));
+  }
 </script>
