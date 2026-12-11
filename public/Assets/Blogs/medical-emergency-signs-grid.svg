@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="mesgtitle mesgdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="mesgtitle">Signs of a medical emergency after cocaine and alcohol use</title>
+  <desc id="mesgdesc">Call 911 right away if someone who has used cocaine and alcohol has a seizure, a racing or uneven heartbeat, chest pain or pressure, a sudden severe headache or trouble speaking, overheating, or slow or stopped breathing. Stay with the person until help arrives.</desc>
+  <rect width="900" height="640" fill="#ffffff"/>
+
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">Signs of a Medical Emergency</text>
+  <text x="450" y="60" text-anchor="middle" font-size="13" fill="#5a6b7a">After using cocaine and alcohol together</text>
+
+  <!-- 911 banner -->
+  <rect x="40" y="78" width="820" height="52" rx="12" fill="#fff3e6" stroke="#e9b26b" stroke-width="1.5"/>
+  <text x="450" y="111" text-anchor="middle" font-size="16" font-weight="700" fill="#5c3a10">CALL 911 RIGHT AWAY IF YOU SEE ANY OF THESE SIGNS</text>
+
+  <!-- Grid: 3 cols x 2 rows, card 260x170, gap 20, start x=40 y=150 -->
+  <!-- Card 1: Seizure -->
+  <rect x="40" y="150" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="170" cy="200" r="30" fill="#e9b26b"/>
+  <polyline points="178,180 160,205 172,205 162,222 184,197 172,197 180,180" fill="#ffffff"/>
+  <text x="170" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">A seizure</text>
+
+  <!-- Card 2: racing/uneven heartbeat -->
+  <rect x="320" y="150" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="450" cy="200" r="30" fill="#e9b26b"/>
+  <polyline points="432,200 440,200 445,188 452,212 458,200 468,200" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="450" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">A racing, pounding, or</text>
+  <text x="450" y="260" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">uneven heartbeat</text>
+
+  <!-- Card 3: chest pain/pressure -->
+  <rect x="600" y="150" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="730" cy="200" r="30" fill="#e9b26b"/>
+  <rect x="722" y="184" width="16" height="32" rx="3" fill="#ffffff"/>
+  <rect x="714" y="192" width="32" height="16" rx="3" fill="#ffffff"/>
+  <text x="730" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Chest pain or pressure</text>
+  <text x="730" y="260" text-anchor="middle" font-size="13" fill="#5a6b7a">can feel like a heart attack</text>
+
+  <!-- Card 4: sudden severe headache, weakness, trouble speaking -->
+  <rect x="40" y="360" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="170" cy="410" r="30" fill="#e9b26b"/>
+  <path d="M170,388 L190,426 L150,426 Z" fill="#ffffff"/>
+  <rect x="166" y="398" width="8" height="16" rx="3" fill="#e9b26b"/>
+  <circle cx="170" cy="420" r="4" fill="#e9b26b"/>
+  <text x="170" y="462" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Sudden severe headache,</text>
+  <text x="170" y="482" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">weakness, or trouble speaking</text>
+
+  <!-- Card 5: overheating -->
+  <rect x="320" y="360" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="450" cy="410" r="30" fill="#e9b26b"/>
+  <rect x="444" y="388" width="12" height="28" rx="6" fill="#ffffff"/>
+  <circle cx="450" cy="420" r="10" fill="#ffffff"/>
+  <text x="450" y="462" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Overheating or a very</text>
+  <text x="450" y="482" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">high body temperature</text>
+
+  <!-- Card 6: slow/stopped breathing -->
+  <rect x="600" y="360" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="730" cy="410" r="30" fill="#e9b26b"/>
+  <path d="M712,398 C718,392 722,404 728,398 C734,392 738,404 744,398" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M712,410 C718,404 722,416 728,410 C734,404 738,416 744,410" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M712,422 C718,416 722,428 728,422 C734,416 738,428 744,422" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text x="730" y="462" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Slow or stopped breathing,</text>
+  <text x="730" y="482" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">or being hard to wake</text>
+
+  <text x="450" y="580" text-anchor="middle" font-size="14" fill="#001d37">Stay with the person until help arrives.</text>
+  <text x="450" y="602" text-anchor="middle" font-size="14" fill="#001d37">For thoughts of suicide or self-harm, call or text <tspan font-weight="700">988</tspan>.</text>
+</svg>

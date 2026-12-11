@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 560" role="img" aria-labelledby="cartitle cardesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="cartitle">Cardiac arrest was more common when alcohol was involved</title>
+  <desc id="cardesc">Among 199 adults treated for drug overdose at two emergency departments, cardiac arrest happened in 0.67% of those who used cocaine alone (1 of 150) compared with 6.1% of those who used cocaine and alcohol together (3 of 49).</desc>
+  <rect width="800" height="560" fill="#ffffff"/>
+
+  <text x="400" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">Cardiac Arrest Was More Common</text>
+  <text x="400" y="62" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">When Alcohol Was Involved</text>
+  <text x="400" y="88" text-anchor="middle" font-size="13" fill="#5a6b7a">199 adults treated for drug overdose at two emergency departments</text>
+
+  <!-- Axis -->
+  <line x1="150" y1="460" x2="650" y2="460" stroke="#9fb6ce" stroke-width="1"/>
+
+  <!-- Bar A: cocaine alone, 0.67%, height scaled to 300px max at 7% -->
+  <!-- height = 0.67/7*300 = 28.7 -->
+  <rect x="245" y="431" width="110" height="29" fill="#1b3e63"/>
+  <circle cx="300" cy="368" r="22" fill="#1b3e63"/>
+  <polyline points="288,368 295,368 299,360 304,376 309,368 312,368" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="300" y="412" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">0.67%</text>
+  <text x="300" y="488" text-anchor="middle" font-size="14" font-weight="700" fill="#001d37">Cocaine alone</text>
+  <text x="300" y="506" text-anchor="middle" font-size="12" fill="#5a6b7a">1 of 150 patients</text>
+
+  <!-- Bar B: cocaine + alcohol, 6.1%, height = 6.1/7*300 = 261 -->
+  <rect x="445" y="199" width="110" height="261" fill="#b6863c"/>
+  <circle cx="500" cy="166" r="24" fill="#b6863c"/>
+  <polyline points="486,166 494,166 499,156 505,176 511,166 517,166" fill="none" stroke="#ffffff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="500" y="226" text-anchor="middle" font-size="19" font-weight="700" fill="#ffffff">6.1%</text>
+  <text x="500" y="488" text-anchor="middle" font-size="14" font-weight="700" fill="#001d37">Cocaine + alcohol</text>
+  <text x="500" y="506" text-anchor="middle" font-size="12" fill="#5a6b7a">3 of 49 patients</text>
+
+  <text x="400" y="534" text-anchor="middle" font-size="13" fill="#5a6b7a">Cardiac arrest: when the heart suddenly stops pumping</text>
+  <text x="400" y="552" text-anchor="middle" font-size="11" font-style="italic" fill="#5a6b7a">Source: Shastry et al., Academic Emergency Medicine, 2023</text>
+</svg>

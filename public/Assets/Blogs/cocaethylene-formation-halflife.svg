@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="cfhtitle cfhdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="cfhtitle">How cocaine and alcohol become a third drug</title>
+  <desc id="cfhdesc">Cocaine and alcohol combine in the liver to form cocaethylene. A duration comparison shows cocaine's half-life of about 45 to 90 minutes versus cocaethylene's half-life of about 144 minutes, nearly twice as long.</desc>
+  <rect width="900" height="540" fill="#ffffff"/>
+
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">How Cocaine and Alcohol Become a Third Drug</text>
+  <text x="450" y="62" text-anchor="middle" font-size="14" fill="#5a6b7a">The liver combines them into cocaethylene, which stays active longer than cocaine alone</text>
+
+  <!-- Cocaine icon -->
+  <circle cx="130" cy="170" r="46" fill="#1b3e63"/>
+  <polyline points="138,142 118,172 134,172 122,198 150,166 134,166 146,142" fill="#ffffff"/>
+  <text x="130" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Cocaine</text>
+
+  <text x="205" y="180" text-anchor="middle" font-size="30" font-weight="700" fill="#001d37">+</text>
+
+  <!-- Alcohol icon -->
+  <circle cx="300" cy="170" r="46" fill="#b6863c"/>
+  <path d="M300,140 L318,172 A20,20 0 1 1 282,172 Z" fill="#ffffff"/>
+  <text x="300" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Alcohol</text>
+
+  <!-- Arrow 1 -->
+  <line x1="356" y1="170" x2="438" y2="170" stroke="#5a6b7a" stroke-width="3"/>
+  <polygon points="438,170 424,161 424,179" fill="#5a6b7a"/>
+  <text x="397" y="150" text-anchor="middle" font-size="12" fill="#5a6b7a">in the body</text>
+  <text x="397" y="200" text-anchor="middle" font-size="12" fill="#5a6b7a">together</text>
+
+  <!-- Liver box -->
+  <rect x="448" y="100" width="190" height="140" rx="18" fill="#f5f2eb" stroke="#1b3e63" stroke-width="2"/>
+  <path d="M543,130 C575,130 598,152 598,178 C598,202 578,220 548,218 C526,216 508,202 500,182 C494,166 498,148 514,138 C522,133 533,130 543,130 Z" fill="#cfe0c8" stroke="#265489" stroke-width="2"/>
+  <text x="543" y="182" text-anchor="middle" font-size="13" font-weight="700" fill="#265489">LIVER</text>
+
+  <!-- Arrow 2 -->
+  <line x1="648" y1="170" x2="722" y2="170" stroke="#5a6b7a" stroke-width="3"/>
+  <polygon points="722,170 708,161 708,179" fill="#5a6b7a"/>
+  <text x="685" y="150" text-anchor="middle" font-size="12" fill="#5a6b7a">makes</text>
+
+  <!-- Cocaethylene icon -->
+  <circle cx="800" cy="170" r="52" fill="#1b3e63" stroke="#b6863c" stroke-width="3"/>
+  <circle cx="800" cy="170" r="30" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <circle cx="800" cy="170" r="6" fill="#ffffff"/>
+  <text x="800" y="246" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Cocaethylene</text>
+  <text x="800" y="264" text-anchor="middle" font-size="12" fill="#5a6b7a">a third, new drug</text>
+
+  <!-- Duration comparison -->
+  <text x="450" y="320" text-anchor="middle" font-size="17" font-weight="700" fill="#001d37">Which One Lasts Longer in the Body?</text>
+  <text x="450" y="340" text-anchor="middle" font-size="13" fill="#5a6b7a">Time for the body to clear half of each substance</text>
+
+  <!-- Bar baseline -->
+  <line x1="230" y1="380" x2="230" y2="470" stroke="#9fb6ce" stroke-width="1"/>
+  <line x1="230" y1="470" x2="790" y2="470" stroke="#9fb6ce" stroke-width="1"/>
+
+  <!-- Cocaine bar: 45-90 min, midpoint ~68 shown; scale 1 min = 3.5px from baseline x=230 -->
+  <text x="236" y="400" font-size="14" font-weight="700" fill="#001d37">Cocaine</text>
+  <rect x="236" y="406" width="245" height="26" rx="6" fill="#1b3e63"/>
+  <text x="491" y="424" font-size="13" fill="#001d37">about 45&#8211;90 minutes</text>
+
+  <!-- Cocaethylene bar: 144 min; 144*3.5=504 -->
+  <text x="236" y="446" font-size="14" font-weight="700" fill="#001d37">Cocaethylene</text>
+  <rect x="236" y="452" width="504" height="26" rx="6" fill="#b6863c"/>
+  <text x="750" y="470" font-size="13" font-weight="700" fill="#001d37">about 144 minutes</text>
+
+  <text x="450" y="505" text-anchor="middle" font-size="13" fill="#5a6b7a">Cocaethylene keeps acting on the heart for nearly twice as long as cocaine alone</text>
+  <text x="450" y="525" text-anchor="middle" font-size="11" font-style="italic" fill="#5a6b7a">Source: Shastry et al., Academic Emergency Medicine, 2023</text>
+</svg>
