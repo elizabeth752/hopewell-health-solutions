@@ -16,6 +16,7 @@ import Locations from "../../components/hw/Locations.astro";
 import Team from "../../components/hw/Team.astro";
 import Faq from "../../components/hw/Faq.astro";
 import Split from "../../components/programs/Split.astro";
+import GraphicBand from "../../components/programs/GraphicBand.astro";
 import ReadMore from "../../components/programs/ReadMore.astro";
 import MedOneVisit from "../../components/programs/graphics/MedOneVisit.astro";
 import MedCycle from "../../components/programs/graphics/MedCycle.astro";
@@ -126,8 +127,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
 
 
     <!-- 4. Who it's for -->
-    <Split heading="What is medication management?">
-      <MedCycle slot="media" />
+    <Split heading="What is medication management?" img="/Assets/evaluation-session.webp" alt="A psychiatric medication management visit at Hopewell Health Solutions" whole>
       <p class="pg-lede"><strong>Psychiatric care, built around you.</strong> Medication management is <a class='inl' href='/post/what-is-medication-management-a-comprehensive-guide-to-effective-treatment/'>ongoing psychiatric care</a> that meets each person where they are.</p>
       <CheckList icon="check" items={[
         "A thorough evaluation and an accurate diagnosis",
@@ -192,6 +192,10 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
     <Quote text="Providers who make sure you “leave with zero questions.”" cite="From a Google review of our medication management care" img={P + "south-glastonbury-waiting-room.webp"} />
 
     <!-- 6. Team, by location -->
+    <GraphicBand heading="How Medication Management Works" tone="white">
+      <MedCycle />
+    </GraphicBand>
+
     <Team heading="Our Psychiatric Providers" lede="Board-certified psychiatric nurse practitioners and physician assistants." slugs={["tracy-sibley-pmhnp-bc-aprn", "christina-lindsay-pmhnp-bc-aprn", "linda-scillia-pmhnp-bc-aprn", "ana-arroyo-aprn-pmhnp-bc", "chris-patenaude-pa", "katherine-salvador-pa-c"]} tone="white" />
     <Prose blocks={whoBlocks.slice(2)} startTone={1} />
 

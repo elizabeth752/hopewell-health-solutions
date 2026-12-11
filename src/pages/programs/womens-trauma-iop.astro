@@ -18,6 +18,7 @@ import Team from "../../components/hw/Team.astro";
 import Faq from "../../components/hw/Faq.astro";
 import Prose from "../../components/seo/Prose.astro";
 import Split from "../../components/programs/Split.astro";
+import GraphicBand from "../../components/programs/GraphicBand.astro";
 import ReadMore from "../../components/programs/ReadMore.astro";
 import CheckList from "../../components/programs/CheckList.astro";
 import TraumaDefined from "../../components/programs/graphics/TraumaDefined.astro";
@@ -127,8 +128,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
 
 
     <!-- 4. Who it's for -->
-    <Split heading="What is trauma?" reverse tone="white">
-      <TraumaDefined slot="media" />
+    <Split heading="What is trauma?" reverse tone="white" img="/Assets/hhs-2026/womens-trauma-group-2026.webp" alt="A Women’s Trauma IOP group at Hopewell Health Solutions in Glastonbury, CT" whole>
       <p class="pg-lede"><strong>Understanding it is the first step.</strong> Trauma follows experiences that feel emotionally or physically harmful or life-threatening, and its effects can last.</p>
       <CheckList icon="heart" items={[
         "It can come from <strong>a single event</strong>, or <strong>a series of events or circumstances</strong>",
@@ -165,6 +165,10 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
     </IconCards>
 
     <!-- 6. Team -->
+    <GraphicBand heading="Understanding Trauma" tone="white">
+      <TraumaDefined />
+    </GraphicBand>
+
     <Team heading="Trauma-Informed Clinicians" lede="EMDR, DBT and somatic care from a woman-led team." slugs={["teesha-huertas-lcsw", "christina-lindsay-pmhnp-bc-aprn", "chelsey-micciche-lpc", "kaitlyn-czapiga-lmsw", "traci-schneider-maatc-lpc-a-atr-p", "dori-bessette-crail-lmft", "erica-schwartz-lcat"]} tone="white" />
 
     <!-- 7. Testimonials -->

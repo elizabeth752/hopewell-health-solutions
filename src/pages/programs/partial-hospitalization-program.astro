@@ -17,6 +17,7 @@ import Team from "../../components/hw/Team.astro";
 import Faq from "../../components/hw/Faq.astro";
 import ClosingCta from "../../components/hw/ClosingCta.astro";
 import Split from "../../components/programs/Split.astro";
+import GraphicBand from "../../components/programs/GraphicBand.astro";
 import ReadMore from "../../components/programs/ReadMore.astro";
 import PhpPath from "../../components/programs/graphics/PhpPath.astro";
 import PhpGoals from "../../components/programs/graphics/PhpGoals.astro";
@@ -119,8 +120,7 @@ const stories = STORIES.filter((v) => ["7ISgjKEBoZo", "uIlSCS7clwE", "S_CyYMDqEi
     </ServiceHero>
     <Creds />
 
-    <Split heading="What is a Partial Hospitalization Program?">
-      <PhpWhat slot="media" />
+    <Split heading="What is a Partial Hospitalization Program?" img="/Assets/hhs-2026/php-room-2026.webp" alt="The partial hospitalization program room at Hopewell’s Glastonbury, CT office" whole>
       <p class="pg-lede"><strong>A higher level of care, without an overnight stay.</strong> PHP is for those needing more support than outpatient therapy, but not requiring inpatient hospitalization.</p>
       <CheckList icon="check" items={[
         "Concierge, customized, comprehensive, structured treatment for several hours daily",
@@ -236,6 +236,10 @@ const stories = STORIES.filter((v) => ["7ISgjKEBoZo", "uIlSCS7clwE", "S_CyYMDqEi
     <Quote text="“A safe place to heal and rebuild.”" cite="Our PHP is a concierge wellness service customized to you, a targeted program that propels you toward health, on your terms." img={P + "group-room-bright.webp"} />
 
     <IconCards heading="Why people choose Hopewell for PHP" lede="Why families choose Hopewell." items={unique} tone="stone" />
+
+    <GraphicBand heading="How PHP Works" tone="white">
+      <PhpWhat />
+    </GraphicBand>
 
     <ModalitiesOutcomes mHeading="Modalities used in our PHP" modalities={modalities} outcomes={outcomes} note="Plus other holistic options and <a class='inl' href='/programs/medication-management/'>medication management</a>." tone="white" />
 

@@ -23,6 +23,7 @@ import Team from "../../components/hw/Team.astro";
 import Faq from "../../components/hw/Faq.astro";
 import ClosingCta from "../../components/hw/ClosingCta.astro";
 import Split from "../../components/programs/Split.astro";
+import GraphicBand from "../../components/programs/GraphicBand.astro";
 import ReadMore from "../../components/programs/ReadMore.astro";
 import TweenWhy from "../../components/programs/graphics/TweenWhy.astro";
 import CheckList from "../../components/programs/CheckList.astro";
@@ -150,8 +151,7 @@ const clientStories = ["awy7nfDgC0k", "x6R6XOZmxUQ", "uIlSCS7clwE"].map((id) => 
     </ServiceHero>
     <Creds />
 
-    <Split heading="Why a tween IOP?">
-      <TweenWhy slot="media" />
+    <Split heading="Why a tween IOP?" img="/Assets/hhs-2026/tween-iop-team-2026.webp" alt="Members of Hopewell’s tween IOP team in the South Glastonbury group room" pos="center 35%" whole>
       <p class="pg-lede"><strong>Kids 8–12 need different care than teens.</strong> A 9-year-old with school anxiety doesn’t need the same group as a 16-year-old, so our tween IOP is its own program.</p>
       <CheckList icon="heart" items={[
         "Age-matched groups and <a class='inl' href='/treatment-methods/therapeutic-treatments/'>play- and skills-based activities</a>",
@@ -228,6 +228,10 @@ const clientStories = ["awy7nfDgC0k", "x6R6XOZmxUQ", "uIlSCS7clwE"].map((id) => 
     <VideoDialog />
 
     <NewsVideos heading="Helping children, in the news" lede="Connecticut news outlets turn to our clinicians for guidance on children’s mental health and <a class='inl' href='/post/how-to-help-your-kids-during-a-mental-health-crisis/'>what parents can do at home</a>." videos={news} tone="white" />
+
+    <GraphicBand heading="Why a Tween IOP Helps" tone="white">
+      <TweenWhy />
+    </GraphicBand>
 
     <ModalitiesOutcomes modalities={modalities} oHeading="Skills your child will build" oLede="During the 8–12 week group IOP, your child works with a board-certified, multidisciplinary team, psychologists, psychiatric providers, and therapists, to strengthen:" outcomes={outcomes} note="Plus <a class='inl' href='/programs/medication-management/'>medication management</a> &amp; additional <a class='inl' href='/treatment-methods/therapeutic-treatments/'>therapeutic treatments</a>." tone="stone" />
 

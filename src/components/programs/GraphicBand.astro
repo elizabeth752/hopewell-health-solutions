@@ -1,0 +1,13 @@
+---
+// A program page's explainer graphic on its own band (client 2026-12-11, via TJ: "photos higher on the page and the
+// graphs / chart visuals shifted down"). The first Split under the hero now shows the page photo; the graphic that
+// used to sit there comes down here, centred, with a short heading. Styles: programs.css (.pg-gband).
+interface Props { heading: string; tone?: "white" | "stone" | "mist"; id?: string }
+const { heading, tone = "white", id } = Astro.props;
+---
+<section class={`section is-${tone} pg-gband`} id={id}>
+  <div class="container">
+    <h2 set:html={heading} />
+    <div class="pg-gband-fig"><slot /></div>
+  </div>
+</section>

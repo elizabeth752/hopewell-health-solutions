@@ -20,6 +20,7 @@ import Team from "../../components/hw/Team.astro";
 import Faq from "../../components/hw/Faq.astro";
 import ClosingCta from "../../components/hw/ClosingCta.astro";
 import Split from "../../components/programs/Split.astro";
+import GraphicBand from "../../components/programs/GraphicBand.astro";
 import ReadMore from "../../components/programs/ReadMore.astro";
 import TeenInPerson from "../../components/programs/graphics/TeenInPerson.astro";
 import TeenFamily from "../../components/programs/graphics/TeenFamily.astro";
@@ -146,8 +147,28 @@ const serviceLd = { "@context": "https://schema.org", "@type": "MedicalTherapy",
     </ServiceHero>
     <Creds />
 
-    <Split heading="Evidence-based help for struggling teens &amp; families">
-      <TeenFamily slot="media" />
+    {/* Room tour, moved right under the hero (client 2026-12-11 via TJ: "they really like this section"). Same layout as the Tween IOP page. */}
+    {tour && (
+      <section class="section is-mist ti-tour">
+        <div class="container ti-grid">
+          <div>
+            <h2>Take a Look Inside</h2>
+            <p class="lede" style="margin-top:14px">Our clinicians show the comfy chairs, cozy blankets and thoughtful touches that make the teen and tween IOP space at our South Glastonbury office feel safe for teens.</p>
+            <ul class="ti-feats">
+              <li><Icon name="home" class="h-5 w-5" />A calm, comfortable group room</li>
+              <li><Icon name="users" class="h-5 w-5" />Small groups of teens the same age</li>
+              <li><Icon name="shield" class="h-5 w-5" />A safe space at 1420 Main St, South Glastonbury</li>
+            </ul>
+          </div>
+          <button type="button" class="vc-card ti-video" data-yt={tour.yt} data-title={tour.title} data-vertical={tour.vertical ? "1" : undefined} aria-label={`Play: ${tour.title}`}>
+            <span class="vc-poster"><img src={`/Assets/videos/${tour.img}.webp`} alt="" width="1280" height="720" loading="lazy" /><span class="vc-play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></span>
+            <span class="vc-body"><span class="vc-name">Room tour · {tour.len}</span><span class="vc-desc">{tour.desc}</span></span>
+          </button>
+        </div>
+      </section>
+    )}
+
+    <Split heading="Evidence-based help for struggling teens &amp; families" img="/Assets/hhs-2026/teen-iop-team-2026.webp" alt="Members of Hopewell’s teen IOP team in the South Glastonbury group room" img2="/Assets/hhs-2026/teen-iop-group-2026.webp" alt2="A teen IOP skills group at Hopewell’s South Glastonbury office">
       <p class="pg-lede"><strong>Now accepting patients.</strong> Hopewell’s teen IOP was created so parents and teens can receive evidence-based treatment for lifelong mental health and recovery.</p>
       <CheckList icon="check" items={[
         "Since COVID-19, we’ve seen exponential levels of <a class='inl' href='/what-we-treat/anxiety/'>anxiety</a>, <a class='inl' href='/what-we-treat/depression/'>depression</a>, self-harm, school refusal, and maladaptive behaviors in adolescents",
@@ -215,26 +236,6 @@ const serviceLd = { "@context": "https://schema.org", "@type": "MedicalTherapy",
 
     <VideoCarousel videos={stories} mode="grid" tone="navy" heading="Hear From Teens &amp; Families" lede="A former Teen IOP client and his mom share what changed at home and at school." link={{ href: "/testimonials/", label: "All client stories" }} />
 
-    {/* The room tour is its own section, not part of the client stories (user 2026-11-18), same layout as the Tween IOP page. */}
-    {tour && (
-      <section class="section is-white ti-tour">
-        <div class="container ti-grid">
-          <div>
-            <h2>Take a Look Inside</h2>
-            <p class="lede" style="margin-top:14px">Our clinicians show the comfy chairs, cozy blankets and thoughtful touches that make the teen and tween IOP space at our South Glastonbury office feel safe for teens.</p>
-            <ul class="ti-feats">
-              <li><Icon name="home" class="h-5 w-5" />A calm, comfortable group room</li>
-              <li><Icon name="users" class="h-5 w-5" />Small groups of teens the same age</li>
-              <li><Icon name="shield" class="h-5 w-5" />A safe space at 1420 Main St, South Glastonbury</li>
-            </ul>
-          </div>
-          <button type="button" class="vc-card ti-video" data-yt={tour.yt} data-title={tour.title} data-vertical={tour.vertical ? "1" : undefined} aria-label={`Play: ${tour.title}`}>
-            <span class="vc-poster"><img src={`/Assets/videos/${tour.img}.webp`} alt="" width="1280" height="720" loading="lazy" /><span class="vc-play"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M8 5.5v13l11-6.5z" fill="#fff"/></svg></span></span>
-            <span class="vc-body"><span class="vc-name">Room tour · {tour.len}</span><span class="vc-desc">{tour.desc}</span></span>
-          </button>
-        </div>
-      </section>
-    )}
 
     <NewsVideos heading="Teen mental health, in the news" lede="Connecticut news outlets turn to our clinicians for guidance on the teen mental health crisis and <a class='inl' href='/post/how-to-help-your-kids-during-a-mental-health-crisis/'>what parents can do</a>." videos={news} tone="white" />
 
@@ -252,6 +253,10 @@ const serviceLd = { "@context": "https://schema.org", "@type": "MedicalTherapy",
         </div>
       </div>
     </section>
+
+    <GraphicBand heading="How Families Take Part" tone="white">
+      <TeenFamily />
+    </GraphicBand>
 
     <ModalitiesOutcomes modalities={modalities} oHeading="Skills your teen will build" oLede="During the 8–12 week group IOP, your teen collaborates with a board-certified, multidisciplinary team, psychologists, psychiatric providers, and therapists, to strengthen:" outcomes={outcomes} note="Plus <a class='inl' href='/programs/medication-management/'>medication management</a>, <a class='inl' href='/programs/counseling/'>individual counseling</a> &amp; additional <a class='inl' href='/treatment-methods/therapeutic-treatments/'>therapeutic treatments</a>." tone="stone" />
 
