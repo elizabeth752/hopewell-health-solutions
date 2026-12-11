@@ -49,18 +49,12 @@
 // gray-area-drinking-how-much-is-too-much, zero exceptions) — used `teesha-huertas-lcsw` here
 // too.
 //
-// ⚠️ Hero image: NOT YET SUPPLIED. Checked the "HHS - Articles Graphic Files" Drive folder
-// (id 1f0kF7YXvVPJWqIql1SuQ16OZ0tRdp3jy) by title match and by listing its full contents sorted
-// by recency — newest file in the folder is from 2026-08-25, well before this article, so
-// nothing is staged for it. Per the 2026-11-30 standing instruction
-// (hopewell_blog_hero_photo_sourcing memory), new ground-up Hopewell posts should NOT auto-
-// resolve to the generic placeholder without checking with Cristofer first — this is supposed
-// to be a stop-and-wait point, not a ship-and-flag one. Used the generic placeholder below ONLY
-// so this branch builds cleanly for review (heroImage feeds the BlogPosting schema's `image`
-// field with no null guard — leaving it unset produces broken schema, not just a missing
-// visual). DO NOT MERGE as-is: swap in a real featured photo (Drive-sourced or supplied
-// directly) before this ships, same as the gray-area-drinking post was held on this exact gate
-// until Cristofer supplied a file directly.
+// Hero image: Cristofer supplied "Cocaine and Alcohol Why the Combination Is So Risky (2).webp"
+// directly (same precedent as the gray-area-drinking post — a Cristofer-supplied file is
+// treated the same as a Drive-sourced one once it's in hand, no need to re-check the "HHS -
+// Articles Graphic Files" folder). Source file was already exactly 1200x620, this site's hero
+// convention — re-encoded straight across as WebP (quality 82), no crop needed. Saved at
+// public/Assets/Blogs/cocaine-and-alcohol-why-the-combination-is-so-risky-hero.webp.
 //
 // Cannibalization check: grepped every post under src/data/posts/ for cocaine/cocaethylene/
 // stimulant/polysubstance overlap. Three hits (how-do-you-increase-dopamine-naturally,
@@ -113,9 +107,9 @@ export default {
   category: "Addiction & Recovery",
   excerpt:
     "Mixing cocaine and alcohol does more than add two risks together. The liver combines them into cocaethylene, a third drug that lasts longer than cocaine alone and can be harder on the heart. Learn the signs of a medical emergency, the added danger of fentanyl, and when IOP can help.",
-  heroImage: "/Assets/Comprehensive%20Tailored%20Care.webp",
+  heroImage: "/Assets/Blogs/cocaine-and-alcohol-why-the-combination-is-so-risky-hero.webp",
   heroAlt:
-    "A Hopewell Health Solutions clinician in a quiet, supportive conversation with a client in an outpatient setting",
+    "A smiling man and a clinician holding a clipboard talk together on a couch during an intake conversation",
   authorSlug: "kristine-a-schlichting-ph-d",
   reviewerSlug: "teesha-huertas-lcsw",
   datePublished: "2026-12-10",
