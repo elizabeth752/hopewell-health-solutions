@@ -20,6 +20,7 @@ import Team from "../../components/hw/Team.astro";
 import Faq from "../../components/hw/Faq.astro";
 import Prose from "../../components/seo/Prose.astro";
 import Split from "../../components/programs/Split.astro";
+import GraphicBand from "../../components/programs/GraphicBand.astro";
 import ReadMore from "../../components/programs/ReadMore.astro";
 import WomensCheckIn from "../../components/programs/graphics/WomensCheckIn.astro";
 import WomensLoad from "../../components/programs/graphics/WomensLoad.astro";
@@ -160,8 +161,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
 
 
     <!-- 4. Who this program is for -->
-    <Split heading="We understand the load women carry">
-      <WomensLoad slot="media" />
+    <Split heading="We understand the load women carry" img="/Assets/hhs-2026/womens-wellness-group-2026.webp" alt="A Women’s Wellness IOP group at Hopewell Health Solutions in Connecticut" whole>
       <p class="pg-lede"><strong>A space to pause, process &amp; heal.</strong> Between work, parenting, caregiving, relationships, and health concerns, it’s easy to lose your sense of self.</p>
       <CheckList icon="heart" items={[
         "A supportive, structured space where women can pause, process, and begin to heal",
@@ -237,6 +237,10 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
     </section>
 
     <Prose blocks={includesBlocks} startTone={1} />
+    <GraphicBand heading="The Load Women Carry" tone="white">
+      <WomensLoad />
+    </GraphicBand>
+
     <ModalitiesOutcomes modalities={modalities} outcomes={outcomes} oHeading="What we work on together" note="Plus <a class='inl' href='/programs/medication-management/'>medication management</a> &amp; additional <a class='inl' href='/treatment-methods/therapeutic-treatments/'>therapeutic treatments</a>." tone="white" />
     <Quote text="When we invest in women, we invest in our future." cite="Dr. Kristine Schlichting, Founder" img={P + "womens-wellness-circle-room.webp"} />
     <Prose blocks={westbrookBlocks} startTone={1} />

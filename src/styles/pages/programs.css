@@ -795,3 +795,13 @@
   .hw .pday-b { flex: none; display: grid; grid-template-columns: 34px minmax(0, 1fr); gap: 2px 12px; padding: 12px 14px; }
   .hw .pday-ico { grid-row: span 2; }
 }
+
+/* GraphicBand (2026-12-11): explainer graphic moved below the photos, centred under its heading. */
+.hw .pg-gband .container { display: grid; justify-items: center; gap: 28px; text-align: center; }
+.hw .pg-gband h2 { max-width: 760px; }
+.hw .pg-gband-fig { width: 100%; max-width: 720px; display: grid; }
+.hw .pg-gband-fig > .gx, .hw .pg-gband-fig > .iw { text-align: center; }
+/* Split `whole` (2026-12-11): show the whole photo at its own shape (group photos must not be cropped at the sides). */
+.hw .pg-split:has(.pg-media.is-whole) { align-items: center; }
+.hw .pg-media.is-whole > img, .hw[data-pgx] .pg-media.is-whole > img { height: auto; min-height: 0; aspect-ratio: auto; object-fit: contain; }
+.hw[data-pgx] .pg-media.is-whole { display: block; }

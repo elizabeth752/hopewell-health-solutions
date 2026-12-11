@@ -14,6 +14,7 @@ import Team from "../../components/hw/Team.astro";
 import Faq from "../../components/hw/Faq.astro";
 import ClosingCta from "../../components/hw/ClosingCta.astro";
 import Split from "../../components/programs/Split.astro";
+import GraphicBand from "../../components/programs/GraphicBand.astro";
 import BlogSelfCheck from "../../components/blog/BlogSelfCheck.astro";
 import ReadMore from "../../components/programs/ReadMore.astro";
 import DualRecovery from "../../components/programs/graphics/DualRecovery.astro";
@@ -98,8 +99,7 @@ const stories = STORIES.filter((v) => ["uIlSCS7clwE", "S_CyYMDqEio", "awy7nfDgC0
     </ServiceHero>
     <Creds />
 
-    <Split heading="What is an Adult Intensive Outpatient Program (IOP)?">
-      <AdultIopFit slot="media" />
+    <Split heading="What is an Adult Intensive Outpatient Program (IOP)?" img="/Assets/hhs-2026/adult-iop-team-lawn-2026.webp" alt="The Hopewell Health Solutions adult IOP team outside the Glastonbury, CT office" pos="center 60%" whole>
       <p class="pg-lede">An Adult IOP is a structured treatment plan for adults with mental health challenges who need <a class='inl' href='/post/iop-vs-outpatient-therapy-which-option-is-right-for-you/'>more support than weekly therapy</a> provides.</p>
       <CheckList icon="check" items={[
         "A higher level of care while you continue your daily life, work, school, and family",
@@ -183,6 +183,10 @@ const stories = STORIES.filter((v) => ["uIlSCS7clwE", "S_CyYMDqEio", "awy7nfDgC0
     <Quote text="Caring for your mental health is an act of strength, not weakness. You’ve carried a lot, you don’t have to carry it alone." img={P + "team-lawn-small.webp"} />
 
     <IconCards heading="What makes our program unique?" lede="Why families choose Hopewell." items={unique} />
+
+    <GraphicBand heading="Who the Adult IOP Helps" tone="white">
+      <AdultIopFit />
+    </GraphicBand>
 
     <ModalitiesOutcomes modalities={modalities} outcomes={outcomes} note="Plus <a class='inl' href='/programs/medication-management/'>medication management</a> and additional <a class='inl' href='/treatment-methods/therapeutic-treatments/'>therapeutic treatments</a>." />
 
