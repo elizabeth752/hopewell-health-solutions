@@ -221,10 +221,10 @@
 /* Care options carousel */
 .hw .bpg-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-bottom: 12px; }
 .hw .bpg-head strong { font-family: var(--hw-head); font-weight: 800; font-size: 21px; color: var(--hw-navy); }
-.hw .bpg-nav { display: flex; gap: 8px; }
-.hw .bpg-nav button { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--hw-line); background: #fff; color: var(--hw-navy); font-size: 18px; cursor: pointer; }
+.hw .bpg-nav { display: flex; gap: 8px; flex-shrink: 0; }
+.hw .bpg-nav button { width: 45px; height: 45px; border-radius: 50%; border: 1px solid var(--hw-line); background: #fff; color: var(--hw-navy); font-size: 18px; cursor: pointer; }
 .hw .bpg-nav button:hover { background: var(--hw-navy); color: #fff; }
-.hw .bpg-track { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; }
+.hw .bpg-track { list-style: none; margin: 0; padding: 0 0 6px; display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; scrollbar-width: none; -ms-overflow-style: none; }
 .hw .bpg-track::-webkit-scrollbar { display: none; }
 .hw .bpg-track li { flex: 0 0 240px; scroll-snap-align: start; }
 .hw .bpg-card { display: flex; flex-direction: column; height: 100%; overflow: hidden; border-radius: 18px; background: #fff; border: 1px solid var(--hw-line); text-decoration: none; transition: box-shadow .2s; }
@@ -234,13 +234,8 @@
 .hw .bpg-body strong { font-family: var(--hw-head); font-size: 16px; line-height: 1.25; color: var(--hw-navy); }
 .hw .bpg-body span { font-size: 14px; line-height: 1.45; color: var(--hw-body); }
 .hw .bpg-body small { font-family: var(--hw-head); font-weight: 700; font-size: 12.5px; color: var(--hw-bright); }
-@media (max-width: 640px) {
-  .hw .bpg-nav { display: none; }
-  .hw .bpg-track { flex-direction: column; overflow: visible; gap: 10px; }
-  .hw .bpg-track li { flex: none; }
-  .hw .bpg-track li:nth-child(n+5) { display: none; }
-  .hw .bpg-card { flex-direction: row; }
-  .hw .bpg-card img { width: 100px; aspect-ratio: auto; flex: none; }
+@media (max-width: 600px) {
+  .hw .bpg-track li { flex-basis: calc(100% - 2px); }
 }
 
 /* Insurance strip */

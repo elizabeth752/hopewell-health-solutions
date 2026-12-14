@@ -1,7 +1,7 @@
 ---
 // Care options carousel (Hopewell version): real program photos, where each meets, and a
-// link to the page. The program that fits the post goes first. Desktop scrolls sideways with arrow buttons; phones
-// get compact stacked rows (no swipe pager).
+// link to the page. The program that fits the post goes first. Self-moving carousel: one card every 4s, looping,
+// pauses on hover, focus and touch and while off-screen; prev/next arrows; one full card per view on phones.
 interface Props { first?: string; heading?: string }
 const { first, heading = "Explore care at Hopewell" } = Astro.props;
 const P = "/Assets/hhs-2026/";
@@ -34,7 +34,25 @@ const list = [...LIST].sort((a, b) => (a.k === first ? -1 : b.k === first ? 1 : 
 <script>
   document.querySelectorAll<HTMLElement>("[data-bpg]").forEach((r) => {
     const t = r.querySelector<HTMLElement>(".bpg-track")!;
-    r.querySelectorAll<HTMLButtonElement>("[data-dir]").forEach((b) => b.addEventListener("click", () => t.scrollBy({ left: Number(b.dataset.dir) * t.clientWidth * 0.8, behavior: "smooth" })));
+    const step = () => (t.firstElementChild as HTMLElement | null)?.offsetWidth ?? 240;
+    const gap = () => parseFloat(getComputedStyle(t).columnGap) || 14;
+    const atEnd = () => t.scrollLeft + t.clientWidth >= t.scrollWidth - 4;
+    const next = () => (atEnd() ? t.scrollTo({ left: 0, behavior: "smooth" }) : t.scrollBy({ left: step() + gap(), behavior: "smooth" }));
+    const prev = () => (t.scrollLeft <= 4 ? t.scrollTo({ left: t.scrollWidth, behavior: "smooth" }) : t.scrollBy({ left: -(step() + gap()), behavior: "smooth" }));
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    let timer: number | undefined;
+    let paused = false;
+    let visible = false;
+    const stop = () => { if (timer) { window.clearInterval(timer); timer = undefined; } };
+    const start = () => { stop(); if (!reduce && !paused && visible) timer = window.setInterval(next, 4000); };
+    r.querySelectorAll<HTMLButtonElement>("[data-dir]").forEach((b) => b.addEventListener("click", () => { (b.dataset.dir === "1" ? next : prev)(); start(); }));
+    r.addEventListener("mouseenter", () => { paused = true; stop(); });
+    r.addEventListener("mouseleave", () => { paused = false; start(); });
+    r.addEventListener("focusin", () => { paused = true; stop(); });
+    r.addEventListener("focusout", () => { paused = false; start(); });
+    t.addEventListener("touchstart", () => { paused = true; stop(); }, { passive: true });
+    t.addEventListener("touchend", () => { paused = false; window.setTimeout(start, 3000); }, { passive: true });
+    new IntersectionObserver(([e]) => { visible = e.isIntersecting; visible ? start() : stop(); }, { threshold: 0.4 }).observe(r);
   });
   // Touch screens have no hover: a card gets its hover look while it crosses the middle of the screen.
   if (window.matchMedia("(hover: none)").matches && "IntersectionObserver" in window) {
