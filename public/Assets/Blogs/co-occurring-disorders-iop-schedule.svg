@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1000 620" role="img" aria-labelledby="sctitle scdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="sctitle">Addiction and Substance Use IOP schedule at two Connecticut offices</title>
+  <desc id="scdesc">Westbrook offers evening groups Monday through Thursday, 5 to 8 PM. Downtown Glastonbury offers a morning group, 9 AM to 12 PM, and an evening group, 5 to 8 PM, Monday through Thursday. Each week combines individual therapy, group therapy, CBT, DBT skills, and life skills.</desc>
+  <rect width="1000" height="620" fill="#ffffff"/>
+
+  <text x="500" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">IOP Meets Where and When You Need It</text>
+  <text x="500" y="62" text-anchor="middle" font-size="14" fill="#5a6b7a">Monday through Thursday, three hours per session, at two Connecticut offices</text>
+
+  <!-- Westbrook card -->
+  <rect x="50" y="92" width="420" height="280" rx="16" fill="#f5f2eb" stroke="#e4ddd0" stroke-width="1.5"/>
+  <g transform="translate(100,148)">
+    <path d="M 0,-22 C 13,-22 22,-12 22,0 C 22,16 0,32 0,32 C 0,32 -22,16 -22,0 C -22,-12 -13,-22 0,-22 Z" fill="#1b3e63"/>
+    <circle cx="0" cy="-2" r="8" fill="#ffffff"/>
+  </g>
+  <text x="140" y="140" font-size="19" font-weight="700" fill="#001d37">Westbrook</text>
+  <text x="140" y="162" font-size="13" fill="#5a6b7a">70 Essex Road</text>
+
+  <line x1="80" y1="196" x2="440" y2="196" stroke="#e4ddd0" stroke-width="1.5"/>
+
+  <circle cx="100" cy="252" r="26" fill="none" stroke="#265489" stroke-width="2.4"/>
+  <line x1="100" y1="252" x2="100" y2="236" stroke="#265489" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="100" y1="252" x2="112" y2="258" stroke="#265489" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="140" y="246" font-size="16" font-weight="700" fill="#001d37">Mon&#8211;Thu</text>
+  <text x="140" y="268" font-size="14" fill="#001d37">5&#8211;8 PM, evening group</text>
+
+  <text x="100" y="320" font-size="12.5" font-style="italic" fill="#5a6b7a">Evening hours fit around</text>
+  <text x="100" y="340" font-size="12.5" font-style="italic" fill="#5a6b7a">work and family</text>
+
+  <!-- Downtown Glastonbury card -->
+  <rect x="530" y="92" width="420" height="280" rx="16" fill="#f5f2eb" stroke="#e4ddd0" stroke-width="1.5"/>
+  <g transform="translate(580,148)">
+    <path d="M 0,-22 C 13,-22 22,-12 22,0 C 22,16 0,32 0,32 C 0,32 -22,16 -22,0 C -22,-12 -13,-22 0,-22 Z" fill="#b6863c"/>
+    <circle cx="0" cy="-2" r="8" fill="#ffffff"/>
+  </g>
+  <text x="620" y="140" font-size="18" font-weight="700" fill="#001d37">Downtown Glastonbury</text>
+  <text x="620" y="162" font-size="13" fill="#5a6b7a">300 Hebron Avenue, Suite 203</text>
+
+  <line x1="560" y1="196" x2="920" y2="196" stroke="#e4ddd0" stroke-width="1.5"/>
+
+  <circle cx="580" cy="245" r="24" fill="none" stroke="#9c7132" stroke-width="2.4"/>
+  <line x1="580" y1="245" x2="580" y2="231" stroke="#9c7132" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="580" y1="245" x2="591" y2="250" stroke="#9c7132" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="618" y="240" font-size="15" font-weight="700" fill="#001d37">Mon&#8211;Thu</text>
+  <text x="618" y="260" font-size="13.5" fill="#001d37">9 AM&#8211;12 PM, morning group</text>
+
+  <circle cx="580" cy="312" r="24" fill="none" stroke="#9c7132" stroke-width="2.4"/>
+  <line x1="580" y1="312" x2="580" y2="298" stroke="#9c7132" stroke-width="2.4" stroke-linecap="round"/>
+  <line x1="580" y1="312" x2="591" y2="317" stroke="#9c7132" stroke-width="2.4" stroke-linecap="round"/>
+  <text x="618" y="307" font-size="15" font-weight="700" fill="#001d37">Mon&#8211;Thu</text>
+  <text x="618" y="327" font-size="13.5" fill="#001d37">5&#8211;8 PM, evening group</text>
+
+  <text x="580" y="356" font-size="12.5" font-style="italic" fill="#5a6b7a">Morning or evening, your choice</text>
+
+  <!-- Modality strip -->
+  <line x1="50" y1="400" x2="950" y2="400" stroke="#e4ddd0" stroke-width="1.5"/>
+  <text x="500" y="428" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1" fill="#b6863c">EACH WEEK COMBINES</text>
+
+  <!-- 1: Individual therapy -->
+  <circle cx="140" cy="490" r="34" fill="#ffffff" stroke="#265489" stroke-width="2.2"/>
+  <g transform="translate(140,490)">
+    <circle cx="0" cy="-8" r="8" fill="none" stroke="#265489" stroke-width="2.2"/>
+    <path d="M -13,14 C -13,2 13,2 13,14" fill="none" stroke="#265489" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text x="140" y="540" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">Individual</text>
+  <text x="140" y="556" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">therapy</text>
+
+  <!-- 2: Group therapy -->
+  <circle cx="320" cy="490" r="34" fill="#ffffff" stroke="#5c7c6b" stroke-width="2.2"/>
+  <g transform="translate(320,490)">
+    <circle cx="-10" cy="-8" r="6.5" fill="none" stroke="#5c7c6b" stroke-width="2"/>
+    <circle cx="10" cy="-8" r="6.5" fill="none" stroke="#5c7c6b" stroke-width="2"/>
+    <path d="M -19,13 C -19,3 -1,3 -1,13" fill="none" stroke="#5c7c6b" stroke-width="2" stroke-linecap="round"/>
+    <path d="M 1,13 C 1,3 19,3 19,13" fill="none" stroke="#5c7c6b" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="320" y="540" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">Group</text>
+  <text x="320" y="556" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">therapy</text>
+
+  <!-- 3: CBT -->
+  <circle cx="500" cy="490" r="34" fill="#ffffff" stroke="#9c7132" stroke-width="2.2"/>
+  <g transform="translate(500,490)">
+    <path d="M -2,-15 C -16,-15 -16,2 -6,4 C -8,10 -2,16 2,12 C 8,18 16,12 13,4 C 20,0 18,-13 8,-13 C 6,-18 -2,-20 -2,-15 Z" fill="none" stroke="#9c7132" stroke-width="2"/>
+  </g>
+  <text x="500" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">CBT</text>
+
+  <!-- 4: DBT -->
+  <circle cx="680" cy="490" r="34" fill="#ffffff" stroke="#1b3e63" stroke-width="2.2"/>
+  <g transform="translate(680,490)">
+    <path d="M 0,12 C -16,0 -14,-14 -4,-14 C 0,-14 0,-10 0,-10 C 0,-10 0,-14 4,-14 C 14,-14 16,0 0,12 Z" fill="none" stroke="#1b3e63" stroke-width="2" stroke-linejoin="round"/>
+  </g>
+  <text x="680" y="540" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">DBT</text>
+
+  <!-- 5: Life skills -->
+  <circle cx="860" cy="490" r="34" fill="#ffffff" stroke="#b6863c" stroke-width="2.2"/>
+  <g transform="translate(860,490)">
+    <rect x="-13" y="-10" width="26" height="20" rx="2" fill="none" stroke="#b6863c" stroke-width="2"/>
+    <line x1="-13" y1="-4" x2="13" y2="-4" stroke="#b6863c" stroke-width="2"/>
+    <line x1="-5" y1="-14" x2="-5" y2="-10" stroke="#b6863c" stroke-width="2" stroke-linecap="round"/>
+    <line x1="5" y1="-14" x2="5" y2="-10" stroke="#b6863c" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="860" y="540" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">Life</text>
+  <text x="860" y="556" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">skills</text>
+
+  <text x="500" y="598" text-anchor="middle" font-size="13" fill="#5a6b7a">Most people attend for 8 to 12 weeks, depending on their needs.</text>
+</svg>

@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 680" role="img" aria-labelledby="sgtitle sgdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="sgtitle">Seven signs you may be dealing with both</title>
+  <desc id="sgdesc">A grid of seven signs that anxiety or depression and substance use may be occurring together: drinking or using to calm worry or cope with low mood, worsening mood after use, failed attempts to cut back, withdrawal symptoms, and getting treatment for only one condition.</desc>
+  <rect width="900" height="680" fill="#ffffff"/>
+
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">Signs You May Be Dealing With Both</text>
+  <text x="450" y="62" text-anchor="middle" font-size="14" fill="#5a6b7a">Ask yourself whether any of these apply</text>
+
+  <!-- Card template: rounded card, icon circle + two-line text -->
+  <!-- Row 1 -->
+  <rect x="30" y="92" width="410" height="110" rx="14" fill="#f5f2eb" stroke="#e4ddd0" stroke-width="1.5"/>
+  <circle cx="100" cy="147" r="30" fill="#1b3e63"/>
+  <g transform="translate(100,147)"><path d="M -12,0 L -4,9 L 13,-11" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="150" y="140" font-size="15" font-weight="700" fill="#001d37">Drink or use to calm worry</text>
+  <text x="150" y="162" font-size="15" font-weight="700" fill="#001d37">or get through social situations</text>
+
+  <rect x="460" y="92" width="410" height="110" rx="14" fill="#f5f2eb" stroke="#e4ddd0" stroke-width="1.5"/>
+  <circle cx="530" cy="147" r="30" fill="#1b3e63"/>
+  <g transform="translate(530,147)"><path d="M -12,0 L -4,9 L 13,-11" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="580" y="140" font-size="15" font-weight="700" fill="#001d37">Use to escape sadness,</text>
+  <text x="580" y="162" font-size="15" font-weight="700" fill="#001d37">emptiness, or hopelessness</text>
+
+  <!-- Row 2 -->
+  <rect x="30" y="222" width="410" height="110" rx="14" fill="#f5f2eb" stroke="#e4ddd0" stroke-width="1.5"/>
+  <circle cx="100" cy="277" r="30" fill="#b6863c"/>
+  <g transform="translate(100,277)"><path d="M -12,0 L -4,9 L 13,-11" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="150" y="270" font-size="15" font-weight="700" fill="#001d37">Anxiety or mood gets worse</text>
+  <text x="150" y="292" font-size="15" font-weight="700" fill="#001d37">the day after drinking or using</text>
+
+  <rect x="460" y="222" width="410" height="110" rx="14" fill="#f5f2eb" stroke="#e4ddd0" stroke-width="1.5"/>
+  <circle cx="530" cy="277" r="30" fill="#b6863c"/>
+  <g transform="translate(530,277)"><path d="M -12,0 L -4,9 L 13,-11" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="580" y="270" font-size="15" font-weight="700" fill="#001d37">Tried to cut back, but stress</text>
+  <text x="580" y="292" font-size="15" font-weight="700" fill="#001d37">or low mood pulls you back</text>
+
+  <!-- Row 3 -->
+  <rect x="30" y="352" width="410" height="110" rx="14" fill="#f5f2eb" stroke="#e4ddd0" stroke-width="1.5"/>
+  <circle cx="100" cy="407" r="30" fill="#5c7c6b"/>
+  <g transform="translate(100,407)"><path d="M -12,0 L -4,9 L 13,-11" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="150" y="400" font-size="15" font-weight="700" fill="#001d37">Feel shaky, restless, or</text>
+  <text x="150" y="422" font-size="15" font-weight="700" fill="#001d37">unable to sleep without it</text>
+
+  <rect x="460" y="352" width="410" height="110" rx="14" fill="#f5f2eb" stroke="#e4ddd0" stroke-width="1.5"/>
+  <circle cx="530" cy="407" r="30" fill="#5c7c6b"/>
+  <g transform="translate(530,407)"><path d="M -12,0 L -4,9 L 13,-11" fill="none" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="580" y="400" font-size="15" font-weight="700" fill="#001d37">Got help for anxiety or</text>
+  <text x="580" y="422" font-size="15" font-weight="700" fill="#001d37">depression, but never asked</text>
+  <text x="580" y="444" font-size="15" font-weight="700" fill="#001d37">about substance use</text>
+
+  <!-- Row 4: full-width 7th card -->
+  <rect x="30" y="482" width="840" height="100" rx="14" fill="#001d37"/>
+  <circle cx="100" cy="532" r="30" fill="#ffffff"/>
+  <g transform="translate(100,532)"><path d="M -12,0 L -4,9 L 13,-11" fill="none" stroke="#001d37" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></g>
+  <text x="150" y="527" font-size="16" font-weight="700" fill="#ffffff">Finished substance use treatment, but</text>
+  <text x="150" y="550" font-size="16" font-weight="700" fill="#ffffff">anxiety or depression was never addressed</text>
+
+  <text x="450" y="614" text-anchor="middle" font-size="13" fill="#5a6b7a">These signs are not a diagnosis, but they are reasons to ask for an assessment that covers both.</text>
+</svg>
