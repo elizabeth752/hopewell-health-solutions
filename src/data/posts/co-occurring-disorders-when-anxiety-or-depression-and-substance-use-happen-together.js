@@ -50,19 +50,12 @@
 // clinical-specialty match here: her own providers.js `focus` list names "Substance use & co-occurring
 // disorders," "Depression," and "Anxiety" by name, which is exactly this article's subject.
 //
-// Hero image — BLOCKED, see PR description: searched the Drive "HHS - Articles Graphic Files" folder
-// per docs/hero-photo-sourcing convention and found one topically on-point candidate, "Co-Occurring
-// Disorders- When Mental Health and Substance Use Overlap.webp" (fileId
-// 1uB-4eKE_1aDqsN1KeGh6RQpJ2GhmtH9g) — a professional two-person therapy-session photo, visually
-// confirmed as a plausible match even though its filename doesn't exactly match this article's final
-// title (plausible earlier-draft title). Could not pull the binary bytes into this repo from this
-// session's tooling (Drive connector only renders/displays the image, doesn't expose a filesystem
-// path; WebFetch can't reach authenticated Drive URLs). Per the standing 2026-11-30 Hopewell rule,
-// new ground-up posts don't ship on a placeholder — using the sitewide generic placeholder
-// temporarily (same one used on the EPDS post) ONLY so schema.org `image` isn't broken, NOT as the
-// shipped hero. Swap `heroImage`/`heroAlt` below for the real Drive file once someone with binary
-// download access (e.g. Cristofer, or a session with Chrome/Drive-download access) pulls it in as
-// `public/Assets/Blogs/co-occurring-disorders-when-anxiety-or-depression-and-substance-use-happen-together-hero.webp`.
+// Hero image: Cristofer supplied "Co-Occurring Disorders When Anxiety or Depression and
+// Substance Use Happen Together.webp" directly (same precedent as the gray-area-drinking and
+// cocaine/alcohol posts — a Cristofer-supplied file is treated the same as a Drive-sourced one
+// once it's in hand). Source file was already exactly 1200x620, this site's hero convention —
+// re-encoded straight across as WebP (quality 82), no crop needed. Saved at
+// public/Assets/Blogs/co-occurring-disorders-when-anxiety-or-depression-and-substance-use-happen-together-hero.webp.
 //
 // Cannibalization check: grepped every post under src/data/posts/ for co-occurring/dual diagnosis/
 // anxiety+depression+substance-use overlap. No existing post has co-occurring disorders / dual
@@ -112,8 +105,10 @@ export default {
   category: "Addiction & Recovery",
   excerpt:
     "Anxiety or depression and substance use often show up together, and each can make the other worse. Learn what co-occurring disorders are, the signs of a dual diagnosis, and how IOP in Westbrook and Downtown Glastonbury treats both at the same time.",
-  heroImage: "/Assets/Comprehensive Tailored Care.webp",
-  heroAlt: "A mental health clinician meeting with an adult client at Hopewell Health Solutions",
+  heroImage:
+    "/Assets/Blogs/co-occurring-disorders-when-anxiety-or-depression-and-substance-use-happen-together-hero.webp",
+  heroAlt:
+    "A man pausing in thought during a group therapy session, with other group members talking quietly in the background",
   authorSlug: "kristine-a-schlichting-ph-d",
   reviewerSlug: "teesha-huertas-lcsw",
   datePublished: "2026-12-15",
