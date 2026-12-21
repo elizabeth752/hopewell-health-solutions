@@ -89,6 +89,12 @@
 // corrected to the real slug) · /location/glastonbury-ct-2/ · /location/westbrook-ct/ ·
 // /treatment-methods/dbt/ · /what-we-treat/alcohol/ · /what-we-treat/co-occurring/ · /admissions/.
 //
+// 2026-12-15 addition (companion build, HHS Art. 25): swapped the "anxiety, depression, and trauma"
+// mention in the Evening IOP section from a link to /what-we-treat/co-occurring/ into a reciprocal
+// link to the new co-occurring-disorders post instead — same cross-link pattern already used here
+// for are-you-a-high-functioning-alcoholic (see note above), now extended to the new companion post.
+// Only this one sentence was touched.
+//
 // Compliance: no outcome/cure/success-rate claims, no admission/insurance guarantees ("verify your
 // insurance benefits at no cost" is an offer to check, not a coverage promise), no best/leading/#1
 // claims. Nothing in the approved doc copy needed a compliance edit.
@@ -249,7 +255,7 @@ export default {
           p: "Most people attend three to five sessions a week, a few hours each, usually over six to eight weeks. Each week combines individual and group therapy, CBT, <a href=\"/treatment-methods/dbt/\">dialectical behavior therapy (DBT)</a> skills for handling strong emotions, relapse-prevention planning, and life skills such as stress management.",
         },
         {
-          p: "As part of <a href=\"/what-we-treat/alcohol/\">alcohol addiction treatment</a>, our psychiatric team can provide FDA-approved medications for AUD. Our clinicians also treat <a href=\"/what-we-treat/co-occurring/\">anxiety, depression, and trauma</a> alongside drinking when they are present.",
+          p: "As part of <a href=\"/what-we-treat/alcohol/\">alcohol addiction treatment</a>, our psychiatric team can provide FDA-approved medications for AUD. Our clinicians also treat anxiety, depression, and trauma alongside drinking when they are present &#8212; see our related article on <a href=\"/post/co-occurring-disorders-when-anxiety-or-depression-and-substance-use-happen-together/\">co-occurring disorders</a> for more on how these conditions interact.",
         },
         { h3: "When Does Evening IOP Fit Gray Area Drinking?" },
         {

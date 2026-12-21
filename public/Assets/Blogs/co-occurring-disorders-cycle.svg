@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 540" role="img" aria-labelledby="cctitle ccdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="cctitle">How co-occurring disorders feed each other</title>
+  <desc id="ccdesc">A two-way cycle: anxiety or depression can lead to substance use, and substance use can make anxiety or depression worse. Both conditions share risk factors: genetics, trauma, stress, and environment.</desc>
+  <rect width="900" height="540" fill="#ffffff"/>
+
+  <text x="450" y="42" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">A Cycle That Feeds Itself</text>
+  <text x="450" y="66" text-anchor="middle" font-size="14" fill="#5a6b7a">Either condition can come first, and each can make the other worse</text>
+
+  <!-- Left circle: Anxiety or Depression -->
+  <circle cx="250" cy="260" r="115" fill="#1b3e63"/>
+  <g transform="translate(250,224)">
+    <circle cx="0" cy="0" r="20" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+    <path d="M -20,0 A 20,20 0 0 0 20,0" fill="none" stroke="#ffffff" stroke-width="2.4"/>
+    <line x1="0" y1="0" x2="0" y2="-9" stroke="#ffffff" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <text x="250" y="288" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Anxiety or</text>
+  <text x="250" y="310" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Depression</text>
+
+  <!-- Right circle: Substance Use -->
+  <circle cx="650" cy="260" r="115" fill="#b6863c"/>
+  <g transform="translate(650,224)">
+    <path d="M -10,-18 L 10,-18 L 10,-4 L 18,14 Q 20,19 15,19 L -15,19 Q -20,19 -18,14 L -10,-4 Z" fill="none" stroke="#ffffff" stroke-width="2.4" stroke-linejoin="round"/>
+    <line x1="-10" y1="-4" x2="10" y2="-4" stroke="#ffffff" stroke-width="2"/>
+  </g>
+  <text x="650" y="288" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Substance</text>
+  <text x="650" y="310" text-anchor="middle" font-size="18" font-weight="700" fill="#ffffff">Use</text>
+
+  <!-- Top arrow: left to right, "can lead to" -->
+  <path d="M 345,185 C 430,135 470,135 555,185" fill="none" stroke="#265489" stroke-width="3.5"/>
+  <path d="M 555,185 L 541,172 M 555,185 L 536,190" fill="none" stroke="#265489" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="450" y="128" text-anchor="middle" font-size="14" font-weight="700" fill="#265489">can lead to</text>
+
+  <!-- Bottom arrow: right to left, "can make worse" -->
+  <path d="M 555,335 C 470,385 430,385 345,335" fill="none" stroke="#9c7132" stroke-width="3.5"/>
+  <path d="M 345,335 L 359,348 M 345,335 L 364,330" fill="none" stroke="#9c7132" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="450" y="412" text-anchor="middle" font-size="14" font-weight="700" fill="#9c7132">can make worse</text>
+
+  <!-- Shared risk factors, connected to both circles -->
+  <line x1="300" y1="350" x2="370" y2="440" stroke="#9fb6ce" stroke-width="2" stroke-dasharray="4 4"/>
+  <line x1="600" y1="350" x2="530" y2="440" stroke="#9fb6ce" stroke-width="2" stroke-dasharray="4 4"/>
+  <rect x="300" y="446" width="300" height="70" rx="10" fill="#f5f2eb" stroke="#e4ddd0" stroke-width="1.5"/>
+  <text x="450" y="468" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="0.6" fill="#b6863c">SHARED RISK FACTORS</text>
+  <text x="450" y="490" text-anchor="middle" font-size="13" fill="#001d37">Genetics &#183; Trauma &#183; Stress &#183; Environment</text>
+
+  <text x="450" y="528" text-anchor="middle" font-size="12" fill="#5a6b7a">This diagram is a simple guide, not a diagnosis.</text>
+</svg>

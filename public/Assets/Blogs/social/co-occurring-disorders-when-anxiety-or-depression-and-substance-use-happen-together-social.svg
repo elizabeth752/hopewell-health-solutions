@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 628" width="1200" height="628" font-family="Arial, Helvetica, sans-serif">
+  <defs>
+    <style>.serif { font-family: Georgia, 'Times New Roman', serif; }</style>
+  </defs>
+
+  <rect x="0" y="0" width="1200" height="628" fill="#f5f2eb"/>
+
+  <!-- ============ LEFT PANEL ============ -->
+  <rect x="0" y="0" width="460" height="628" fill="#1b3e63"/>
+  <text x="230" y="54" text-anchor="middle" font-size="12" font-weight="700" letter-spacing="1.8" fill="#f3e8d2">HOPEWELL HEALTH SOLUTIONS</text>
+
+  <text x="230" y="150" text-anchor="middle" class="serif" font-size="25" font-weight="700" fill="#ffffff">Co-Occurring Disorders</text>
+  <text x="230" y="186" text-anchor="middle" class="serif" font-size="22" font-weight="700" fill="#ffffff">Mental Health &amp; Substance Use</text>
+
+  <line x1="190" y1="226" x2="270" y2="226" stroke="#b6863c" stroke-width="2"/>
+  <text x="230" y="252" text-anchor="middle" font-size="13" letter-spacing="0.5" fill="#e7eef5">Addiction &amp; Recovery</text>
+
+  <text x="230" y="562" text-anchor="middle" font-size="25" font-weight="700" fill="#ffffff">(860) 735-1448</text>
+  <text x="230" y="594" text-anchor="middle" font-size="13" fill="#9fb6ce">hopewellhealthsolutions.com</text>
+
+  <!-- ============ RIGHT: HERO STAT ============ -->
+  <text x="500" y="76" font-size="13" font-weight="700" letter-spacing="1.8" fill="#b6863c">BY THE NUMBERS</text>
+
+  <text x="830" y="210" text-anchor="middle" font-size="98" font-weight="700" fill="#b6863c">18.5M</text>
+  <text x="830" y="248" text-anchor="middle" font-size="18" fill="#001d37">U.S. adults had a mental illness</text>
+  <text x="830" y="272" text-anchor="middle" font-size="18" fill="#001d37">and a substance use disorder in 2025</text>
+  <text x="830" y="298" text-anchor="middle" font-size="12" font-style="italic" fill="#5a6b7a">Source: SAMHSA, 2025 NSDUH</text>
+
+  <!-- ============ RIGHT: TREATING BOTH STRIP ============ -->
+  <line x1="500" y1="332" x2="1160" y2="332" stroke="#e4ddd0" stroke-width="1.5"/>
+  <text x="500" y="358" font-size="12" font-weight="700" letter-spacing="1.2" fill="#b6863c">WHAT TREATING BOTH LOOKS LIKE</text>
+
+  <!-- Chip 1: Anxiety or Depression -->
+  <circle cx="650" cy="424" r="34" fill="#ffffff" stroke="#1b3e63" stroke-width="2.2"/>
+  <g transform="translate(650,424)">
+    <circle cx="0" cy="-5" r="13" fill="none" stroke="#1b3e63" stroke-width="2.2"/>
+    <path d="M -13,-2 A 13,13 0 0 0 13,-2" fill="none" stroke="#1b3e63" stroke-width="2.2"/>
+    <line x1="0" y1="-5" x2="0" y2="-16" stroke="#1b3e63" stroke-width="2.2" stroke-linecap="round"/>
+  </g>
+  <text x="650" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">Anxiety or</text>
+  <text x="650" y="492" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">Depression</text>
+
+  <!-- Chip 2: Substance Use -->
+  <circle cx="830" cy="424" r="34" fill="#ffffff" stroke="#b6863c" stroke-width="2.2"/>
+  <g transform="translate(830,424)">
+    <path d="M -7,-15 L 7,-15 L 7,-3 L 13,11 Q 15,16 10,16 L -10,16 Q -15,16 -13,11 L -7,-3 Z" fill="none" stroke="#b6863c" stroke-width="2.2" stroke-linejoin="round"/>
+    <line x1="-7" y1="-3" x2="7" y2="-3" stroke="#b6863c" stroke-width="2"/>
+  </g>
+  <text x="830" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">Substance</text>
+  <text x="830" y="492" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">Use</text>
+
+  <!-- Chip 3: Treated Together -->
+  <circle cx="1010" cy="424" r="34" fill="#ffffff" stroke="#5c7c6b" stroke-width="2.2"/>
+  <g transform="translate(1010,424)">
+    <circle cx="-7" cy="-4" r="8.5" fill="none" stroke="#5c7c6b" stroke-width="2"/>
+    <circle cx="7" cy="-4" r="8.5" fill="none" stroke="#5c7c6b" stroke-width="2"/>
+    <path d="M -17,15 C -17,4 1,4 1,15" fill="none" stroke="#5c7c6b" stroke-width="2" stroke-linecap="round"/>
+    <path d="M -1,15 C -1,4 17,4 17,15" fill="none" stroke="#5c7c6b" stroke-width="2" stroke-linecap="round"/>
+  </g>
+  <text x="1010" y="476" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">Treated</text>
+  <text x="1010" y="492" text-anchor="middle" font-size="12.5" font-weight="700" fill="#001d37">Together</text>
+
+  <text x="830" y="534" text-anchor="middle" font-size="13" fill="#5a6b7a">One care team treats both conditions at the same time.</text>
+
+  <rect x="500" y="570" width="660" height="1" fill="#e4ddd0"/>
+  <text x="500" y="602" font-size="11" fill="#5a6b7a">Addiction &amp; Substance Use IOP &#183; Individual &amp; group therapy &#183; Westbrook &amp; Downtown Glastonbury</text>
+</svg>
