@@ -391,7 +391,15 @@ const videoLd = [tour, ...matched].filter(Boolean).map((v) => videoSchema(v, SIT
   <!-- 11. Final call to action (shared closing band, no form: the hero and admissions sections carry the forms) -->
   <ClosingCta heading="You Don’t Have to Do This Alone." lede="Reach out today and a real person will help you figure out the next step, confidentially, with no pressure. Forms sent after hours or on weekends are answered the next business day." />
 
+  <!-- Legal notice (client request 2026-12-21): CT certificate of need notice, posted for 3 days, kept small above the footer -->
+  <aside class="con-notice" aria-label="Public notice">
+    <p>Notice is hereby given that, pursuant to Connecticut General Statutes Sec. 19a-638, Hopewell Health Solutions, LLC is applying for a certificate of need to establish an outpatient behavioral health care facility for adults at 185 Plains Road, Milford, with an associated capital expenditure of $50,000. Interested persons may contact the Connecticut Department of Public Health, Attention: Steven Lazarus, 450 Capitol Ave. MS #510HS, Hartford, CT 06134 or by phone at 860.418.7001 for additional information.</p>
+  </aside>
   </main>
+  <style>
+    .con-notice { max-width: 72rem; margin: 0 auto; padding: 10px 20px; }
+    .con-notice p { margin: 0; font-size: 11px; line-height: 1.45; color: #6b7280; }
+  </style>
   <a href="#verify" class="hw-sticky-cta" aria-label="Check your coverage"><Icon name="shield" class="h-5 w-5" />Check coverage</a>
   <Footer />
 </Base>
