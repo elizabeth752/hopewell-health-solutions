@@ -13,7 +13,15 @@
 //   caller_name, phone_number, email, insurance_carrier, membership_policy_id, date_of_birth,
 //   card_front / card_back (images), sms_opt_in=yes, vob_consent=yes, + the consent wording the visitor saw.
 // variant="default" (FinalCta) renders the same card with its own heading/sub.
-const { heading = "Request a confidential callback", sub = "100% confidential · No commitment required", variant = "default", formId: baseId = "hhs-lead" } = Astro.props;
+//
+// mode (Elizabeth's form rule, 2026-12-19/22: "the short 4-field form goes in the heroes, the long form goes mid-page"):
+//   "quick"  (default; heroes, closing CTAs, pop-ups): full name, phone, carrier, member ID (optional). Nothing expands;
+//            only the SMS opt-in + required Authorization appear, in small type, once the visitor starts the form.
+//            No email, DOB or card photos (api/lead.js accepts the lead without them).
+//   "full"   (the insurance section): every field shown open, no reveal.
+//   "reveal" (phones only: the one form above the insurance section, #verify-m): 4 fields, the rest opens on the first tap.
+const { heading = "Request a confidential callback", sub = "100% confidential · No commitment required", variant = "default", formId: baseId = "hhs-lead", mode = "quick" } = Astro.props as { heading?: string; sub?: string; variant?: string; formId?: string; mode?: "quick" | "full" | "reveal" };
+const quick = mode === "quick";
 const locals = Astro.locals as { leadFormIds?: Set<string> };
 const usedIds = (locals.leadFormIds ??= new Set());
 let formId = baseId;
@@ -29,7 +37,7 @@ const VOB_CONSENT_TEXT = "I authorize Hopewell Health Solutions to verify my ins
 const [smsBefore, smsAfter] = SMS_CONSENT_TEXT.split("Privacy Policy");
 const uploads = [{ key: "front", name: "card_front", text: "Card front" }, { key: "back", name: "card_back", text: "Card back" }];
 ---
-<div class="lead-card w-full rounded-2xl bg-white text-ink">
+<div class:list={["lead-card w-full rounded-2xl bg-white text-ink", `is-${mode}`]}>
   <div class="lc-head">
     <div>
       <p class="lc-title">{title}</p>
@@ -47,10 +55,10 @@ const uploads = [{ key: "front", name: "card_front", text: "Card front" }, { key
         <label class="lc-lbl" for={`${formId}-phone`}>Phone number</label>
         <input id={`${formId}-phone`} class="lc-field" type="tel" name="phone_number" autocomplete="tel-national" inputmode="tel" required />
       </div>
-      <div>
+      {!quick && <div>
         <label class="lc-lbl" for={`${formId}-email`}>Email <span class="lc-opt">(optional)</span></label>
         <input id={`${formId}-email`} class="lc-field" type="email" name="email" autocomplete="email" maxlength="120" />
-      </div>
+      </div>}
       <div>
         <label class="lc-lbl" for={`${formId}-carrier`}>Insurance carrier</label>
         <div class="lc-select">
@@ -61,9 +69,13 @@ const uploads = [{ key: "front", name: "card_front", text: "Card front" }, { key
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg>
         </div>
       </div>
+      {quick && <div>
+        <label class="lc-lbl" for={`${formId}-policy`}>Member ID <span class="lc-opt">(optional)</span></label>
+        <input id={`${formId}-policy`} class="lc-field" type="text" name="membership_policy_id" maxlength="60" autocomplete="off" />
+      </div>}
     </div>
-    <!-- Revealed on hover / focus / first tap (Hopewell: show 4 fields, the rest opens on hover) -->
-    <div class="lc-more"><div class="lc-more-in">
+    <!-- "full": always open. "reveal" (phones): opens on the first tap / focus. "quick": not rendered. -->
+    {!quick && <div class="lc-more lc-fold"><div class="lc-more-in">
       <div class="lc-grid">
         <div>
           <label class="lc-lbl" for={`${formId}-dob`}>Date of birth <span class="lc-opt">(optional)</span></label>
@@ -87,6 +99,9 @@ const uploads = [{ key: "front", name: "card_front", text: "Card front" }, { key
           ))}
         </div>
       </div>
+    </div></div>}
+    <!-- Consent: always before Submit. "quick" shows it (small type) once the visitor starts the form. -->
+    <div class="lc-consent lc-fold"><div class="lc-more-in">
       <label class="lc-check"><input type="checkbox" name="sms_opt_in" value="yes" /><span><strong>Text me too</strong> <span class="lc-opt">(optional)</span><br />{smsBefore}<a href="/privacy/">Privacy Policy</a>{smsAfter}</span></label>
       <label class="lc-check"><input type="checkbox" name="vob_consent" value="yes" required /><span><strong>Authorization</strong> <span class="lc-opt">(required)</span><br />{VOB_CONSENT_TEXT}</span></label>
     </div></div>
@@ -102,7 +117,8 @@ const uploads = [{ key: "front", name: "card_front", text: "Card front" }, { key
 </div>
 
 <style is:global>
-  /* Card form, modelled on the Virtue verify form: 4 fields show, the rest opens on hover/focus/first tap. */
+  /* Card form, modelled on the Virtue verify form. Modes: is-quick (4 fields, consent appears once started),
+     is-full (everything open), is-reveal (phones: 4 fields, the rest opens on the first tap). */
   .lead-card { padding: 26px 26px 20px; box-shadow: 0 2px 6px rgba(0,0,0,.12), 0 20px 44px rgba(0,0,0,.16); }
   .lead-card .lc-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; margin-bottom: 18px; }
   .lead-card .lc-title { margin: 0; font-family: var(--hw-head, inherit); font-weight: 800; font-size: 23px; line-height: 1.2; letter-spacing: -0.01em; color: var(--hw-navy, #0b2f55); }
@@ -118,9 +134,15 @@ const uploads = [{ key: "front", name: "card_front", text: "Card front" }, { key
   .lead-card .lc-select select { padding-right: 38px; }
   .lead-card .lc-select svg { position: absolute; right: 14px; top: 50%; transform: translateY(-50%); pointer-events: none; color: var(--hw-slate, #55657a); }
   /* Reveal: grid rows 0fr → 1fr. Closed = out of the tab order and away from screen readers. */
-  .lead-card .lc-more { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .35s ease, opacity .25s ease, margin .35s ease, visibility .35s; }
+  .lead-card .lc-fold { display: grid; grid-template-rows: 0fr; opacity: 0; visibility: hidden; transition: grid-template-rows .35s ease, opacity .25s ease, margin .35s ease, visibility .35s; }
   .lead-card .lc-more-in { overflow: hidden; min-height: 0; display: flex; flex-direction: column; gap: 14px; }
-  .lead-card:hover .lc-more, .lead-card:focus-within .lc-more, .lead-card.is-open .lc-more { grid-template-rows: 1fr; opacity: 1; visibility: visible; margin-top: 14px; }
+  .lead-card.is-reveal:hover .lc-fold, .lead-card:focus-within .lc-fold, .lead-card.is-open .lc-fold, .lead-card.is-full .lc-fold { grid-template-rows: 1fr; opacity: 1; visibility: visible; margin-top: 14px; }
+  .lead-card.is-full .lc-fold { transition: none; }
+  /* Quick (hero) form: the consent shows only once the visitor starts, in small type. */
+  .lead-card.is-quick .lc-consent .lc-more-in { gap: 8px; }
+  .lead-card.is-quick .lc-check { gap: 9px; font-size: 11px; line-height: 1.45; }
+  .lead-card.is-quick .lc-check strong { font-size: 12px; }
+  .lead-card.is-quick .lc-check input { width: 16px; height: 16px; margin-top: 1px; }
   .lead-card .lc-cards-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .lead-card .lc-drop { position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 2px; padding: 12px 10px; border: 2px dashed #cfd8e3; border-radius: 12px; cursor: pointer; color: var(--hw-slate, #55657a); transition: border-color .2s, color .2s; }
   .lead-card .lc-drop:hover, .lead-card .lc-drop:focus-within, .lead-card .lc-drop.has-file { border-color: var(--hw-blue, #2f6fd0); color: var(--hw-blue, #2f6fd0); }
@@ -142,7 +164,7 @@ const uploads = [{ key: "front", name: "card_front", text: "Card front" }, { key
   .lead-card .lc-foot { margin: 12px 0 0; text-align: center; font-size: 11.5px; line-height: 1.5; color: var(--hw-slate, #55657a); }
   .lead-card .lc-foot a { font-weight: 700; color: var(--hw-blue, #2f6fd0); text-decoration: underline; text-underline-offset: 2px; }
   @media (max-width: 520px) { .lead-card { padding: 22px 18px 18px; } .lead-card .lc-grid { grid-template-columns: 1fr; } .lead-card .lc-hipaa { height: 34px; } }
-  @media (prefers-reduced-motion: reduce) { .lead-card .lc-more { transition: none; } }
+  @media (prefers-reduced-motion: reduce) { .lead-card .lc-fold { transition: none; } }
   /* Phones: payer logos as a self-moving row of large tiles (same rule as hw/Insurance.astro; the homepage builds its
      own insurance section next to this form). Base.astro drifts it by scrollLeft: pauses on touch, swipeable. */
   @media (max-width: 640px) {

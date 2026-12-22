@@ -26,7 +26,7 @@ const steps = [
   ["check", "You know your costs", "Before you start, with no pressure to commit."],
 ];
 ---
-{mobileForm && <div class="mobile-verify is-white" id="verify-m"><div class="container"><LeadForm variant="card" formId="hhs-mobile" /></div></div>}
+{mobileForm && <div class="mobile-verify is-white" id="verify-m"><div class="container"><LeadForm variant="card" formId="hhs-mobile" mode="reveal" /></div></div>}
 <section class={`section ${tone === "white" ? "is-white" : "is-stone"}`} id="insurance">
   <div class="container ins-grid">
     <div class="ins-copy">
@@ -41,7 +41,7 @@ const steps = [
       <p>See <a class="inl" href="/rates-and-insurance-coverage/">rates &amp; insurance</a>, or call <a class="inl" href={PHONE.href}>{PHONE.display}</a>.</p>
     </div>
     {form ? (
-      <div class="ins-form" id="verify-ins"><LeadForm variant="card" formId="hhs-ins" /></div>
+      <div class="ins-form" id="verify-ins"><LeadForm variant="card" formId="hhs-ins" mode="full" /></div>
     ) : (
       <ol class="ins-steps">
       {steps.map(([icon, t, d], i) => (

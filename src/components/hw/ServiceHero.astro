@@ -47,7 +47,7 @@ const ld = { "@context": "https://schema.org", "@type": "BreadcrumbList", itemLi
       <slot />
       <HeroCreds />
     </div>
-    {form && <div class:list={["sv-form", keepFormMobile && "is-keep"]} id="verify"><LeadForm variant="card" formId="hhs-hero" /></div>}
+    {form && <div class:list={["sv-form", keepFormMobile && "is-keep"]} id="verify"><LeadForm variant="card" formId="hhs-hero" mode="quick" /></div>}
   </div>
 </section>
 {bannerPreview && <script is:inline>if (new URLSearchParams(location.search).get("hero") === "banner") { var b = document.querySelector(".sv-banner"), h = document.querySelector(".sv-hero"); if (b && h) { b.hidden = false; h.style.display = "none"; } }</script>}
