@@ -137,7 +137,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
 
 
     <!-- 4. Who it's for -->
-    <Split heading="What is counseling?" img="/Assets/therapeutic-treatments/Talk%20therapy.webp" alt="A counseling session at Hopewell Health Solutions in Connecticut" whole>
+    <Split heading="What is counseling, and is it the same as therapy?" img="/Assets/therapeutic-treatments/Talk%20therapy.webp" alt="A counseling session at Hopewell Health Solutions in Connecticut" whole>
       <p class="pg-lede"><strong>Help at your own pace.</strong> Counseling is talk therapy: a licensed clinician helps you work through difficult life situations and build coping strategies that actually stick.</p>
       <CheckList icon="check" items={[
         "Support for conditions like <a class='inl' href='/what-we-treat/depression/'>depression</a> and <a class='inl' href='/what-we-treat/anxiety/'>anxiety</a>",
@@ -153,7 +153,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
     <Prose blocks={blocks.slice(0, 1)} startTone={1} />
     <section class="section is-white">
       <div class="container">
-        <div class="sec-head"><h2>Support for life’s challenges</h2><p class="lede">What we help with.</p></div>
+        <div class="sec-head"><h2>What can counseling help with?</h2><p class="lede">Support for life’s challenges.</p></div>
         <ul class="pg-mods c3">
           {helpWith.map((c) => <li><span class="pg-mod-icon"><Icon name={c.icon} class="h-5 w-5" /></span><span set:html={c.t} /></li>)}
         </ul>
@@ -197,7 +197,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
     <Locations heading="Counseling at All Six Offices" lede="In person at six Connecticut offices, plus virtual visits statewide. Looking for <a class='inl' href='/location/glastonbury-ct/'>mental health care in Glastonbury</a> or a therapist on the shoreline in <a class='inl' href='/location/westbrook-ct/'>Westbrook</a>? Reach us at <a class='inl' href='tel:8607351448'>(860) 735-1448</a> · <a class='inl' href='mailto:hhs4help@gmail.com'>hhs4help@gmail.com</a>." />
 
     <!-- 9. Insurance -->
-    <Insurance heading="Insurance for counseling" lede="We’re in-network with most major commercial plans. Our team verifies your benefits at no cost, before you commit to anything. Hopewell doesn’t accept Medicare or Medicaid." tone="white" />
+    <Insurance heading="Insurance for counseling" lede="We accept all major insurance providers. Our team verifies your benefits at no cost, before you commit to anything. Hopewell doesn’t accept Medicare or Medicaid." tone="white" />
 
     <!-- Reviews sit last, right above the FAQ (coordinator, 2026-11-16) -->
 

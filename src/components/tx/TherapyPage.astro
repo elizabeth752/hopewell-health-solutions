@@ -146,7 +146,7 @@ const READING = {
     </section>
 
     {t.team?.slugs?.length > 0 && <Team heading={t.team.heading} lede={t.team.lede} slugs={t.team.slugs} />}
-    <Insurance heading={t.insurance ?? `${t.crumb} is covered as part of IOP and PHP`} lede="In-network with most major plans. We'll verify your benefits before you start." />
+    <Insurance heading={t.insurance ?? `${t.crumb} is covered as part of IOP and PHP`} lede="We accept all major insurance providers. We'll verify your benefits before you start." />
     <VideoCarousel videos={clientStories} mode="grid" tone="navy" heading="Client Stories, in Their Own Words" lede="Clients share what our programs were like." link={{ href: "/testimonials/", label: "Read more patient stories" }} />
     <Reviews tone="stone" />
     <Faq faqs={t.faq} heading={`${t.crumb} FAQs`} tone="white" />

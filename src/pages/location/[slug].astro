@@ -24,6 +24,8 @@ import Reviews from "../../components/hw/Reviews.astro";
 import Insurance from "../../components/hw/Insurance.astro";
 import Locations from "../../components/hw/Locations.astro";
 import Faq from "../../components/hw/Faq.astro";
+import Prose from "../../components/seo/Prose.astro";
+import "../../styles/pages/seo.css";
 import ClosingCta from "../../components/hw/ClosingCta.astro";
 import { locations, OFFERS, OFFER_ORDER } from "../../data/locations.js";
 import { clinicalRoster, rosterByLocation } from "../../data/clinicalRoster.js";
@@ -204,6 +206,55 @@ const intro = {
   "east-hampton-ct": "Our East Hampton office offers 1:1 therapy and medication management.",
   "westbrook-ct": "Our Westbrook office offers an adult IOP with an evening group (which includes addiction care) and our Women’s Wellness IOP morning group, plus 1:1 therapy and medication management, and addiction treatment.",
 };
+
+
+// ---- Eli's SEO review (2026-12-22): keyword office headings + page-specific copy for the three therapy-only offices ----
+// Semrush US (2026-12-22): "therapy west hartford" 110, "therapist west hartford ct" 90, "therapy glastonbury ct" 70.
+const officeH2 = {
+  "glastonbury-ct": "Therapy in Glastonbury, CT, at 33 Pratt St",
+  "west-hartford-ct": "Therapy in West Hartford, CT, on Farmington Avenue",
+  "east-hampton-ct": "Therapy in East Hampton, CT, on East High Street",
+};
+// These pages were thin (about 400 page-specific words): an H1, a short blurb and blocks shared with every office.
+// Facts only from the repo's sources: therapies by office = TJ's "Programs by Location" questionnaire (CLAUDE.md,
+// 2026-11-17); clinicians = clinicalRoster.js + providers.js; hours = locations.js; buses = transit.js; ages 4+ and
+// Connecticut-residents-only = CLAUDE.md. Glastonbury shares one roster, so no clinician is tied to Pratt St.
+const tx = (slug, t) => `<a class="inl" href="/treatment-methods/${slug}/">${t}</a>`;
+const pv = (slug, t) => `<a class="inl" href="/provider/${slug}/">${t}</a>`;
+const everyOffice = `Across all of our offices, therapists use ${tx("cbt", "cognitive behavioral therapy (CBT)")}, ${tx("exposure-therapy", "exposure therapy and ERP")} for anxiety and OCD, ${tx("relapse-prevention", "relapse prevention")} with motivational interviewing, ${tx("family-therapy", "family therapy")} and ${tx("couples-therapy", "couples therapy")}, which can be billed to insurance or paid privately.`;
+const careBasics = `Counseling and medication management are available for children, teens and adults, ages 4 and up, in person or by secure telehealth for people who live in Connecticut. Prescribing is done by our psychiatric nurse practitioners and physician assistants, working with your therapist.`;
+const OFFICE_COPY = {
+  "glastonbury-ct": {
+    id: "therapy-pratt", h2: "What therapy is offered at the Pratt St office in Glastonbury?",
+    paras: [
+      `The Pratt Street office is a house-style office near Glastonbury center, set up for weekly outpatient care rather than group programs. People come here for 1:1 therapy with a licensed clinician and for <a class="inl" href="/programs/medication-management/">psychiatric medication management</a>. ${careBasics}`,
+      `${everyOffice} For younger children, ${tx("play-therapy", "play therapy")} is offered at this office from age 5, and a Registered Play Therapist is on our staff. ${tx("art-therapy", "Art therapy")} with a credentialed art therapist is also offered at Pratt St.`,
+      `Pratt St shares one clinical team with our other two Glastonbury offices, so your clinician may also see clients at ${link("glastonbury-ct-2", "300 Hebron Ave")} or ${link("glastonbury-ct-3", "1420 Main St")}. When you call, admissions matches you by need, age and schedule. If weekly sessions stop being enough, an <a class="inl" href="/programs/intensive-outpatient-program/">IOP</a> or <a class="inl" href="/programs/partial-hospitalization-program/">PHP</a> at our Downtown Glastonbury office keeps your care in the same town.`,
+      `The office is open Monday to Thursday from 9 AM to 8 PM and Friday from 9 AM to 5 PM, so after-work appointments are possible. CTtransit route 95 stops at Main St and Pratt St, about a three-minute walk away.`,
+    ],
+    aside: { type: "points", title: "At the Pratt St office", items: [["chat", "1:1 therapy, ages 4 and up"], ["pill", "Medication management"], ["sparkles", "Play therapy from age 5"], ["users", "Family and couples therapy"], ["compass", "In person or telehealth (CT residents)"]] },
+  },
+  "west-hartford-ct": {
+    id: "therapy-west-hartford", h2: "Finding a therapist in West Hartford, CT",
+    paras: [
+      `Our West Hartford office at 1216 Farmington Avenue, Suite 301, is set up for weekly outpatient care: 1:1 therapy with a licensed clinician and <a class="inl" href="/programs/medication-management/">psychiatric medication management</a>. ${careBasics}`,
+      `Clinicians who see clients here include ${pv("kimberly-devine-lcsw", "Kimberly Devine, LCSW")}, who works with kids, teens and adults on relationship issues, trauma, depression and anxiety; ${pv("eric-schwartz-psy-d-abpp", "Dr. Eric Schwartz, Psy.D., ABPP")}, board certified in clinical child and adolescent psychology, whose work includes play therapy and parent-child sessions; ${pv("christina-coelho-lmsw", "Christina Coelho, LMSW")}, a bilingual social worker who sees children, adults, couples and families; and ${pv("amenah-thomas-lpc-a", "Amenah Thomas")}, who works with adolescents, adults and families.`,
+      `${everyOffice} ${tx("play-therapy", "Play therapy")} for young children is offered at this office from age 5.`,
+      `The office is open Monday to Thursday from 9 AM to 8 PM and Friday from 9 AM to 5 PM. CTtransit route 66 stops at Farmington Ave and Mountain Rd, right by the office, and runs straight from Hartford Union Station. There is no IOP in West Hartford: the nearest intensive programs meet at our ${link("glastonbury-ct-2", "Downtown Glastonbury office")}.`,
+    ],
+    aside: { type: "points", title: "At the West Hartford office", items: [["chat", "1:1 therapy, ages 4 and up"], ["pill", "Medication management"], ["sparkles", "Play therapy from age 5"], ["users", "Family and couples therapy"], ["compass", "In person or telehealth (CT residents)"]] },
+  },
+  "east-hampton-ct": {
+    id: "therapy-east-hampton", h2: "Seeing a therapist in East Hampton, CT",
+    paras: [
+      `Our East Hampton office at 151 E. High St offers 1:1 therapy with a licensed clinician and <a class="inl" href="/programs/medication-management/">psychiatric medication management</a>. There are no group programs at this office, which keeps it quiet and simple for weekly visits. ${careBasics}`,
+      `Clinicians who see clients here include ${pv("erin-kruse-lmsw", "Erin Kruse, LMSW")}, who works with children, adolescents and young adults on life transitions, anxiety and self-esteem; ${pv("kate-henneberry-lmfta", "Kate Henneberry, LMFT-A")}, a family therapist who uses systems-based therapy and CBT; ${pv("ashley-singh-psy-d", "Dr. Ashley Singh, PsyD")}, a clinical psychologist who sees kids, teens and adults for anxiety, depression, ADHD and trauma; and ${pv("karlee-haberski-lpc-a", "Karlee Haberski, LPC-A")}, who works with children, adults and families using CBT, DBT, ACT and motivational interviewing.`,
+      `${everyOffice} If your child needs more than weekly therapy, our <a class="inl" href="/programs/teen-iop/">Teen IOP</a> and <a class="inl" href="/programs/tween-iop/">Tween IOP</a> meet after school at our ${link("glastonbury-ct-3", "South Glastonbury office")}, and adult IOP and PHP meet at ${link("glastonbury-ct-2", "300 Hebron Ave")}.`,
+      `The office is open Monday to Thursday from 9 AM to 8 PM and Friday from 9 AM to 5 PM. River Valley Transit route 586 (Portland/East Hampton) stops at Edgewater Hills Apartments, about a five-minute walk away.`,
+    ],
+    aside: { type: "points", title: "At the East Hampton office", items: [["chat", "1:1 therapy, ages 4 and up"], ["pill", "Medication management"], ["users", "Family and couples therapy"], ["compass", "In person or telehealth (CT residents)"]] },
+  },
+}[l.slug];
 
 // ---- Clinicians (client PDF roster; no medical staff). Glastonbury's three offices share one roster group. ----------
 const TEAM_PICK = {
@@ -388,7 +439,7 @@ const eventSchema = ev && {
           <PhotoSlider photos={officePhotos} label={`Photos of the ${l.name} office`} />
         </div>
         <div class="lp-copy">
-          <h2>The {l.name} office</h2>
+          <h2 set:html={officeH2[l.slug] ?? `The ${l.name} office`} />
           <p class="lede" set:html={l.blurb} />
           <ul class="lp-facts">
             <li><strong><Icon name="pin" class="h-5 w-5" />Address</strong><span>{fullAddress}</span></li>
@@ -440,7 +491,7 @@ const eventSchema = ev && {
     <!-- 3. Programs & services at this office (client-confirmed list) -->
     <section class="section is-mist" id="services">
       <div class="container">
-        <div class="sec-head"><h2>Services &amp; programs we offer</h2><p class="lede">{intro[l.slug]} Compare <a class="inl" href="/locations/#compare">which office offers what</a>.</p></div>
+        <div class="sec-head"><h2>Mental health services at our {l.name} office</h2><p class="lede">{intro[l.slug]} Compare <a class="inl" href="/locations/#compare">which office offers what</a>.</p></div>
         <div class:list={["lp-cards", nCards % 2 === 1 && "is-odd"]} style={`--n:${cardCols}`}>
           {items.map((p) => (
             <div class="pk" style={`--bar-c:${p.bar}`}>
@@ -465,6 +516,8 @@ const eventSchema = ev && {
         <p class="sec-foot">Across our Connecticut offices, Hopewell also offers <a class="inl" href="/programs/intensive-outpatient-program/">intensive outpatient programs</a>, <a class="inl" href="/treatment-methods/tms/">TMS therapy</a>, <a class="inl" href="/treatment-methods/therapeutic-treatments/">HHS therapeutic treatments</a>, <a class="inl" href="/treatment-methods/neuropsychological-testing/">neuropsychological testing</a> and <a class="inl" href="/treatment-methods/adhd-testing/">ADHD testing</a>.{l.addiction && <Fragment> This office also provides <a class="inl" href="/what-we-treat/substance-use-disorder/">addiction treatment</a> for <a class="inl" href="/what-we-treat/alcohol/">alcohol</a>, <a class="inl" href="/what-we-treat/drug/">drug</a> and <a class="inl" href="/what-we-treat/prescription-drugs/">prescription drug addiction</a>.</Fragment>}</p>
       </div>
     </section>
+
+    {OFFICE_COPY && <Prose blocks={[{ ...OFFICE_COPY, tone: "white" }]} />}
 
     {l.slug === "glastonbury-ct-2" && (
       <section class="section is-white" id="schedule">
@@ -630,7 +683,7 @@ const eventSchema = ev && {
     </section>
 
     <!-- 8. Insurance and admissions -->
-    <Insurance heading="Most major PPO plans accepted" lede="We’re in-network with most major PPO plans. Our team verifies your benefits at no cost, before you commit to anything." tone="white" />
+    <Insurance heading="We Accept All Major Insurance Providers" lede="We accept all major insurance providers. Our team verifies your benefits at no cost, before you commit to anything." tone="white" />
     <Locations heading="Our other locations" lede="Care across Connecticut: six offices from Hartford County to the shoreline, plus telehealth statewide." current={l.slug} />
 
     <!-- 9. Google reviews → As featured in → FAQ → closing CTA -->
