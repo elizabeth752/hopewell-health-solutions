@@ -94,7 +94,7 @@ const blocks = [
   { id: "tricare-va", h2: "TRICARE, VA Community Care and out-of-state plans",
     paras: [
       `We accept TRICARE and VA Community Care, which matters to many of the veterans, service members and military families we serve, as well as first responders in our <a class="inl" href="/programs/first-responder-iop/">First Responder IOP</a>. Not every clinician takes TRICARE, and TRICARE Prime members need a referral from their primary care provider, so we check your plan first. We are also in network with many plans that are issued outside Connecticut, which helps students and families who carry coverage from another state.`,
-      `Our IOP and PHP programs are licensed in Connecticut. Some of our prescribers are also licensed in other states, so telehealth medication management may be possible if you live outside Connecticut; ask us when you call.`,
+      `Our programs and clinicians are licensed in Connecticut, so we can only treat people who live in Connecticut, in person or by telehealth.`,
       `If your carrier isn’t listed, please call <a class="inl" href="tel:8607351448">860-735-1448</a> to inquire about other insurance plans. Our team can check your benefits and, if needed, point you to programs that accept your plan.`,
     ] },
   { id: "time-off", h2: "Paying for care while you take time off",
@@ -111,7 +111,7 @@ const faqs = [
   ["Is Hopewell Health Solutions in-network with my insurance?", `We are in network with most insurances, including plans that are out of state: Anthem, Blue Cross/Blue Shield, Optum, United, Meritain, Aetna, Cigna, Evernorth, Magellan, Harvard Pilgrim, ConnectiCare, UMR, and VA Care. We also accept TRICARE. Please call <a class="inl" href="tel:8607351448">860-735-1448</a> to inquire about other insurance plans.`],
   ["Do you accept Medicare or Medicaid?", "No. Hopewell doesn’t accept Medicare or Medicaid (HUSKY)."],
   ["Do you accept TRICARE and VA Community Care?", "Yes. We accept TRICARE and VA Community Care, along with most major commercial carriers. Not every clinician takes TRICARE, and TRICARE Prime members need a referral from their primary care provider, so we check your plan and match you to a clinician who accepts it before you start."],
-  ["Can I use telehealth if I live outside Connecticut?", `Our IOP and PHP programs are licensed in Connecticut. Some of our prescribers are also licensed in other states, so telehealth medication management may be possible if you live outside Connecticut. Call <a class="inl" href="tel:8607351448">860-735-1448</a> and we’ll check which clinicians can see you where you live.`],
+  ["Can I get care if I live outside Connecticut?", `No. Our programs and clinicians are licensed in Connecticut, so we can only treat people who live in Connecticut, in person or by telehealth. If you’re a Connecticut resident with a plan issued in another state, call <a class="inl" href="tel:8607351448">860-735-1448</a> and we’ll check your coverage.`],
   ["How much do sessions cost?", `Please call the office for rates: <a class="inl" href="tel:8607351448">860-735-1448</a>. We’ll verify your benefits for free so you know your coverage before you start.`],
   ["What if I don’t have insurance?", `Please call the office for rates: <a class="inl" href="tel:8607351448">860-735-1448</a>. Uninsured and self-pay clients can request a Good Faith Estimate of expected costs before care.`],
   ["What is prior authorization?", "Some plans must approve a level of care before it starts. Our team works with your insurer on this."],
@@ -137,7 +137,7 @@ const [bIop, bService, bCosts, bTricare, bTime] = blocks;
       crumbs={[{ label: "Admissions", href: "/admissions/" }, { label: "Rates & Insurance" }]}
       title="How Much Does Therapy Cost? IOP, PHP Rates &amp; Insurance"
       lede="Hopewell Health Solutions provides IOP, med management and counseling services throughout Connecticut. Following are our rates and insurance coverage information for our services."
-      facts={[{ icon: "check", text: "In-network with most major carriers" }, { icon: "pin", text: "Plans from out of state accepted" }, { icon: "users", text: "Telehealth sessions available" }, { icon: "shield", text: "Free, confidential benefits check" }]}
+      facts={[{ icon: "check", text: "In-network with most major carriers" }, { icon: "pin", text: "TRICARE & VA Community Care accepted" }, { icon: "users", text: "Telehealth sessions available" }, { icon: "shield", text: "Free, confidential benefits check" }]}
     />
     <Creds />
 
