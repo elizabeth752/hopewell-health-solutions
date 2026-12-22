@@ -1,14 +1,59 @@
 ---
-// Addiction IOP, "What is the addiction IOP?". Gold tint: three intensity bars, the IOP highlighted.
-// Simplified 2026-11-18 (user: graphics too busy): few big elements, large icon circles, little text, in the style
-// of conditions/OcdGraphic.astro and the DBT wheel. Facts are in the bullets beside it. Styles: programs.css (.gx-*).
+// Addiction IOP, "Where the Addiction IOP Fits". Three level-of-care cards, the IOP highlighted in the middle.
+// Redesigned 2026-12-22 (user: the old intensity bars "look really bad"). Few big elements, large icon circles,
+// little text. Styles: below (.al-*).
+import Icon from "../../Icon.astro";
+const levels = [
+  { icon: "chat", t: "Outpatient therapy", big: "1 hr", unit: "a week", d: "A weekly session with your therapist" },
+  { icon: "users", t: "Addiction IOP", big: "12 hrs", unit: "a week", d: "Mon–Thu, 3 hours a day, home every night", on: true },
+  { icon: "home", t: "Inpatient rehab", big: "24/7", unit: "stay", d: "You live at the facility" },
+];
 ---
-<figure class="gx t-gold" aria-label="The addiction IOP sits between traditional outpatient therapy and inpatient rehab: Monday to Thursday, 3 hours a day, home every night, for 8 to 12 weeks">
-  <p class="gx-h">Intensity of care</p>
-  <ul class="ad-bars">
-    <li><span>Outpatient therapy</span><i style="--w:32%"></i></li>
-    <li class="on"><span>Addiction IOP</span><i style="--w:64%"></i></li>
-    <li><span>Inpatient rehab</span><i style="--w:100%"></i></li>
-  </ul>
-  <figcaption class="gx-cap">Mon–Thu · 3 hours a day · home every night</figcaption>
+<figure class="al" aria-label="The addiction IOP sits between weekly outpatient therapy and inpatient rehab: Monday to Thursday, 3 hours a day, home every night, for 8 to 12 weeks">
+  <ol class="al-row">
+    {levels.map((l, i) => (
+      <li class:list={["al-card", l.on && "is-on"]}>
+        {l.on && <span class="al-tag">Our program</span>}
+        <span class="al-icon"><Icon name={l.icon} class="h-7 w-7" /></span>
+        <b class="al-t">{l.t}</b>
+        <span class="al-big">{l.big}<small>{l.unit}</small></span>
+        <span class="al-d">{l.d}</span>
+      </li>
+    ))}
+  </ol>
+  <figcaption class="al-cap"><span>Less support</span><i></i><span>More support</span></figcaption>
 </figure>
+
+<style is:global>
+  .hw .pg-gband-fig:has(> .al) { max-width: 980px; }
+  .hw .al { margin: 14px auto 0; width: 100%; }
+  .hw .al-row { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: 1fr 1.12fr 1fr; gap: 20px; align-items: stretch; }
+  .hw .al-card { position: relative; display: flex; flex-direction: column; align-items: center; gap: 10px; padding: 40px 26px 34px; border-radius: 24px; background: var(--hw-stone); text-align: center; }
+  .hw .al-card.is-on { background: var(--hw-navy); color: #fff; box-shadow: 0 24px 50px rgba(0,29,55,.22); transform: translateY(-8px); }
+  .hw .al-tag { position: absolute; top: -14px; left: 50%; transform: translateX(-50%); padding: 6px 16px; border-radius: 99px; background: var(--hw-gold); color: #fff; font-family: var(--hw-head); font-weight: 800; font-size: 13px; letter-spacing: .04em; text-transform: uppercase; white-space: nowrap; }
+  .hw .al-icon { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 50%; background: #fff; color: var(--hw-blue); box-shadow: 0 8px 20px rgba(0,29,55,.08); }
+  .hw .al-card.is-on .al-icon { background: var(--hw-gold); color: #fff; box-shadow: none; }
+  .hw .al-t { font-family: var(--hw-head); font-weight: 800; font-size: 19px; color: var(--hw-navy); }
+  .hw .al-card.is-on .al-t { color: #fff; font-size: 21px; }
+  .hw .al-big { font-family: var(--hw-head); font-weight: 800; font-size: 38px; line-height: 1; color: var(--hw-blue); }
+  .hw .al-big small { margin-left: 6px; font-size: 15px; font-weight: 700; color: var(--hw-slate); }
+  .hw .al-card.is-on .al-big { color: var(--hw-sky); font-size: 44px; }
+  .hw .al-card.is-on .al-big small { color: #c9d8e8; }
+  .hw .al-d { font-size: 15px; line-height: 1.45; color: var(--hw-slate); max-width: 22ch; }
+  .hw .al-card.is-on .al-d { color: #dbe6f2; }
+  .hw .al-cap { display: flex; align-items: center; gap: 14px; margin-top: 26px; font-family: var(--hw-head); font-weight: 700; font-size: 14px; color: var(--hw-slate); }
+  .hw .al-cap i { flex: 1; height: 6px; border-radius: 99px; background: linear-gradient(90deg, var(--hw-mist), var(--hw-blue)); }
+  @media (max-width: 720px) {
+    .hw .al-row { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .hw .al-card { padding: 24px 8px 18px; gap: 6px; border-radius: 18px; }
+    .hw .al-card.is-on { transform: none; }
+    .hw .al-tag { font-size: 10px; padding: 4px 9px; top: -11px; }
+    .hw .al-icon { width: 42px; height: 42px; }
+    .hw .al-icon svg { width: 20px; height: 20px; }
+    .hw .al-t, .hw .al-card.is-on .al-t { font-size: 14px; }
+    .hw .al-big, .hw .al-card.is-on .al-big { font-size: 24px; }
+    .hw .al-big small { display: block; margin: 4px 0 0; font-size: 12px; }
+    .hw .al-d { font-size: 12.5px; }
+    .hw .al-cap { font-size: 12px; }
+  }
+</style>
