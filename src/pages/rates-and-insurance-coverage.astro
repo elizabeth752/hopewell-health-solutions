@@ -25,7 +25,8 @@ import "../styles/pages/admissions.css";
 
 const canonical = "https://www.hopewellhealthsolutions.com/rates-and-insurance-coverage/";
 
-// Plans we accept (in-network list verbatim from the live page; TRICARE is accepted but not listed as in network, settled 2026-11-18) + the two named plans with no logo on file, shown as wordmarks,
+// Plans we accept (list from the live page). Eli 2026-12-22: no in-network vs other split, so TRICARE sits in the one
+// "plans we accept" list and nothing on the page says "in network" (CLAUDE.md fact 1 still holds: TRICARE is never called in network) + the two named plans with no logo on file, shown as wordmarks,
 // so the grid matches the form's carrier list (14 plans, two even rows).
 const inNetwork = [
   ["Aetna", "/Assets/Insurance/AETNA.webp"],
@@ -72,7 +73,7 @@ const levels = [
 const blocks = [
   { id: "does-insurance-cover-iop", h2: "Does insurance cover IOP in Connecticut?",
     paras: [
-      `In most cases, yes. Commercial health plans generally include behavioral health benefits, and intensive outpatient programs (IOP), partial hospitalization (PHP), therapy and psychiatric medication management are usually billed as covered mental health services. Hopewell Health Solutions is in network with most major carriers, including plans that are out of state, so many clients use their insurance for every part of their care.`,
+      `In most cases, yes. Commercial health plans generally include behavioral health benefits, and intensive outpatient programs (IOP), partial hospitalization (PHP), therapy and psychiatric medication management are usually billed as covered mental health services. Hopewell Health Solutions accepts all major insurance providers, including plans issued outside Connecticut, so many clients use their insurance for every part of their care.`,
       `What you pay depends on your specific plan: your deductible, copay or coinsurance, whether a service needs prior authorization, and how many visits your plan allows. That is why we don’t quote a single price. Instead, our admissions team verifies your benefits for free before you start, so you know what your plan covers for the program you are considering.`,
       `If you want to understand the numbers in more detail, our article <a class="inl" href="/post/how-much-does-iop-cost-in-connecticut-what-to-expect-with-insurance/">How much does IOP cost in Connecticut?</a> explains how insurance applies to intensive programs, and <a class="inl" href="/post/php-vs-iop-which-level-of-care-is-right-for-you/">PHP vs. IOP</a> explains the difference between the two levels of care.`,
     ],
@@ -90,10 +91,10 @@ const blocks = [
       `Intensive programs involve more visits in a short time, so it is common to reach a deductible or out-of-pocket maximum faster in IOP or PHP than in weekly therapy. When we verify your benefits, we look at where you are in your plan year so the estimate reflects your situation.`,
       `Clients are responsible for understanding their insurance coverage and will be responsible for services not covered and balances on their account. If anything is unclear, ask us: our team would rather walk through it with you before you start than surprise you later.`,
     ],
-    aside: { type: "points", title: "Questions to ask your plan", items: [["clipboard", "What is my behavioral health deductible?"], ["calendar", "Is prior authorization needed for IOP or PHP?"], ["shield", "Is Hopewell in network for my plan?"], ["refresh", "How many visits are covered per year?"]] } },
+    aside: { type: "points", title: "Questions to ask your plan", items: [["clipboard", "What is my behavioral health deductible?"], ["calendar", "Is prior authorization needed for IOP or PHP?"], ["shield", "Does my plan cover care at Hopewell?"], ["refresh", "How many visits are covered per year?"]] } },
   { id: "tricare-va", h2: "TRICARE, VA Community Care and out-of-state plans",
     paras: [
-      `We accept TRICARE and VA Community Care, which matters to many of the veterans, service members and military families we serve, as well as first responders in our <a class="inl" href="/programs/first-responder-iop/">First Responder IOP</a>. Not every clinician takes TRICARE, and TRICARE Prime members need a referral from their primary care provider, so we check your plan first. We are also in network with many plans that are issued outside Connecticut, which helps students and families who carry coverage from another state.`,
+      `We accept TRICARE and VA Community Care, which matters to many of the veterans, service members and military families we serve, as well as first responders in our <a class="inl" href="/programs/first-responder-iop/">First Responder IOP</a>. Not every clinician takes TRICARE, and TRICARE Prime members need a referral from their primary care provider, so we check your plan first. We also accept many plans that are issued outside Connecticut, which helps students and families living in Connecticut who carry coverage from another state.`,
       `Our programs and clinicians are licensed in Connecticut, so we can only treat people who live in Connecticut, in person or by telehealth.`,
       `If your carrier isn’t listed, please call <a class="inl" href="tel:8607351448">860-735-1448</a> to inquire about other insurance plans. Our team can check your benefits and, if needed, point you to programs that accept your plan.`,
     ] },
@@ -108,7 +109,7 @@ const blocks = [
 const faqs = [
   ["How much does IOP cost?", `It depends on your insurance plan’s deductible, copay and coinsurance. We check your benefits for free and tell you what to expect before you start. Read <a class="inl" href="/post/how-much-does-iop-cost-in-connecticut-what-to-expect-with-insurance/">how much IOP costs in Connecticut</a>.`],
   ["Does insurance cover IOP in Connecticut?", `Most commercial plans include behavioral health benefits that cover intensive outpatient programs. Coverage, copays and authorization rules vary by plan, so we verify your benefits for free before you start. Most commercial plans cover IOP and PHP when medically necessary. Some require prior authorization, which we handle.`],
-  ["Is Hopewell Health Solutions in-network with my insurance?", `We are in network with most insurances, including plans that are out of state: Anthem, Blue Cross/Blue Shield, Optum, United, Meritain, Aetna, Cigna, Evernorth, Magellan, Harvard Pilgrim, ConnectiCare, UMR, and VA Care. We also accept TRICARE. Please call <a class="inl" href="tel:8607351448">860-735-1448</a> to inquire about other insurance plans.`],
+  ["What insurance does Hopewell Health Solutions accept?", `We accept all major insurance providers, including plans issued outside Connecticut for Connecticut residents: Anthem, Blue Cross/Blue Shield, Optum, United, Meritain, Aetna, Cigna, Evernorth, Magellan, Harvard Pilgrim, ConnectiCare, UMR, VA Care and TRICARE. Please call <a class="inl" href="tel:8607351448">860-735-1448</a> to inquire about other insurance plans.`],
   ["Do you accept Medicare or Medicaid?", "No. Hopewell doesn’t accept Medicare or Medicaid (HUSKY)."],
   ["Do you accept TRICARE and VA Community Care?", "Yes. We accept TRICARE and VA Community Care, along with most major commercial carriers. Not every clinician takes TRICARE, and TRICARE Prime members need a referral from their primary care provider, so we check your plan and match you to a clinician who accepts it before you start."],
   ["Can I get care if I live outside Connecticut?", `No. Our programs and clinicians are licensed in Connecticut, so we can only treat people who live in Connecticut, in person or by telehealth. If you’re a Connecticut resident with a plan issued in another state, call <a class="inl" href="tel:8607351448">860-735-1448</a> and we’ll check your coverage.`],
@@ -137,7 +138,7 @@ const [bIop, bService, bCosts, bTricare, bTime] = blocks;
       crumbs={[{ label: "Admissions", href: "/admissions/" }, { label: "Rates & Insurance" }]}
       title="How Much Does Therapy Cost? IOP, PHP Rates &amp; Insurance"
       lede="Hopewell Health Solutions provides IOP, med management and counseling services throughout Connecticut. Following are our rates and insurance coverage information for our services."
-      facts={[{ icon: "check", text: "In-network with most major carriers" }, { icon: "pin", text: "TRICARE & VA Community Care accepted" }, { icon: "users", text: "Telehealth sessions available" }, { icon: "shield", text: "Free, confidential benefits check" }]}
+      facts={[{ icon: "check", text: "We accept all major insurance providers" }, { icon: "pin", text: "TRICARE & VA Community Care accepted" }, { icon: "users", text: "Telehealth sessions available" }, { icon: "shield", text: "Free, confidential benefits check" }]}
     />
     <Creds />
 
@@ -179,12 +180,12 @@ const [bIop, bService, bCosts, bTricare, bTime] = blocks;
       <div class="container">
         <div class="sec-head">
           <h2>We Accept All Major Insurance Providers</h2>
-          <p class="lede">We accept most insurance carriers, please check your insurance coverage carefully. We are in network with most insurances, including plans that are out of state.</p>
+          <p class="lede">We accept all major insurance providers, including plans issued outside Connecticut for Connecticut residents. Please check your insurance coverage carefully: our team verifies your benefits for free before you start.</p>
         </div>
         <div class="ax-logos">
           {inNetwork.map(([name, src]) => src ? <img src={src} alt={name} width="160" height="46" loading="lazy" /> : <span class="ax-word">{name}</span>)}
         </div>
-        <p class="lede" style="margin-top:22px">In network with: Anthem, Blue Cross/Blue Shield, Optum, United, Meritain, Aetna, Cigna, Evernorth, Magellan, Harvard Pilgrim, ConnectiCare, UMR, and VA Care. We also accept TRICARE. Please call <a href="tel:8607351448" class="inl">860-735-1448</a> to inquire about other insurance plans, or <a class="inl" href="#verify">check your insurance with our form</a>.</p>
+        <p class="lede" style="margin-top:22px">Plans we accept include Anthem, Blue Cross/Blue Shield, Optum, United, Meritain, Aetna, Cigna, Evernorth, Magellan, Harvard Pilgrim, ConnectiCare, UMR, VA Care and TRICARE. Please call <a href="tel:8607351448" class="inl">860-735-1448</a> to inquire about other insurance plans, or <a class="inl" href="#verify">check your insurance with our form</a>.</p>
         <p class="ax-noline"><Icon name="alert" class="h-5 w-5" /><span><strong>Not accepted: Medicare and Medicaid (HUSKY).</strong> Hopewell doesn’t accept Medicare or Medicaid at this time. Our admissions team can suggest other options.</span></p>
       </div>
     </section>

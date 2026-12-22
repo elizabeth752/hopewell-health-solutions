@@ -2278,3 +2278,17 @@ main.hw .container.lp-go { margin-top: clamp(36px, 5vw, 56px); }
   .hw .ho-text h1 { font-size: clamp(36px, 3.6vw, 56px); text-wrap: initial; }
   .hw .ho-h2 { max-width: none; font-size: clamp(16px, 1.3vw, 20px); }
 }
+
+/* Insurance logos as a grid, not a moving strip (Eli's SEO review 2026-12-22, point 5: "We accept all major insurance
+   providers" + a grid of the main carriers). Tablet/desktop only: phones keep the self-moving swipe row (user 2026-11-18).
+   The marquee renders the list twice for looping; the aria-hidden second copy is hidden here. */
+@media (min-width: 641px) {
+  main.hw .payers .marquee { mask-image: none; -webkit-mask-image: none; overflow: visible; }
+  main.hw .payers .marquee-track { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 14px; width: auto; animation: none; transform: none; }
+  main.hw .payers .payer[aria-hidden="true"] { display: none; }
+  main.hw .payers .payer { height: 84px; padding: 14px 18px; background: #fff; border: 1px solid var(--hw-line, #dfe6ee); border-radius: 14px; }
+  main.hw .payers .payer img { width: 100%; height: 100%; max-width: 140px; max-height: 46px; object-fit: contain; }
+}
+@media (min-width: 641px) and (max-width: 999px) {
+  main.hw .payers .marquee-track { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}

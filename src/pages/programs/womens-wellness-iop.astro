@@ -161,7 +161,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
 
 
     <!-- 4. Who this program is for -->
-    <Split heading="We understand the load women carry" img="/Assets/hhs-2026/womens-wellness-group-2026.webp" alt="A Women’s Wellness IOP group at Hopewell Health Solutions in Connecticut" whole>
+    <Split heading="What is a women’s IOP? A space to pause, process &amp; heal" img="/Assets/hhs-2026/womens-wellness-group-2026.webp" alt="A Women’s Wellness IOP group at Hopewell Health Solutions in Connecticut" whole>
       <p class="pg-lede"><strong>A space to pause, process &amp; heal.</strong> Between work, parenting, caregiving, relationships, and health concerns, it’s easy to lose your sense of self.</p>
       <CheckList icon="heart" items={[
         "A supportive, structured space where women can pause, process, and begin to heal",
@@ -181,8 +181,8 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
     <section class="section is-mist">
       <div class="container">
         <div class="sec-head">
-          <h2>Seeking care is a vital form of self-care</h2>
-          <p class="lede">Why women’s mental health matters.</p>
+          <h2>Why women’s mental health matters</h2>
+          <p class="lede">Seeking care is a vital form of self-care.</p>
         </div>
         <div class="pg-stats" style="--n:3">
           {stats.map(([n, d]) => <div class="pg-stat"><strong>{n}</strong><span>{d}</span></div>)}
@@ -241,7 +241,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
       <WomensLoad />
     </GraphicBand>
 
-    <ModalitiesOutcomes modalities={modalities} outcomes={outcomes} oHeading="What we work on together" note="Plus <a class='inl' href='/programs/medication-management/'>medication management</a> &amp; additional <a class='inl' href='/treatment-methods/therapeutic-treatments/'>therapeutic treatments</a>." tone="white" />
+    <ModalitiesOutcomes mHeading="Therapy for women: the methods we use" modalities={modalities} outcomes={outcomes} oHeading="What we work on together" note="Plus <a class='inl' href='/programs/medication-management/'>medication management</a> &amp; additional <a class='inl' href='/treatment-methods/therapeutic-treatments/'>therapeutic treatments</a>." tone="white" />
     <Quote text="When we invest in women, we invest in our future." cite="Dr. Kristine Schlichting, Founder" img={P + "womens-wellness-circle-room.webp"} />
     <Prose blocks={westbrookBlocks} startTone={1} />
 
@@ -254,7 +254,7 @@ const svc = { "@context": "https://schema.org", "@type": "MedicalTherapy", "@id"
     <NewsVideos heading="Trauma in women" lede="As seen on NBC Connecticut. Connecticut’s news outlets turn to our clinicians to talk about women’s mental health and trauma. Watch our team on CT Live! discuss <a class='inl' href='/post/how-womens-trauma-differs-from-mens-and-how-group-therapy-supports-healing/'>why so many women carry trauma</a>, and how the right support makes a difference." videos={[{ id: "uDy-K1dO0Fw", t: "CT Live!: Trauma in Women, Hopewell Health Solutions", outlet: "NBC Connecticut" }]} />
 
     <!-- 8. Locations -->
-    <Locations heading="Where the Women’s Wellness IOP Meets" lede="Women’s Wellness IOP groups meet at our <a class='inl' href='/location/westbrook-ct/'>Westbrook office</a>, 70 Essex Road (mornings), and at <a class='inl' href='/location/glastonbury-ct-2/'>300 Hebron Ave, Suite 212, Glastonbury</a> (morning and evening). We serve women from Niantic, Branford, Madison, Guilford and across the shoreline, plus virtual visits statewide." current="westbrook-ct" />
+    <Locations heading="Women’s IOP in Westbrook &amp; Glastonbury, CT" lede="Women’s Wellness IOP groups meet at our <a class='inl' href='/location/westbrook-ct/'>Westbrook office</a>, 70 Essex Road (mornings), and at <a class='inl' href='/location/glastonbury-ct-2/'>300 Hebron Ave, Suite 212, Glastonbury</a> (morning and evening). We serve women from Niantic, Branford, Madison, Guilford and across the shoreline, plus virtual visits statewide." current="westbrook-ct" />
 
     <!-- 9. Insurance and admissions -->
     <Insurance />

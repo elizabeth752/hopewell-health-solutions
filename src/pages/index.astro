@@ -341,7 +341,7 @@ const videoLd = [tour, ...matched].filter(Boolean).map((v) => videoSchema(v, SIT
         <ol class="ad-steps">
           {admit.map(([icon, t, d], i) => <li><span class="ins-step-dot"><Icon name={icon} class="h-6 w-6" /></span><span><span class="step-num">Step {i + 1}</span><strong>{t}</strong><span set:html={d} /></span></li>)}
         </ol>
-        <p class="ad-note"><Icon name="shield" class="h-5 w-5" /><span>We work with most major commercial plans. Hopewell does not accept Medicare or Medicaid (HUSKY). Verifying your benefits doesn’t guarantee coverage or admission. See <a class="inl" href="/rates-and-insurance-coverage/">rates and insurance</a>.</span></p>
+        <p class="ad-note"><Icon name="shield" class="h-5 w-5" /><span>We accept all major insurance providers. Hopewell does not accept Medicare or Medicaid (HUSKY). Verifying your benefits doesn’t guarantee coverage or admission. See <a class="inl" href="/rates-and-insurance-coverage/">rates and insurance</a>.</span></p>
       </div>
       <div class="ins-form is-keep" id="verify"><LeadForm variant="card" formId="hhs-ins" /></div>
     </div>
