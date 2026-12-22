@@ -27,7 +27,7 @@ export default {
 
 <h2>Financial or Insurance Barriers</h2>
 <p>Concerns about program costs or <a href="/rates-and-insurance-coverage/">insurance coverage</a> can feel overwhelming and sometimes impossible.</p>
-<p><strong>TIP:</strong> Speak to our insurance specialist to see if we are in network with your insurance and what coverage might look like.</p>
+<p><strong>TIP:</strong> Speak to our insurance specialist to check your benefits and what coverage might look like. We accept all major insurance providers.</p>
 
 <h2>Fear of Judgment</h2>
 <p>You may have concerns about how others will view your engagement in a mental health or <a href="/programs/addiction-iop/">substance use intensive outpatient program</a>.</p>

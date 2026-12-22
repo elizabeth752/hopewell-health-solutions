@@ -161,7 +161,7 @@ export default {
       h2: "Does Insurance Cover Trauma Treatment in Connecticut?",
       blocks: [
         {
-          p: "Hopewell is in-network with most major plans, and our team verifies your benefits at no cost before you commit to anything. Because coverage varies by plan and by level of care, verification is the reliable way to find out what applies to you.",
+          p: "Hopewell accepts all major insurance providers, and our team verifies your benefits at no cost before you commit to anything. Because coverage varies by plan and by level of care, verification is the reliable way to find out what applies to you.",
         },
       ],
     },
