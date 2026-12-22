@@ -1,13 +1,65 @@
 ---
-// Tween IOP, "Why a tween IOP?". Gold tint: a 9-year-old and a 16-year-old in different programs.
-// Simplified 2026-11-18 (user: graphics too busy): few big elements, large icon circles, little text, in the style
-// of conditions/OcdGraphic.astro and the DBT wheel. Facts are in the bullets beside it. Styles: programs.css (.gx-*).
+// Tween IOP, "Why a Tween IOP Helps". Redesigned 2026-12-22 (user: "this section is really empty").
+// Left: the 9 ≠ 16 age comparison on a navy panel. Right: three big-number tiles (days, weeks, parent sessions).
+// Facts from the page: Mon–Thu, 8–12 weeks, parents once to twice a week, 1420 Main St. Styles: below (.tw-*).
+import Icon from "../../Icon.astro";
+const tiles = [
+  { icon: "calendar", big: "4", unit: "days a week", d: "Monday–Thursday, after school" },
+  { icon: "clock", big: "8–12", unit: "weeks", d: "The usual length of the program" },
+  { icon: "heart", big: "1–2×", unit: "a week", d: "Parents join to learn the same skills" },
+];
 ---
-<figure class="gx t-gold" aria-label="A 9-year-old and a 16-year-old need different groups: the tween IOP is for ages 8 to 12, the teen IOP for 13 to 17">
-  <div class="ag">
-    <p class="ag-c is-on"><strong>9</strong><span>Tween IOP<br />ages 8–12</span></p>
-    <span class="ag-ne" aria-hidden="true">≠</span>
-    <p class="ag-c"><strong>16</strong><span><a class="inl" href="/programs/teen-iop/">Teen IOP</a><br />ages 13–17</span></p>
+<figure class="tw" aria-label="A 9-year-old and a 16-year-old need different groups: the tween IOP is for ages 8 to 12, the teen IOP for 13 to 17. It meets Monday to Thursday for 8 to 12 weeks, and parents join once or twice a week.">
+  <div class="tw-ages">
+    <p class="tw-kicker">Built for ages 8–12</p>
+    <div class="tw-row">
+      <p class="tw-c is-on"><strong>9</strong><span>Tween IOP<br />ages 8–12</span></p>
+      <span class="tw-ne" aria-hidden="true">≠</span>
+      <p class="tw-c"><strong>16</strong><span><a href="/programs/teen-iop/">Teen IOP</a><br />ages 13–17</span></p>
+    </div>
+    <p class="tw-note">A 9-year-old and a 16-year-old don’t belong in the same group, so each gets their own.</p>
   </div>
-  <figcaption class="gx-cap">Age-matched groups · parents from day one</figcaption>
+  <ul class="tw-tiles">
+    {tiles.map((t) => (
+      <li>
+        <span class="tw-icon"><Icon name={t.icon} class="h-6 w-6" /></span>
+        <span class="tw-big">{t.big}<small>{t.unit}</small></span>
+        <span class="tw-d">{t.d}</span>
+      </li>
+    ))}
+  </ul>
 </figure>
+
+<style is:global>
+  .hw .pg-gband-fig:has(> .tw) { max-width: 1040px; }
+  .hw .tw { display: grid; grid-template-columns: 1.05fr 1fr; gap: 22px; width: 100%; margin: 6px 0 0; text-align: left; }
+  .hw .tw-ages { display: flex; flex-direction: column; justify-content: center; gap: 22px; padding: 38px 34px; border-radius: 26px; background: var(--hw-navy); color: #fff; }
+  .hw .tw-kicker { margin: 0; text-align: center; font-family: var(--hw-head); font-weight: 800; font-size: 14px; letter-spacing: .08em; text-transform: uppercase; color: var(--hw-gold); }
+  .hw .tw-row { display: flex; align-items: center; justify-content: center; gap: 22px; }
+  .hw .tw-c { margin: 0; display: grid; justify-items: center; gap: 12px; text-align: center; font-size: 15px; line-height: 1.35; color: #dbe6f2; }
+  .hw .tw-c strong { display: grid; place-items: center; width: 132px; height: 132px; border-radius: 50%; border: 3px solid var(--hw-sky); font-family: var(--hw-head); font-weight: 800; font-size: 54px; color: #fff; }
+  .hw .tw-c.is-on strong { background: var(--hw-gold); border-color: var(--hw-gold); }
+  .hw .tw-c.is-on span { color: #fff; font-weight: 700; }
+  .hw .tw-c a { color: var(--hw-sky); font-weight: 700; }
+  .hw .tw-ne { font-family: var(--hw-head); font-weight: 800; font-size: 40px; color: var(--hw-gold); }
+  .hw .tw-note { margin: 0 auto; max-width: 34ch; text-align: center; font-size: 16px; line-height: 1.5; color: #dbe6f2; }
+  .hw .tw-tiles { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  .hw .tw-tiles li { display: grid; grid-template-columns: 56px 1fr; grid-template-rows: auto auto; column-gap: 18px; align-items: center; padding: 22px 24px; border-radius: 22px; background: var(--hw-stone); }
+  .hw .tw-icon { grid-row: span 2; display: grid; place-items: center; width: 56px; height: 56px; border-radius: 50%; background: #fff; color: var(--hw-blue); box-shadow: 0 8px 20px rgba(0,29,55,.08); }
+  .hw .tw-big { font-family: var(--hw-head); font-weight: 800; font-size: 34px; line-height: 1; color: var(--hw-navy); }
+  .hw .tw-big small { margin-left: 8px; font-size: 16px; font-weight: 700; color: var(--hw-blue); }
+  .hw .tw-d { margin-top: 4px; font-size: 15px; line-height: 1.45; color: var(--hw-slate); }
+  @media (max-width: 860px) {
+    .hw .tw { grid-template-columns: 1fr; }
+    .hw .tw-ages { padding: 28px 18px; gap: 16px; }
+    .hw .tw-c strong { width: 96px; height: 96px; font-size: 40px; }
+    .hw .tw-ne { font-size: 30px; }
+    .hw .tw-tiles { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .hw .tw-tiles li { grid-template-columns: 1fr; justify-items: center; text-align: center; row-gap: 6px; padding: 16px 8px; border-radius: 18px; }
+    .hw .tw-icon { grid-row: auto; width: 40px; height: 40px; }
+    .hw .tw-icon svg { width: 20px; height: 20px; }
+    .hw .tw-big { font-size: 24px; }
+    .hw .tw-big small { display: block; margin: 4px 0 0; font-size: 12px; }
+    .hw .tw-d { font-size: 12.5px; }
+  }
+</style>
