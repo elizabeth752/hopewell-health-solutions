@@ -134,7 +134,7 @@ const stories = STORIES.filter((v) => ["7ISgjKEBoZo", "uIlSCS7clwE"].includes(v.
       lede="In-person, intensive outpatient addiction treatment for alcohol and drug use at 300 Hebron Ave in Glastonbury and in Westbrook, CT, while you live at home and keep working."
       bullets={heroUsps}
       facts={[{ icon: "star", text: "4.8 · 368 Google reviews" }, { icon: "pin", text: "300 Hebron Ave & Westbrook" }]}
-      image="/Assets/hhs-2026/adult-evening-iop-group.webp"
+      image="/Assets/hhs-2026/adult-cbt-skills-group-stock.webp"
       imagePos="center 35%"
     >
       <p style="margin-top:18px;font-size:14.5px;color:#b9cbe0">Clinically reviewed by <a class="inl" href="/provider/kristine-a-schlichting-ph-d/">Kristine Schlichting, PhD</a> · Medically reviewed by <a class="inl" href="/provider/katherine-salvador-pa-c/">Katherine Salvador, PA-C</a></p>
@@ -193,9 +193,15 @@ const stories = STORIES.filter((v) => ["7ISgjKEBoZo", "uIlSCS7clwE"].includes(v.
           <ul class="pg-mods" style="grid-template-columns:1fr">
             {components.map((c) => <li><span class="pg-mod-icon"><Icon name={c.icon} class="h-5 w-5" /></span><span><Fragment set:html={c.t} /><span style="font-weight:500;color:var(--hw-body)" set:html={c.d} /></span></li>)}
           </ul>
-          <p class="lede">Groups meet <strong>Monday–Thursday, three hours a day</strong>: mornings (9 AM–12 PM) or evenings (5–8 PM) in Glastonbury, evenings in Westbrook. Most participants attend for <strong>8–12 weeks</strong>.</p>
         </div>
         <div class="pg-media"><img src="/Assets/AdobeStock_413328337-1747245457937.webp" alt="Adults talking together in a substance use group session" width="1200" height="900" loading="lazy" /></div>
+      </div>
+      {/* Schedule strip under the section (user 2026-12-22: "add this like it's a small banner") */}
+      <div class="container">
+        <div class="ad-sched">
+          <span class="ad-sched-icon"><Icon name="calendar" class="h-6 w-6" /></span>
+          <p>Groups meet <strong>Monday–Thursday, three hours a day</strong>: mornings (9 AM–12 PM) or evenings (5–8 PM) in Glastonbury, evenings in Westbrook. Most participants attend for <strong>8–12 weeks</strong>.</p>
+        </div>
       </div>
     </section>
 
@@ -273,3 +279,11 @@ const stories = STORIES.filter((v) => ["7ISgjKEBoZo", "uIlSCS7clwE"].includes(v.
   </main>
   <Footer />
 </Base>
+
+<style is:global>
+  .hw .ad-sched { display: flex; align-items: center; gap: 18px; margin-top: clamp(32px, 4vw, 48px); padding: 20px 28px; border-radius: 20px; background: var(--hw-night); color: #fff; box-shadow: 0 18px 40px rgba(0,29,55,.14); }
+  .hw .ad-sched p { margin: 0; font-size: 17px; line-height: 1.55; color: #dbe6f2; }
+  .hw .ad-sched strong { color: #fff; }
+  .hw .ad-sched-icon { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%; background: var(--hw-gold); color: var(--hw-night); }
+  @media (max-width: 640px) { .hw .ad-sched { align-items: flex-start; padding: 18px; gap: 14px; } .hw .ad-sched p { font-size: 15.5px; } .hw .ad-sched-icon { width: 40px; height: 40px; } }
+</style>
