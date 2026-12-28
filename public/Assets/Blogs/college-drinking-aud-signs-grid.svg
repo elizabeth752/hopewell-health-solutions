@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 620" role="img" aria-labelledby="cdasgtitle cdasgdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="cdasgtitle">Signs college drinking may have become a problem</title>
+  <desc id="cdasgdesc">Seven signs: drinking more or longer than planned, failed attempts to cut back, missing class or falling behind, risky situations while drinking, drinking causing fights with friends or family, drinking after a blackout or when it worsens mood, and withdrawal symptoms. A footer note says two or more of the eleven criteria in the past year can point to alcohol use disorder.</desc>
+  <rect width="900" height="620" fill="#ffffff"/>
+
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">Is College Drinking Becoming a Problem?</text>
+  <text x="450" y="62" text-anchor="middle" font-size="14" fill="#5a6b7a">Based on NIAAA's screening questions for alcohol use disorder</text>
+
+  <!-- Row 0 -->
+  <rect x="40" y="90" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="54" y="110" font-size="12" fill="#9fb6ce" font-weight="700">01</text>
+  <circle cx="96" cy="136" r="26" fill="#b6863c"/>
+  <polyline points="84,137 92,145 109,126" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140" y="130" font-size="15" fill="#001d37">Drinking more, or longer,</text>
+  <text x="140" y="150" font-size="15" fill="#001d37">than planned</text>
+
+  <rect x="460" y="90" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="474" y="110" font-size="12" fill="#9fb6ce" font-weight="700">05</text>
+  <circle cx="516" cy="136" r="26" fill="#b6863c"/>
+  <polyline points="504,137 512,145 529,126" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="130" font-size="15" fill="#001d37">Fights with friends,</text>
+  <text x="560" y="150" font-size="15" fill="#001d37">roommates, or family</text>
+
+  <!-- Row 1 -->
+  <rect x="40" y="200" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="54" y="220" font-size="12" fill="#9fb6ce" font-weight="700">02</text>
+  <circle cx="96" cy="246" r="26" fill="#b6863c"/>
+  <polyline points="84,247 92,255 109,236" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140" y="240" font-size="15" fill="#001d37">Wanted to cut back,</text>
+  <text x="140" y="260" font-size="15" fill="#001d37">could not stop</text>
+
+  <rect x="460" y="200" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="474" y="220" font-size="12" fill="#9fb6ce" font-weight="700">06</text>
+  <circle cx="516" cy="246" r="26" fill="#b6863c"/>
+  <polyline points="504,247 512,255 529,236" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="240" font-size="15" fill="#001d37">Drinking after a blackout,</text>
+  <text x="560" y="260" font-size="15" fill="#001d37">or worsening mood</text>
+
+  <!-- Row 2 -->
+  <rect x="40" y="310" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="54" y="330" font-size="12" fill="#9fb6ce" font-weight="700">03</text>
+  <circle cx="96" cy="356" r="26" fill="#b6863c"/>
+  <polyline points="84,357 92,365 109,346" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="140" y="350" font-size="15" fill="#001d37">Missing class or</text>
+  <text x="140" y="370" font-size="15" fill="#001d37">falling behind</text>
+
+  <rect x="460" y="310" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="474" y="330" font-size="12" fill="#9fb6ce" font-weight="700">07</text>
+  <circle cx="516" cy="356" r="26" fill="#b6863c"/>
+  <polyline points="504,357 512,365 529,346" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="560" y="350" font-size="15" fill="#001d37">Shaky, restless, or unable</text>
+  <text x="560" y="370" font-size="15" fill="#001d37">to sleep as it wears off</text>
+
+  <!-- Row 3 (single, centered) -->
+  <rect x="250" y="420" width="400" height="92" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="264" y="440" font-size="12" fill="#9fb6ce" font-weight="700">04</text>
+  <circle cx="306" cy="466" r="26" fill="#b6863c"/>
+  <polyline points="294,467 302,475 319,456" fill="none" stroke="#ffffff" stroke-width="4.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="350" y="460" font-size="15" fill="#001d37">Risky situations while</text>
+  <text x="350" y="480" font-size="15" fill="#001d37">drinking, such as driving</text>
+
+  <!-- Footer highlighted card -->
+  <rect x="40" y="540" width="820" height="60" rx="12" fill="#f3e8d2" stroke="#b6863c" stroke-width="1.5"/>
+  <text x="450" y="576" text-anchor="middle" font-size="15" font-weight="700" fill="#5c3a10">Two or more of these in the past year can point to alcohol use disorder.</text>
+</svg>

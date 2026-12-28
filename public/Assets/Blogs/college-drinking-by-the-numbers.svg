@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 480" role="img" aria-labelledby="cdbtntitle cdbtndesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="cdbtntitle">College drinking by the numbers, 2024 NSDUH data</title>
+  <desc id="cdbtndesc">A four-tile stat grid: 46.6% of full-time college students drank alcohol in the past month, 25% binge drank in the past month, 4.7% had 10 or more drinks in a row at least once in the past two weeks, and 14.5% met the criteria for alcohol use disorder in the past year.</desc>
+  <rect width="900" height="480" fill="#ffffff"/>
+
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">College Drinking, by the Numbers</text>
+  <text x="450" y="62" text-anchor="middle" font-size="14" fill="#5a6b7a">Full-time college students ages 18-25, 2024 NSDUH</text>
+
+  <!-- Tile 1 -->
+  <rect x="40" y="90" width="400" height="160" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="240" y="162" text-anchor="middle" font-size="54" font-weight="700" fill="#b6863c">46.6%</text>
+  <text x="240" y="196" text-anchor="middle" font-size="15" fill="#001d37">drank alcohol in the</text>
+  <text x="240" y="216" text-anchor="middle" font-size="15" fill="#001d37">past month</text>
+
+  <!-- Tile 2 -->
+  <rect x="460" y="90" width="400" height="160" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="660" y="162" text-anchor="middle" font-size="54" font-weight="700" fill="#b6863c">25%</text>
+  <text x="660" y="196" text-anchor="middle" font-size="15" fill="#001d37">binge drank in the</text>
+  <text x="660" y="216" text-anchor="middle" font-size="15" fill="#001d37">past month</text>
+
+  <!-- Tile 3 -->
+  <rect x="40" y="270" width="400" height="160" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="240" y="342" text-anchor="middle" font-size="54" font-weight="700" fill="#265489">4.7%</text>
+  <text x="240" y="376" text-anchor="middle" font-size="15" fill="#001d37">had 10+ drinks in a row,</text>
+  <text x="240" y="396" text-anchor="middle" font-size="15" fill="#001d37">past two weeks</text>
+
+  <!-- Tile 4 -->
+  <rect x="460" y="270" width="400" height="160" rx="14" fill="#ffffff" stroke="#1b3e63" stroke-width="2"/>
+  <text x="660" y="342" text-anchor="middle" font-size="54" font-weight="700" fill="#265489">14.5%</text>
+  <text x="660" y="376" text-anchor="middle" font-size="15" fill="#001d37">met the criteria for</text>
+  <text x="660" y="396" text-anchor="middle" font-size="15" fill="#001d37">alcohol use disorder</text>
+
+  <text x="450" y="458" text-anchor="middle" font-size="12" font-style="italic" fill="#5a6b7a">Source: NIAAA, 2024 National Survey on Drug Use and Health</text>
+</svg>

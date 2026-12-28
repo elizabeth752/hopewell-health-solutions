@@ -1,3 +1,10 @@
+// 2026-12-28 addition (companion build, HHS Art. 28): added one reciprocal sentence/link to the new
+// college-drinking-when-does-it-become-a-problem post, at the end of the "Role of Social Influence"
+// paragraph where this post already mentions "College parties" and "binge drinking" in passing.
+// Cannibalization check for that post's build read this piece in full: a general young-adult
+// substance-use narrative (Jake's story) that mentions college drinking only as cultural context,
+// with no NIAAA stats or AUD-criteria checklist of its own — not a genuine overlap, so left as a
+// companion link target rather than a merge case. Only this one sentence was touched.
 export default {
   slug: "substance-abuse-and-young-adults-why-its-a-growing-concern",
   title: "Substance Abuse and Young Adults: Why It's a Growing Concern",
@@ -25,7 +32,7 @@ export default {
 
 <h2>The Role of Social Influence</h2>
 
-<p>It's no secret that social culture plays a significant role in substance abuse among young adults. College parties, nightlife, and even online influencers can normalize heavy drinking or drug use as part of the "fun." The culture of binge drinking or experimenting with drugs is often portrayed as a rite of passage for young adults, but for many, the consequences are far more serious.</p>
+<p>It's no secret that social culture plays a significant role in substance abuse among young adults. College parties, nightlife, and even online influencers can normalize heavy drinking or drug use as part of the "fun." The culture of binge drinking or experimenting with drugs is often portrayed as a rite of passage for young adults, but for many, the consequences are far more serious. For more on when college drinking crosses into a problem, see our guide to <a href="/post/college-drinking-when-does-it-become-a-problem/">college drinking and when it becomes a problem</a>.</p>
 
 <p>What's even more concerning is the increasing availability of more potent substances. With the rise of prescription drug misuse, particularly opioids and stimulants, many young adults are using substances without fully understanding the risks. Jake shared that what started with recreational use of alcohol eventually led to misusing stimulants to keep up with work demands, until it spiraled out of control.</p>
 

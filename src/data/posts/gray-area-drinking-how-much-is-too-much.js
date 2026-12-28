@@ -95,6 +95,14 @@
 // for are-you-a-high-functioning-alcoholic (see note above), now extended to the new companion post.
 // Only this one sentence was touched.
 //
+// 2026-12-28 addition (companion build, HHS Art. 28): added one reciprocal sentence/link to the new
+// college-drinking-when-does-it-become-a-problem post at the end of the "Is Gray Area Drinking the
+// Same as Alcoholism?" section — same cross-link pattern as the high-functioning-alcoholic and
+// co-occurring-disorders links above. Cannibalization check for that post's build found real
+// topical overlap with this one but judged it a genuine angle-split (college-specific audience and
+// stats vs. this post's working-adult framing), not a merge case — see that post's own build
+// comment for the full reasoning. Only this one sentence was touched.
+//
 // Compliance: no outcome/cure/success-rate claims, no admission/insurance guarantees ("verify your
 // insurance benefits at no cost" is an offer to check, not a coverage promise), no best/leading/#1
 // claims. Nothing in the approved doc copy needed a compliance edit.
@@ -136,7 +144,7 @@ export default {
         },
         { h3: "Is Gray Area Drinking the Same as Alcoholism?" },
         {
-          p: "No. Alcoholism is a more common and casual word for AUD. Gray area drinking describes risky drinking that has not reached that point, but it can still lead there. Binge drinking and heavy drinking raise the risk of AUD over time. For more on what AUD looks like in people who are able to keep working, read our article on <a href=\"/post/are-you-a-high-functioning-alcoholic/\">the signs of a high functioning alcoholic</a>.",
+          p: "No. Alcoholism is a more common and casual word for AUD. Gray area drinking describes risky drinking that has not reached that point, but it can still lead there. Binge drinking and heavy drinking raise the risk of AUD over time. For more on what AUD looks like in people who are able to keep working, read our article on <a href=\"/post/are-you-a-high-functioning-alcoholic/\">the signs of a high functioning alcoholic</a>. If you're a college student or the parent of one, see our guide to <a href=\"/post/college-drinking-when-does-it-become-a-problem/\">college drinking and when it becomes a problem</a>.",
         },
       ],
     },

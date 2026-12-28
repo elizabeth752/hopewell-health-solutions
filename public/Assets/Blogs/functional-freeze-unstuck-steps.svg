@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 360" role="img" aria-labelledby="ffustitle ffusdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="ffustitle">Five steps to get out of functional freeze</title>
+  <desc id="ffusdesc">A five-step horizontal strip: start with your body, make the first step very small, name what you feel, reach out to one person, and notice numbing habits.</desc>
+  <rect width="900" height="360" fill="#ffffff"/>
+
+  <text x="450" y="36" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">Five Ways to Get Unstuck</text>
+
+  <!-- Connecting line behind the steps -->
+  <line x1="110" y1="150" x2="790" y2="150" stroke="#e4ddd0" stroke-width="3"/>
+
+  <!-- Step 1 -->
+  <circle cx="110" cy="150" r="38" fill="#ffffff" stroke="#1b3e63" stroke-width="2.5"/>
+  <text x="110" y="158" text-anchor="middle" font-size="22" font-weight="700" fill="#1b3e63">1</text>
+  <text x="110" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">Start with</text>
+  <text x="110" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">your body</text>
+
+  <!-- Step 2 -->
+  <circle cx="280" cy="150" r="38" fill="#ffffff" stroke="#265489" stroke-width="2.5"/>
+  <text x="280" y="158" text-anchor="middle" font-size="22" font-weight="700" fill="#265489">2</text>
+  <text x="280" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">Shrink the</text>
+  <text x="280" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">first step</text>
+
+  <!-- Step 3 -->
+  <circle cx="450" cy="150" r="38" fill="#ffffff" stroke="#5c7c6b" stroke-width="2.5"/>
+  <text x="450" y="158" text-anchor="middle" font-size="22" font-weight="700" fill="#5c7c6b">3</text>
+  <text x="450" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">Name what</text>
+  <text x="450" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">you feel</text>
+
+  <!-- Step 4 -->
+  <circle cx="620" cy="150" r="38" fill="#ffffff" stroke="#9c7132" stroke-width="2.5"/>
+  <text x="620" y="158" text-anchor="middle" font-size="22" font-weight="700" fill="#9c7132">4</text>
+  <text x="620" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">Reach out to</text>
+  <text x="620" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">one person</text>
+
+  <!-- Step 5 -->
+  <circle cx="790" cy="150" r="38" fill="#ffffff" stroke="#b6863c" stroke-width="2.5"/>
+  <text x="790" y="158" text-anchor="middle" font-size="22" font-weight="700" fill="#b6863c">5</text>
+  <text x="790" y="216" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">Notice numbing</text>
+  <text x="790" y="234" text-anchor="middle" font-size="13" font-weight="700" fill="#001d37">habits</text>
+
+  <text x="450" y="300" text-anchor="middle" font-size="13" fill="#5a6b7a">Each small step signals safety to your body and helps rebuild momentum.</text>
+</svg>
