@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 640" role="img" aria-labelledby="cdosgtitle cdosgdesc" font-family="Arial, Helvetica, sans-serif">
+  <title id="cdosgtitle">Signs of alcohol overdose</title>
+  <desc id="cdosgdesc">Call 911 if someone shows confusion or stupor, trouble staying conscious or being unable to wake up, slow breathing under eight breaths a minute, irregular breathing with ten or more seconds between breaths, no gag reflex, or very low body temperature with bluish or pale skin.</desc>
+  <rect width="900" height="640" fill="#ffffff"/>
+
+  <text x="450" y="38" text-anchor="middle" font-size="20" font-weight="700" fill="#001d37">Signs of Alcohol Overdose</text>
+  <text x="450" y="60" text-anchor="middle" font-size="13" fill="#5a6b7a">Call 911 if you see any of these signs after drinking</text>
+
+  <!-- 911 banner -->
+  <rect x="40" y="78" width="820" height="52" rx="12" fill="#fff3e6" stroke="#e9b26b" stroke-width="1.5"/>
+  <text x="450" y="111" text-anchor="middle" font-size="16" font-weight="700" fill="#5c3a10">CALL 911 RIGHT AWAY IF YOU SEE ANY OF THESE SIGNS</text>
+
+  <!-- Card 1: Confusion or stupor -->
+  <rect x="40" y="150" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="170" cy="200" r="30" fill="#e9b26b"/>
+  <text x="170" y="212" text-anchor="middle" font-size="30" font-weight="700" fill="#ffffff">?</text>
+  <text x="170" y="252" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Confusion or stupor</text>
+
+  <!-- Card 2: Trouble staying conscious -->
+  <rect x="320" y="150" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="450" cy="200" r="30" fill="#e9b26b"/>
+  <path d="M438,200 a12,7 0 1,0 24,0 a12,7 0 1,0 -24,0" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <line x1="438" y1="200" x2="462" y2="200" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text x="450" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Trouble staying conscious,</text>
+  <text x="450" y="260" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">cannot be woken up</text>
+
+  <!-- Card 3: Slow breathing -->
+  <rect x="600" y="150" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="730" cy="200" r="30" fill="#e9b26b"/>
+  <path d="M712,200 Q721,190 730,200 Q739,210 748,200" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text x="730" y="240" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Slow breathing, fewer</text>
+  <text x="730" y="260" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">than 8 breaths a minute</text>
+
+  <!-- Card 4: Irregular breathing -->
+  <rect x="40" y="360" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="170" cy="410" r="30" fill="#e9b26b"/>
+  <path d="M152,410 Q159,398 166,410 T180,410" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <path d="M180,410 L188,410" fill="none" stroke="#ffffff" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 4"/>
+  <text x="170" y="452" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Irregular breathing, 10+</text>
+  <text x="170" y="472" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">seconds between breaths</text>
+
+  <!-- Card 5: No gag reflex -->
+  <rect x="320" y="360" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="450" cy="410" r="30" fill="#e9b26b"/>
+  <ellipse cx="450" cy="410" rx="14" ry="9" fill="none" stroke="#ffffff" stroke-width="3"/>
+  <line x1="438" y1="398" x2="462" y2="422" stroke="#ffffff" stroke-width="3" stroke-linecap="round"/>
+  <text x="450" y="452" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">No gag reflex, which</text>
+  <text x="450" y="472" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">protects against choking</text>
+
+  <!-- Card 6: Low body temp, bluish/pale skin -->
+  <rect x="600" y="360" width="260" height="190" rx="14" fill="#ffffff" stroke="#e9b26b" stroke-width="2"/>
+  <circle cx="730" cy="410" r="30" fill="#e9b26b"/>
+  <rect x="725" y="392" width="10" height="24" rx="5" fill="#ffffff"/>
+  <circle cx="730" cy="420" r="8" fill="#ffffff"/>
+  <text x="730" y="452" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">Very low body temp,</text>
+  <text x="730" y="472" text-anchor="middle" font-size="15" font-weight="700" fill="#001d37">bluish or pale skin</text>
+
+  <text x="450" y="580" text-anchor="middle" font-size="14" fill="#001d37">Do not leave the person to "sleep it off."</text>
+  <text x="450" y="602" text-anchor="middle" font-size="14" fill="#001d37">For thoughts of suicide or self-harm, call or text <tspan font-weight="700">988</tspan>.</text>
+</svg>

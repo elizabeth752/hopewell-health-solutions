@@ -1,3 +1,11 @@
+// 2026-12-28 addition (companion build, HHS Art. 29): added one reciprocal sentence/link to the new
+// functional-freeze-what-it-is-and-how-to-get-unstuck post, right after this post's own "fight,
+// flight, or freeze" mention in the "Understanding Trauma Responses" section. Cannibalization check
+// for that post's build read this piece in full: a general grounding/breathing/self-compassion
+// article for trauma triggers broadly, mentioning "freeze" once in passing, with no functional-
+// freeze thesis, no tonic-immobility research, and no DBT-skills-by-module breakdown — not a
+// genuine overlap, so left as a companion link target rather than a merge case. Only this one
+// sentence was touched.
 export default {
   slug: "trauma-is-a-trigger-word-how-to-calm-the-trauma-storms",
   title: "Trauma is a Trigger Word: How to Calm the Trauma Storms",
@@ -16,7 +24,7 @@ export default {
 
 <h2>Understanding Trauma Responses</h2>
 
-<p>Let's get one thing straight: trauma is very real, and so are the storms it stirs up inside us. Whether the trauma comes from a single event or repeated exposure to harmful experiences, it shapes us. It changes how we react to the world around us. The brain has a way of protecting us by responding to trauma with the classic "fight, flight, or freeze" mode. When something reminds us of that traumatic event, a trigger, the brain goes into survival mode, even if the danger isn't actually present anymore.</p>
+<p>Let's get one thing straight: trauma is very real, and so are the storms it stirs up inside us. Whether the trauma comes from a single event or repeated exposure to harmful experiences, it shapes us. It changes how we react to the world around us. The brain has a way of protecting us by responding to trauma with the classic "fight, flight, or freeze" mode. When something reminds us of that traumatic event, a trigger, the brain goes into survival mode, even if the danger isn't actually present anymore. When the freeze response runs long after the danger has passed, it can look like <a href="/post/functional-freeze-what-it-is-and-how-to-get-unstuck/">functional freeze</a> &#8212; staying capable at work while feeling numb and stuck everywhere else.</p>
 
 <p>But here's the thing: these trauma responses, while once essential for survival, can feel overwhelming in everyday life. And it's completely normal to feel that way. In fact, around 70% of adults in the U.S. will experience at least one traumatic event in their lifetime, and for many, that trauma leaves lasting effects.</p>
 

@@ -1,3 +1,10 @@
+// 2026-12-28 addition (companion build, HHS Art. 29): added one reciprocal sentence/link to the new
+// functional-freeze-what-it-is-and-how-to-get-unstuck post, right after this post's own "Complete
+// emotional shutdown" bullet under "The Hidden Impacts of Burnout." Cannibalization check for that
+// post's build read this piece in full: a general job-burnout signs/causes/recovery article that
+// mentions "complete emotional shutdown" once as one burnout impact among several, with no
+// freeze-response science and no trauma-therapy angle — not a genuine overlap, so left as a
+// companion link target rather than a merge case. Only this one line was touched.
 export default {
   slug: "do-i-need-to-take-a-break-from-my-job-signs-of-job-burnout",
   title: "Do I Need to Take a Break from my Job? Signs of Job Burnout",
@@ -45,7 +52,7 @@ export default {
 <li>Relationship strain</li>
 <li>Lowered immune system</li>
 <li>Loss of identity or self-worth</li>
-<li>Complete emotional shutdown</li>
+<li>Complete emotional shutdown &#8212; when this lasts and you're still able to work on autopilot, it can look like <a href="/post/functional-freeze-what-it-is-and-how-to-get-unstuck/">functional freeze</a></li>
 </ul>
 <h2>What Can You Do?</h2>
 <p>If you're experiencing burnout, you're not alone-and there are ways to heal. It's not going to go away with a weekend off or a relaxing bubble bath. Burnout takes time and change, but recovery is possible. Here are practical ways to start working through burnout:</p>
