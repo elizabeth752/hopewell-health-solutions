@@ -550,7 +550,7 @@ export const THERAPIES = [
       offices: "all",
       telehealth: "Hybrid options: some sessions can be held by video.",
     },
-    team: { heading: "Clinicians Who Offer Family Therapy", lede: `Team members who list family therapy among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["eunice-rivera-miranda-ph-d", "kate-henneberry-lmfta", "dori-bessette-crail-lmft", "nathan-truong-lmft-a", "william-telemaque-lpca", "zephlin-luna-lmfta"] },
+    team: { heading: "Clinicians Who Offer Family Therapy", lede: `Team members who list family therapy among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["eunice-rivera-miranda-ph-d", "kate-henneberry-lmfta", "dori-bessette-crail-lmft", "nathan-truong-lmft-a", "zephlin-luna-lmfta", "cassie-gittens-lpc-a"] },
     faq: [
       ["What is family therapy and how does it work?", "Therapy that works with a family as a whole to improve communication, resolve conflict and support a member who is struggling."],
       ["Can we do family counseling without being in a treatment program?", "Yes. Family therapy is available on its own, and alongside our programs."],
@@ -620,7 +620,7 @@ export const THERAPIES = [
       offices: "all",
       telehealth: "Hybrid options: some sessions can be held by video.",
     },
-    team: { heading: "Clinicians Who Offer Couples Therapy", lede: `Team members who list couples therapy among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["dori-bessette-crail-lmft", "nathan-truong-lmft-a", "william-telemaque-lpca", "zephlin-luna-lmfta", "cassie-gittens-lpc-a", "jackie-plagesse-lmfta"] },
+    team: { heading: "Clinicians Who Offer Couples Therapy", lede: `Team members who list couples therapy among their focus areas. ${a("/about-us/team/", "Meet the full team")}.`, slugs: ["dori-bessette-crail-lmft", "nathan-truong-lmft-a", "zephlin-luna-lmfta", "cassie-gittens-lpc-a", "jackie-plagesse-lmfta", "christina-coelho-lmsw"] },
     faq: [
       ["What is couples therapy and what happens in the first session?", "Couples therapy is therapy for two partners to improve communication, work through conflict and strengthen their relationship. In the first sessions, each partner shares what brought you in and what you hope will change, and your therapist stays focused on the relationship, not on one side."],
       ["Can I go to couples therapy if my partner won't come?", "Couples therapy works best with both partners. If your partner isn't ready, you can start with individual counseling."],
