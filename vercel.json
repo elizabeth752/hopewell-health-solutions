@@ -124,7 +124,8 @@
     { "source": "/provider/natasha-mc-lain-lmfta/", "destination": "/about-us/team/", "permanent": true },
     { "source": "/provider/nicole-scoffone-lpc/", "destination": "/about-us/team/", "permanent": true },
     { "source": "/provider/london-caudle-pa-c/", "destination": "/about-us/team/", "permanent": true },
-    { "source": "/provider/tanya-banas-lpc/", "destination": "/about-us/team/", "permanent": true }
+    { "source": "/provider/tanya-banas-lpc/", "destination": "/about-us/team/", "permanent": true },
+    { "source": "/provider/william-telemaque-lpca/", "destination": "/about-us/team/", "permanent": true }
   ],
   "headers": [
     {
